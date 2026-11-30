@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Tasks · PLC-Factory Bench</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>window.BASE = "../";</script>
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<main>
+  <section>
+    <h1><span lang="en">Tasks</span><span lang="ko">과제</span></h1>
+    <p class="lede"><span lang="en">Each task is one factory work cell. The public tasks come with their full brief and replays of a passing and a failing program, condition by condition.</span><span lang="ko">과제 하나는 공장 작업 셀 하나입니다. 공개 과제는 전체 설명과 함께, 통과하는 프로그램과 실패하는 프로그램의 리플레이를 조건별로 볼 수 있습니다.</span></p>
+  </section>
+  <section>
+    <h2># public</h2>
+    <div class="grid3" id="cards"></div>
+  </section>
+  <section>
+    <h2># all tasks</h2>
+    <div class="tablewrap"><table id="all"></table></div>
+    <p class="caption"><span lang="en">Private tasks keep their briefs, verifiers and graded runs private so scores stay clean. Researchers and model builders can ask to evaluate on them.</span><span lang="ko">비공개 과제는 설명, 채점기, 채점 기록을 비공개로 둬서 점수 오염을 막습니다. 연구자와 모델 개발자는 평가를 요청할 수 있습니다.</span></p>
+  </section>
+</main>
+<script>
+PFB.nav("tasks");
+const T = PFB.T;
+PFB.data("tasks.json").then(tasks => {
+  const order = t => "emh".indexOf(t.difficulty[0]);
+  tasks.sort((a, b) => order(b) - order(a) || a.id.localeCompare(b.id));
+  document.getElementById("cards").innerHTML = tasks.filter(t => t.visibility === "public").map(t => '<a class="card taskcard" href="' + t.id + '/" style="text-decoration:none"><span class="id"><span>' + t.id + " · " + t.suite + "</span><span>" + t.difficulty + "</span></span><h3>" + t.title + '</h3><p class="small muted">' + t.summary + '</p><span class="small">' + t.conditions + " " + T("conditions", "조건") + " · " + T("Watch the replays →", "리플레이 보기 →") + "</span></a>").join("");
+  document.getElementById("all").innerHTML = "<thead><tr><th>ID</th><th>" + T("Suite", "갈래") + "</th><th>" + T("Level", "난이도") + "</th><th>" + T("Conditions", "조건") + "</th><th>" + T("Access", "공개") + "</th></tr></thead><tbody>" +
+    tasks.map(t => "<tr><td class=num>" + (t.visibility === "public" ? '<a href="' + t.id + '/">' + t.id + "</a>" : t.id) + "</td><td>" + t.suite + "</td><td>" + t.difficulty + "</td><td class=num>" + t.conditions + "</td><td>" + (t.visibility === "public" ? T("public", "공개") : T("private", "비공개")) + "</td></tr>").join("") + "</tbody>";
+});
+</script>
+</body>
+</html>

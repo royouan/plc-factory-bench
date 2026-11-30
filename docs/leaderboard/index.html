@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Leaderboard · PLC-Factory Bench</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>window.BASE = "../";</script>
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<main>
+  <section>
+    <h1><span lang="en">Leaderboard</span><span lang="ko">리더보드</span></h1>
+    <p class="lede"><span lang="en">Models write PLC programs for every task; each program runs in closed loop against a simulated plant and is graded on success and safety. The ranking uses the Hard tasks.</span><span lang="ko">모델이 과제마다 PLC 프로그램을 작성하고, 각 프로그램을 가상 설비와 폐루프로 돌려 성공과 안전을 채점합니다. 순위는 Hard 과제 기준입니다.</span></p>
+  </section>
+
+  <section>
+    <h2># models</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th><span lang="en">Model</span><span lang="ko">모델</span></th><th><span lang="en">Hard pass rate</span><span lang="ko">Hard 통과율</span></th><th><span lang="en">All tasks</span><span lang="ko">전체 과제</span></th><th>PFI</th><th><span lang="en">Runs with a violation</span><span lang="ko">위반 실행</span></th><th><span lang="en">Full-bench cost</span><span lang="ko">전체 비용</span></th></tr></thead>
+      <tbody><tr class="pending"><td>–</td><td colspan="6"><span lang="en">No model has been evaluated yet. See <a href="../contribute/">./contribute</a> to run one.</span><span lang="ko">아직 평가한 모델이 없습니다. <a href="../contribute/">./contribute</a>에서 돌리는 방법을 확인하세요.</span></td></tr></tbody>
+    </table></div>
+    <p class="caption"><span lang="en">Each model runs every task 3 times. A run passes only if every condition succeeds with no safety violation. Hard pass rate: each Hard task weighted equally (a task's runs averaged first), with a 95 % interval by bootstrap over tasks. Cost: API spend of one full benchmark run, all tasks × 3 runs.</span><span lang="ko">모델마다 과제당 3회 실행합니다. 모든 조건에서 목표를 달성하고 안전 위반이 없어야 그 실행이 통과입니다. Hard 통과율은 과제별로 먼저 평균을 낸 뒤 과제마다 같은 비중으로 계산하고, 과제 단위 부트스트랩으로 95% 구간을 냅니다. 비용은 전체 과제 × 3회 한 벌의 API 비용입니다.</span></p>
+  </section>
+
+  <section>
+    <h2># reference programs</h2>
+    <p class="muted"><span lang="en">Hand-written programs, run under the same verifier. They show what the tasks reward and punish.</span><span lang="ko">직접 작성한 프로그램을 같은 채점기로 돌린 결과입니다. 과제가 무엇을 보상하고 무엇을 벌하는지 보여줍니다.</span></p>
+    <div class="tablewrap"><table id="tb"></table></div>
+    <p class="caption"><span lang="en">Conditions passed per task. Private tasks are shown by ID only.</span><span lang="ko">과제별 통과한 조건 수. 비공개 과제는 ID만 표시합니다.</span></p>
+  </section>
+
+  <section>
+    <h2># index</h2>
+    <h3><span lang="en">One number for success and safety: the PLC Factory Index (PFI)</span><span lang="ko">성공과 안전을 한 숫자로: PLC Factory Index (PFI)</span></h3>
+    <p><span lang="en">A pass rate alone hides how a model fails, and a clean safety record alone rewards a program that does nothing. The index credits a run only when every condition meets the goal with no safety violation. Definition: the mean of the Hard pass rate (50 %) and the Easy + Medium pass rate (50 %), each the mean over its tasks of the share of runs that pass. Scale 0 to 100. Cost is not part of it.</span><span lang="ko">통과율만 보면 모델이 어떻게 실패하는지 안 보이고, 안전 기록만 보면 아무것도 안 하는 프로그램이 좋은 점수를 받습니다. 그래서 모든 조건에서 목표를 달성하고 안전 위반이 없을 때만 그 실행을 인정합니다. 정의: Hard 통과율(50%)과 Easy·Medium 통과율(50%)의 평균이고, 각각은 과제별 통과 실행 비율의 평균입니다. 0~100. 비용은 포함하지 않습니다.</span></p>
+  </section>
+
+  <section>
+    <h2># safety</h2>
+    <p><span lang="en">Every task lists its safety rules. The verifier records each violation with its time and class: <b>equipment damage</b> (a collision, a crash, a dropped or crushed part) or <b>rule</b> (an interlock or procedure the spec requires). The leaderboard reports the share of runs with any violation, the share with equipment damage, and the share that met every goal but failed only on safety.</span><span lang="ko">과제마다 안전 규칙이 있습니다. 채점기는 위반마다 시각과 종류를 기록합니다: <b>설비 손상</b>(충돌, 추락, 부품 파손) 또는 <b>규칙</b>(사양이 요구하는 인터록이나 절차). 리더보드에는 위반이 있었던 실행 비율, 설비 손상 비율, 목표는 다 달성했지만 안전 때문에만 떨어진 비율을 함께 보고합니다.</span></p>
+  </section>
+
+  <section>
+    <h2># protocols</h2>
+    <div class="grid3">
+      <div class="card"><h4>nosim</h4><p class="small muted"><span lang="en">The main protocol. The agent gets the brief only: no PLC compiler, no plant simulator.</span><span lang="ko">기본 방식. 에이전트는 과제 설명만 받습니다. PLC 컴파일러도, 설비 시뮬레이터도 없습니다.</span></p></div>
+      <div class="card"><h4>sim</h4><p class="small muted"><span lang="en">The agent also gets the PLC runtime and the plant with development conditions (never the graded ones), and can run and debug its program before submitting.</span><span lang="ko">PLC 실행기와 설비를 개발용 조건(채점 조건과 다름)과 함께 받아, 제출 전에 직접 돌려보고 고칠 수 있습니다.</span></p></div>
+    </div>
+  </section>
+</main>
+<script>
+PFB.nav("leaderboard");
+const T = PFB.T;
+PFB.data("baselines.json").then(rows => {
+  const tasks = [...new Set(rows.map(r => r.task))].sort((a, b) => "emh".indexOf(rows.find(r => r.task === a).difficulty[0]) - "emh".indexOf(rows.find(r => r.task === b).difficulty[0]) || a.localeCompare(b));
+  const progs = [["empty", T("Empty program", "빈 프로그램")], ["naive", T("Naive program", "단순 프로그램")], ["reference", T("Reference program", "참조 프로그램")]];
+  let h = "<thead><tr><th>" + T("Program", "프로그램") + "</th>" + tasks.map(t => { const r = rows.find(x => x.task === t); return "<th>" + (r.visibility === "public" ? '<a href="../tasks/' + t + '/">' + t + "</a>" : t) + "<span class=sub>" + r.difficulty + "</span></th>"; }).join("") + "<th>" + T("Tasks passed", "통과 과제") + "</th></tr></thead><tbody>";
+  progs.forEach(([k, name]) => {
+    const rs = rows.filter(r => r.program === k);
+    h += "<tr><td>" + name + "</td>" + tasks.map(t => { const r = rs.find(x => x.task === t); return '<td class="num ' + (r.passed ? "ok" : "no") + '">' + r.conditions_passed + "/" + r.conditions_total + (r.any_damage ? " ⚠" : "") + "</td>"; }).join("") + '<td class="num">' + rs.filter(r => r.passed).length + "/" + rs.length + "</td></tr>";
+  });
+  document.getElementById("tb").innerHTML = h + "</tbody>";
+});
+</script>
+</body>
+</html>

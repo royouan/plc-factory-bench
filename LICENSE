@@ -1,0 +1,6 @@
+Code in this repository (plcbench/, scripts/, docs/assets/) is licensed under the Apache License 2.0.
+Task briefs, conditions and reference programs (plcbench/tasks/, solutions/, baselines/, tasks/) are
+licensed under CC BY-NC 4.0.
+
+https://www.apache.org/licenses/LICENSE-2.0
+https://creativecommons.org/licenses/by-nc/4.0/legalcode

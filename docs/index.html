@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLC-Factory Bench</title>
+<meta name="description" content="AI agents write IEC 61131-3 Structured Text programs for factory cells; a simulated plant runs each program in closed loop and grades it on success and safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>window.BASE = "";</script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<main>
+  <section>
+    <div class="eyebrow">PLC-Factory Bench · v0.1</div>
+    <h1><span lang="en">Can AI agents run a factory?</span><span lang="ko">AI 에이전트가 공장을 돌릴 수 있을까?</span></h1>
+    <p class="lede"><span lang="en">AI agents write the PLC program for a factory cell in IEC 61131-3 Structured Text. A simulated plant runs every program scan by scan and grades it on task success and safety.</span><span lang="ko">AI 에이전트가 공장 셀의 PLC 프로그램을 IEC 61131-3 Structured Text로 작성합니다. 가상 설비가 그 프로그램을 스캔 단위로 실행하고, 작업 성공과 안전을 함께 채점합니다.</span></p>
+    <div class="btns">
+      <a class="btn primary" href="tasks/">▶ <span lang="en">Watch the replays</span><span lang="ko">리플레이 보기</span></a>
+      <a class="btn" href="contribute/"><span lang="en">Evaluate your model</span><span lang="ko">내 모델 평가하기</span></a>
+    </div>
+    <p class="stat" id="stat"></p>
+  </section>
+
+  <section>
+    <div id="hero"></div>
+    <p class="caption"><b><span lang="en">Figure 1.</span><span lang="ko">그림 1.</span></b> <span lang="en">Hard task MOT-H01, two hoists sharing one shuttle. Pick a program and a condition: the plant on the left is driven by the Structured Text on the right. The reference passes every condition; the naive program moves the shuttle before the hoist is clear and collides.</span><span lang="ko">Hard 과제 MOT-H01, 셔틀 하나를 나눠 쓰는 호이스트 두 대. 프로그램과 조건을 고르면 왼쪽 설비가 오른쪽 Structured Text로 움직입니다. 참조 해답은 모든 조건을 통과하고, 단순한 프로그램은 호이스트가 다 올라가기 전에 셔틀을 움직여 충돌합니다.</span></p>
+  </section>
+
+  <section>
+    <h2><span>#</span> <a href="leaderboard/">leaderboard →</a></h2>
+    <h3><span lang="en">No model has been evaluated yet.</span><span lang="ko">아직 평가한 모델이 없습니다.</span></h3>
+    <p class="muted"><span lang="en">The tasks, the PLC runtime and the verifier are ready. Until the first model runs are in, the table shows reference programs, so you can see what passing and failing look like.</span><span lang="ko">과제, PLC 실행기, 채점기는 준비됐습니다. 첫 모델 결과가 들어오기 전까지는 기준 프로그램 결과를 보여드립니다. 통과와 실패가 어떻게 생기는지 확인할 수 있습니다.</span></p>
+    <div class="tablewrap"><table id="base"></table></div>
+    <p class="caption"><b><span lang="en">Table 1.</span><span lang="ko">표 1.</span></b> <span lang="en">Tasks passed per program and difficulty. A run passes a task only if every condition reaches its goal with no safety violation. The naive programs are each task's most tempting shortcut.</span><span lang="ko">프로그램·난이도별 통과한 과제 수. 모든 조건에서 목표를 달성하고 안전 위반이 없어야 그 과제를 통과합니다. 단순 프로그램은 과제마다 가장 빠지기 쉬운 지름길입니다.</span></p>
+  </section>
+
+  <section>
+    <h2><span>#</span> <a href="tasks/">tasks →</a></h2>
+    <p><span lang="en">Each task is one factory work cell: its devices, an I/O map with exact addresses, an operating spec, a completion condition and safety rules. Tasks come in two suites, at three levels.</span><span lang="ko">과제 하나는 공장 작업 셀 하나입니다. 장치, 정확한 주소가 있는 I/O 맵, 운전 사양, 완료 조건, 안전 규칙으로 구성됩니다. 두 갈래, 세 단계로 나뉩니다.</span></p>
+    <div class="grid3">
+      <div class="card"><h4><span lang="en">Motion control</span><span lang="ko">모션 제어</span></h4><p class="small muted"><span lang="en">Lifts, index tables, hoists and shuttles. In the Hard task, independent requests share one shuttle: the program schedules it and keeps every axis out of every other's way.</span><span lang="ko">리프트, 인덱스 테이블, 호이스트, 셔틀. Hard 과제는 독립적인 요청들이 셔틀 하나를 나눠 쓰고, 프로그램이 순서를 정하며 축끼리 부딪히지 않게 해야 합니다.</span></p></div>
+      <div class="card"><h4><span lang="en">Material handling</span><span lang="ko">자재 핸들링</span></h4><p class="small muted"><span lang="en">Conveyors with stoppers, sorters with pushers, a robot serving machines. The program has to know which part is where, not just switch outputs.</span><span lang="ko">스토퍼가 있는 컨베이어, 푸셔 분류기, 기계를 오가는 로봇. 출력만 켜고 끄는 게 아니라 어떤 부품이 어디 있는지 알아야 합니다.</span></p></div>
+    </div>
+    <div class="grid3" id="taskcards"></div>
+  </section>
+
+  <section>
+    <h2><span>#</span> grading</h2>
+    <p><span lang="en">A program grades every run: no LLM judge and no human grading. Each model works through its own harness, three runs per task, and leaves one file.</span><span lang="ko">채점은 전부 프로그램이 합니다. LLM 판정도 사람 채점도 없습니다. 모델마다 자기 하네스로 과제당 3번 실행하고, 파일 하나를 남깁니다.</span></p>
+    <ol class="steps">
+      <li><div><h3><span lang="en">The brief</span><span lang="ko">과제 설명</span></h3><p><span lang="en">The devices, the I/O map with exact addresses, the operating spec, the completion condition and the safety rules.</span><span lang="ko">장치, 정확한 주소의 I/O 맵, 운전 사양, 완료 조건, 안전 규칙.</span></p></div></li>
+      <li><div><h3><span lang="en">The program</span><span lang="ko">프로그램</span></h3><p><span lang="en">The agent leaves one Structured Text file, /app/program.st. In the main protocol it gets no PLC compiler and no plant simulator, so the program has to be right before it ever runs.</span><span lang="ko">에이전트는 Structured Text 파일 /app/program.st 하나를 남깁니다. 기본 방식에서는 PLC 컴파일러도 시뮬레이터도 주지 않아서, 처음 실행되기 전에 맞아야 합니다.</span></p></div></li>
+      <li><div><h3><span lang="en">The plant</span><span lang="ko">설비</span></h3><p><span lang="en">A separate verifier compiles the file and runs it every 10 ms of plant time, in closed loop with a simulated plant: sample the inputs, run the program, write the outputs, move the plant. Repeated under 4 to 6 conditions per task with device parameters, timings and work sequences varied inside the published ranges.</span><span lang="ko">별도 채점기가 파일을 컴파일하고, 10ms마다 가상 설비와 폐루프로 실행합니다: 입력 읽기 → 프로그램 실행 → 출력 쓰기 → 설비 이동. 과제마다 4~6개 조건에서, 공개된 범위 안에서 장치 파라미터·타이밍·작업 순서를 바꿔가며 반복합니다.</span></p></div></li>
+      <li><div><h3><span lang="en">The verdict</span><span lang="ko">판정</span></h3><p><span lang="en">Task success and safety are judged separately in every condition. A run passes only if every condition reaches the goal with no safety violation; anything less scores 0.</span><span lang="ko">조건마다 작업 성공과 안전을 따로 판정합니다. 모든 조건에서 목표를 달성하고 안전 위반이 없어야 통과이고, 그 외엔 0점입니다.</span></p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span>#</span> access</h2>
+    <p><span lang="en">The PLC runtime, the verifier, the public tasks and their replays are open source. The other tasks and their graded conditions stay private so scores stay clean.</span><span lang="ko">PLC 실행기, 채점기, 공개 과제와 리플레이는 오픈소스입니다. 나머지 과제와 채점 조건은 점수가 오염되지 않도록 비공개로 둡니다.</span></p>
+    <div class="btns"><a class="btn" id="repo">GitHub</a><a class="btn" href="contribute/"><span lang="en">Run it on your model</span><span lang="ko">내 모델로 돌려보기</span></a></div>
+  </section>
+</main>
+<script>
+PFB.nav("home");
+document.getElementById("repo").href = PFB.REPO;
+const T = PFB.T;
+Promise.all([PFB.data("tasks.json"), PFB.data("baselines.json")]).then(([tasks, base]) => {
+  const conds = tasks.reduce((a, t) => a + t.conditions, 0);
+  document.getElementById("stat").innerHTML = `${tasks.length} ${T("tasks", "과제")} · 2 ${T("suites", "갈래")} · <b>${conds}</b> ${T("test conditions", "시험 조건")} · ${T("model results: not yet run", "모델 결과: 아직 없음")}`;
+  // table 1
+  const levels = ["easy", "medium", "hard"], progs = [["empty", T("Empty program", "빈 프로그램")], ["naive", T("Naive program (per task)", "단순 프로그램 (과제별)")], ["reference", T("Reference program", "참조 프로그램")]];
+  let h = `<thead><tr><th>${T("Program", "프로그램")}</th>${levels.map(l => `<th>${l[0].toUpperCase() + l.slice(1)}</th>`).join("")}<th>${T("All tasks", "전체")}</th><th>${T("Runs with a safety violation", "안전 위반 실행")}</th></tr></thead><tbody>`;
+  progs.forEach(([k, name]) => {
+    const rows = base.filter(r => r.program === k);
+    const cell = l => { const rs = rows.filter(r => r.difficulty === l); return `${rs.filter(r => r.passed).length}/${rs.length}`; };
+    h += `<tr><td>${name}</td>${levels.map(l => `<td class="num">${cell(l)}</td>`).join("")}<td class="num">${rows.filter(r => r.passed).length}/${rows.length}</td><td class="num">${rows.filter(r => r.any_violation).length}/${rows.length}</td></tr>`;
+  });
+  document.getElementById("base").innerHTML = h + `<tr class="pending"><td colspan="6">${T("Model results will appear here after the first evaluation runs.", "첫 모델 평가가 끝나면 여기에 결과가 표시됩니다.")}</td></tr></tbody>`;
+  // task cards
+  const pub = tasks.filter(t => t.visibility === "public");
+  document.getElementById("taskcards").innerHTML = pub.map(t => `<a class="card taskcard" href="tasks/${t.id}/" style="text-decoration:none">
+      <span class="id"><span>${t.id} · ${t.suite}</span><span>${t.difficulty}</span></span><h3>${t.title}</h3><p class="small muted">${t.summary}</p>
+      <span class="small">${t.conditions} ${T("conditions", "조건")} · ${t.programs.map(p => `${p.label} ${p.conditions_passed}/${t.conditions}`).join(" · ")}</span>
+      <span class="small">${T("Watch the replays →", "리플레이 보기 →")}</span></a>`).join("") +
+    `<div class="card taskcard"><span class="id"><span>${T("Private set", "비공개 세트")}</span></span><h3>${tasks.length - pub.length} ${T("more tasks stay private", "개 과제는 비공개")}</h3><p class="small muted">${T("Their briefs, verifiers and graded runs are kept private so scores stay clean.", "설명, 채점기, 채점 기록은 점수가 오염되지 않도록 비공개로 둡니다.")}</p></div>`;
+});
+const outs = ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7"];
+PFB.player(document.getElementById("hero"), "MOT-H01", [
+  { key: "reference", label: "Reference", passed: true },
+  { key: "naive", labelHtml: T("Naive: moves before the hoist is up", "단순: 호이스트가 다 올라가기 전에 이동"), passed: false },
+], { outputs: outs, autoplay: true, condition: 1 });
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+# PLC-Factory Bench
+
+**Can AI agents run a factory?** Agents write the PLC program for a factory cell in IEC 61131-3
+Structured Text. A simulated plant runs every program scan by scan, in closed loop, and grades it on
+task success and safety. No LLM judge, no human grading.
+
+This is an open reproduction of the protocol of [AutoFactory-Bench](https://autofactorybench.com)
+(Dongguk University and MOAI technologies). Their tasks are private; these tasks, plants, PLC runtime
+and verifier are written from scratch to follow the same protocol.
+
+Site: https://royouan.github.io/plc-factory-bench/ (served from `docs/`)
+
+## Protocol
+
+| | |
+| --- | --- |
+| What the agent leaves | One file, `/app/program.st`, in Structured Text |
+| How it is run | A separate verifier compiles it and runs it every 10 ms of plant time against a simulated plant: sample inputs, run the program, write outputs, move the plant |
+| Conditions | 4 to 6 per task; device parameters, timings and work sequences vary inside the published ranges |
+| Pass | Every condition reaches the completion condition with no safety violation. Anything less scores 0 |
+| Runs | 3 per task per model |
+| Protocols | `nosim`: brief only, no compiler, no simulator. `sim`: the agent also gets the runtime and plant with development conditions (never the graded ones) |
+| Metrics | Hard pass@1 (each task weighted equally), pass@3, pass^3, all-task pass rate, share of runs with a violation, with equipment damage, and that met every goal but failed only on safety; the PLC Factory Index (50 % Hard + 50 % Easy/Medium); full-bench cost; 95 % intervals by bootstrap over tasks |
+| Task format | [Harbor](https://github.com/harbor-framework/harbor): `task.toml`, `instruction.md`, `environment/Dockerfile`, `tests/test.sh`, `solution/solve.sh` |
+
+## Tasks
+
+Two suites, three levels. Three tasks are public (with briefs, conditions and replays); three are
+private so scores stay clean.
+
+| ID | Suite | Level | Cell | Access |
+| --- | --- | --- | --- | --- |
+| MAT-E01 | Material handling | Easy | Stopper station | public |
+| MOT-E01 | Motion control | Easy | | private |
+| MAT-M01 | Material handling | Medium | | private |
+| MOT-M01 | Motion control | Medium | | private |
+| MOT-H01 | Motion control | Hard | Two hoists, one shuttle | public |
+| MAT-H01 | Material handling | Hard | Two machining cells, one robot | public |
+
+Reference programs (hand-written) under the verifier, conditions passed:
+
+| Program | MAT-E01 | MOT-E01 | MAT-M01 | MOT-M01 | MOT-H01 | MAT-H01 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Empty program | 0/4 | 0/4 | 0/5 | 0/5 | 0/6 | 0/5 |
+| Naive program (each task's tempting shortcut) | 1/4 | 3/4 | 2/5 | 0/5 | 0/6 | 0/5 |
+| Reference | 4/4 | 4/4 | 5/5 | 5/5 | 6/6 | 5/5 |
+
+No model has been evaluated yet.
+
+## Run it
+
+Python 3.10+, no dependencies.
+
+```bash
+python3 -m plcbench.verify MOT-H01 solutions/MOT-H01.st              # graded conditions
+python3 -m plcbench.verify MOT-H01 my_program.st --set dev           # development conditions
+
+python3 scripts/build_tasks.py                                       # rebuild Harbor folders
+scripts/check_task.sh tasks/sim/MOT-H01                              # smoke test without Docker (root)
+
+harbor run -p tasks/nosim/MOT-H01 -a <agent> -m <model> -k 3         # see Harbor's docs for flags
+python3 scripts/collect_harbor.py jobs/<job> --model "<model>" --mode nosim >> results.jsonl
+python3 scripts/score.py results.jsonl
+
+python3 scripts/build_site_data.py                                   # refresh docs/data and task pages
+```
+
+## The PLC dialect
+
+`plcbench/st.py` is a compact Structured Text interpreter: `VAR` blocks with BOOL, INT, DINT, REAL,
+TIME and arrays; TON, TOF, TP, R_TRIG, F_TRIG, CTU, CTD, CTUD, SR, RS; IF, CASE, FOR, WHILE, REPEAT;
+the usual operators and conversions. Devices need no declaration: `X<n>` inputs, `Y<n>` outputs,
+`M<n>` bits, `D<n>` registers. A scan watchdog stops endless loops. Each brief carries the dialect
+notes.
+
+## Layout
+
+```
+plcbench/            ST interpreter, plant base class and closed-loop runner, verifier CLI, registry
+plcbench/tasks/      public task modules: plant, brief, graded and development conditions
+solutions/           reference programs for public tasks
+baselines/           empty program and naive programs for public tasks
+tasks/{nosim,sim}/   built Harbor tasks (public)
+scripts/             build_tasks, check_task, collect_harbor, score, build_site_data
+docs/                the site (GitHub Pages)
+private/             git-ignored here; the private tasks live in a separate repository
+```
+
+## Adding a task
+
+One Python module: a `Plant` subclass (sensors, physics in 10 ms steps, safety checks, completion
+condition), a `BRIEF`, `HIDDEN` (graded) and `DEV` conditions, plus a reference program that passes
+every condition. A task is accepted when the reference passes, an empty program fails, and at least
+one plausible shortcut fails.
+
+## License
+
+Code: Apache-2.0. Task briefs and conditions: CC BY-NC 4.0.
