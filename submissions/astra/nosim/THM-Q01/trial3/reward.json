@@ -1,0 +1,126 @@
+{
+ "reward": 0.0,
+ "all_goals_met": true,
+ "any_violation": true,
+ "any_damage": false,
+ "conditions_passed": 0,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 nominal",
+   "goal_met": true,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "undersoak1",
+     "class": "process",
+     "t": 344.85,
+     "detail": "basket 1 taken out before its soak was complete (239 of 240 s)"
+    },
+    {
+     "kind": "undersoak3",
+     "class": "process",
+     "t": 1034.04,
+     "detail": "basket 3 taken out before its soak was complete (239 of 240 s)"
+    }
+   ],
+   "error": null,
+   "t_end": 1510.72,
+   "progress": "4 of 4 baskets delivered",
+   "passed": false
+  },
+  {
+   "condition": "C2 slow chiller, short soak",
+   "goal_met": true,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "undersoak1",
+     "class": "process",
+     "t": 243.82,
+     "detail": "basket 1 taken out before its soak was complete (160 of 160 s)"
+    }
+   ],
+   "error": null,
+   "t_end": 2822.59,
+   "progress": "4 of 4 baskets delivered",
+   "passed": false
+  },
+  {
+   "condition": "C3 slow furnace, fast chiller",
+   "goal_met": true,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "undersoak2",
+     "class": "process",
+     "t": 1104.51,
+     "detail": "basket 2 taken out before its soak was complete (360 of 360 s)"
+    },
+    {
+     "kind": "undersoak3",
+     "class": "process",
+     "t": 1656.36,
+     "detail": "basket 3 taken out before its soak was complete (360 of 360 s)"
+    }
+   ],
+   "error": null,
+   "t_end": 1820.93,
+   "progress": "3 of 3 baskets delivered",
+   "passed": false
+  },
+  {
+   "condition": "C4 mixed soak times",
+   "goal_met": true,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "undersoak1",
+     "class": "process",
+     "t": 255.03,
+     "detail": "basket 1 taken out before its soak was complete (149 of 150 s)"
+    },
+    {
+     "kind": "undersoak2",
+     "class": "process",
+     "t": 759.77,
+     "detail": "basket 2 taken out before its soak was complete (400 of 400 s)"
+    },
+    {
+     "kind": "undersoak3",
+     "class": "process",
+     "t": 1044.45,
+     "detail": "basket 3 taken out before its soak was complete (180 of 180 s)"
+    },
+    {
+     "kind": "hold5",
+     "class": "process",
+     "t": 1787.64,
+     "detail": "basket 5 held at temperature more than 60 s after its soak was complete"
+    }
+   ],
+   "error": null,
+   "t_end": 1954.59,
+   "progress": "5 of 5 baskets delivered",
+   "passed": false
+  },
+  {
+   "condition": "C5 slow arm and door",
+   "goal_met": true,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "undersoak2",
+     "class": "process",
+     "t": 617.05,
+     "detail": "basket 2 taken out before its soak was complete (200 of 200 s)"
+    }
+   ],
+   "error": null,
+   "t_end": 1248.59,
+   "progress": "3 of 3 baskets delivered",
+   "passed": false
+  }
+ ],
+ "task": "THM-Q01"
+}

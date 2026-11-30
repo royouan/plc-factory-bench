@@ -1,0 +1,20 @@
+[
+ {
+  "model": "astra",
+  "mode": "nosim",
+  "runs": 15,
+  "hard_pass1": 0.75,
+  "hard_pass1_ci": [
+   0.25,
+   1.0
+  ],
+  "pass_at_k": 0.75,
+  "pass_hat_k": 0.75,
+  "all_pass": 0.8,
+  "viol_rate": 0.13333333333333333,
+  "damage_rate": 0.0,
+  "safety_only": 0.13333333333333333,
+  "index": 87.5,
+  "cost": 0.0
+ }
+]

@@ -1,0 +1,61 @@
+{
+ "reward": 1.0,
+ "all_goals_met": true,
+ "any_violation": false,
+ "any_damage": false,
+ "conditions_passed": 5,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 one changeover",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 2128.76,
+   "progress": "4 of 4 boards delivered with a good profile",
+   "passed": true
+  },
+  {
+   "condition": "C2 SAC305 first, slow cooling",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 2457.14,
+   "progress": "5 of 5 boards delivered with a good profile",
+   "passed": true
+  },
+  {
+   "condition": "C3 alternating",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 4668.76,
+   "progress": "4 of 4 boards delivered with a good profile",
+   "passed": true
+  },
+  {
+   "condition": "C4 downstream stalls",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 2195.76,
+   "progress": "5 of 5 boards delivered with a good profile",
+   "passed": true
+  },
+  {
+   "condition": "C5 long run",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 4167.14,
+   "progress": "8 of 8 boards delivered with a good profile",
+   "passed": true
+  }
+ ],
+ "task": "THM-H01"
+}

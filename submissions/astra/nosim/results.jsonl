@@ -1,0 +1,15 @@
+{"model": "astra", "mode": "nosim", "task": "THM-C01", "difficulty": "hard", "trial": 1, "reward_json": "submissions/astra/nosim/THM-C01/trial1/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-C01", "difficulty": "hard", "trial": 2, "reward_json": "submissions/astra/nosim/THM-C01/trial2/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-C01", "difficulty": "hard", "trial": 3, "reward_json": "submissions/astra/nosim/THM-C01/trial3/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-H01", "difficulty": "hard", "trial": 1, "reward_json": "submissions/astra/nosim/THM-H01/trial1/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-H01", "difficulty": "hard", "trial": 2, "reward_json": "submissions/astra/nosim/THM-H01/trial2/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-H01", "difficulty": "hard", "trial": 3, "reward_json": "submissions/astra/nosim/THM-H01/trial3/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O01", "difficulty": "medium", "trial": 1, "reward_json": "submissions/astra/nosim/THM-O01/trial1/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O01", "difficulty": "medium", "trial": 2, "reward_json": "submissions/astra/nosim/THM-O01/trial2/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O01", "difficulty": "medium", "trial": 3, "reward_json": "submissions/astra/nosim/THM-O01/trial3/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O02", "difficulty": "hard", "trial": 1, "reward_json": "submissions/astra/nosim/THM-O02/trial1/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O02", "difficulty": "hard", "trial": 2, "reward_json": "submissions/astra/nosim/THM-O02/trial2/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-O02", "difficulty": "hard", "trial": 3, "reward_json": "submissions/astra/nosim/THM-O02/trial3/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-Q01", "difficulty": "hard", "trial": 1, "reward_json": "submissions/astra/nosim/THM-Q01/trial1/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-Q01", "difficulty": "hard", "trial": 2, "reward_json": "submissions/astra/nosim/THM-Q01/trial2/reward.json", "cost_usd": null}
+{"model": "astra", "mode": "nosim", "task": "THM-Q01", "difficulty": "hard", "trial": 3, "reward_json": "submissions/astra/nosim/THM-Q01/trial3/reward.json", "cost_usd": null}

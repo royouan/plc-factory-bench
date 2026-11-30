@@ -1,0 +1,33 @@
+THM-C01 trial1: PASS (5/5, violation=False)
+THM-C01 trial2: PASS (5/5, violation=False)
+THM-C01 trial3: PASS (5/5, violation=False)
+THM-H01 trial1: PASS (5/5, violation=False)
+THM-H01 trial2: PASS (5/5, violation=False)
+THM-H01 trial3: PASS (5/5, violation=False)
+THM-O01 trial1: PASS (5/5, violation=False)
+THM-O01 trial2: PASS (5/5, violation=False)
+THM-O01 trial3: PASS (5/5, violation=False)
+THM-O02 trial1: PASS (5/5, violation=False)
+THM-O02 trial2: PASS (5/5, violation=False)
+THM-O02 trial3: PASS (5/5, violation=False)
+THM-Q01 trial1: FAIL (0/5, violation=True)
+    C1 nominal: basket 1 taken out before its soak was complete (239 of 240 s); basket 2 taken out before its soak was complete (239 of 240 s)
+    C2 slow chiller, short soak: basket 1 taken out before its soak was complete (160 of 160 s); basket 2 taken out before its soak was complete (159 of 160 s)
+    C3 slow furnace, fast chiller: basket 2 taken out before its soak was complete (360 of 360 s); basket 3 taken out before its soak was complete (360 of 360 s)
+    C4 mixed soak times: basket 1 taken out before its soak was complete (149 of 150 s); basket 2 taken out before its soak was complete (399 of 400 s)
+    C5 slow arm and door: basket 2 taken out before its soak was complete (200 of 200 s); basket 3 taken out before its soak was complete (200 of 200 s)
+THM-Q01 trial2: FAIL (0/5, violation=False)
+    C1 nominal: 0 of 4 baskets delivered
+    C2 slow chiller, short soak: 0 of 4 baskets delivered
+    C3 slow furnace, fast chiller: 0 of 3 baskets delivered
+    C4 mixed soak times: 0 of 5 baskets delivered
+    C5 slow arm and door: 0 of 3 baskets delivered
+THM-Q01 trial3: FAIL (0/5, violation=True)
+    C1 nominal: basket 1 taken out before its soak was complete (239 of 240 s); basket 3 taken out before its soak was complete (239 of 240 s)
+    C2 slow chiller, short soak: basket 1 taken out before its soak was complete (160 of 160 s)
+    C3 slow furnace, fast chiller: basket 2 taken out before its soak was complete (360 of 360 s); basket 3 taken out before its soak was complete (360 of 360 s)
+    C4 mixed soak times: basket 1 taken out before its soak was complete (149 of 150 s); basket 2 taken out before its soak was complete (400 of 400 s)
+    C5 slow arm and door: basket 2 taken out before its soak was complete (200 of 200 s)
+
+results: submissions/astra/nosim/results.jsonl
+score:   python3 scripts/score.py submissions/astra/nosim/results.jsonl

@@ -1,0 +1,91 @@
+{
+ "reward": 1.0,
+ "all_goals_met": true,
+ "any_violation": false,
+ "any_damage": false,
+ "conditions_passed": 5,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 50 mm, nominal",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 11369.0,
+   "progress": "cure ended at 3.16 h; part peak 190 C",
+   "passed": true,
+   "metrics": {
+    "cycle_s": 11368.0,
+    "peak_c": 190.3,
+    "efficient_limit_s": 13070,
+    "efficient": true
+   }
+  },
+  {
+   "condition": "C2 25 mm, well coupled",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 17232.0,
+   "progress": "cure ended at 4.79 h; part peak 190 C",
+   "passed": true,
+   "metrics": {
+    "cycle_s": 17231.0,
+    "peak_c": 189.6,
+    "efficient_limit_s": 10310,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C3 65 mm, poorly coupled",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 15100.0,
+   "progress": "cure ended at 4.19 h; part peak 194 C",
+   "passed": true,
+   "metrics": {
+    "cycle_s": 15099.0,
+    "peak_c": 194.1,
+    "efficient_limit_s": 15060,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C4 40 mm, aged prepreg",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 10672.0,
+   "progress": "cure ended at 2.96 h; part peak 189 C",
+   "passed": true,
+   "metrics": {
+    "cycle_s": 10671.0,
+    "peak_c": 188.8,
+    "efficient_limit_s": 12300,
+    "efficient": true
+   }
+  },
+  {
+   "condition": "C5 60 mm, well coupled",
+   "goal_met": true,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 12640.0,
+   "progress": "cure ended at 3.51 h; part peak 190 C",
+   "passed": true,
+   "metrics": {
+    "cycle_s": 12639.0,
+    "peak_c": 189.8,
+    "efficient_limit_s": 14910,
+    "efficient": true
+   }
+  }
+ ],
+ "task": "THM-C01"
+}

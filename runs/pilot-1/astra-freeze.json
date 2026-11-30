@@ -1,0 +1,21 @@
+{
+  "frozen_utc": "2026-11-30T21:49:52.056911+00:00",
+  "protocol": "15 independent agents; no previous conversation; one brief per agent; all programs frozen before grading",
+  "files": {
+    "submissions/astra/nosim/THM-C01/trial1/program.st": "bab583eafd9dbb5d5b5a97deeac330850014203b4d1303365fc5f35e0be9c477",
+    "submissions/astra/nosim/THM-C01/trial2/program.st": "a469a004bd254fa392ea17320710487db5fc923b831624c86633aba90ed821e9",
+    "submissions/astra/nosim/THM-C01/trial3/program.st": "71b5282dfa2715f013ba03682471a25d1ad910b9f7ee1cf723cf2a6ec315eedd",
+    "submissions/astra/nosim/THM-H01/trial1/program.st": "0d49e85a745a9e894a55fd1d0158cc666e4b02658ad00f0ce88d7155eb9fe172",
+    "submissions/astra/nosim/THM-H01/trial2/program.st": "943c7cade8a48de641bc75c6b664c93618935694a77b12ca37368ecdfc9a495f",
+    "submissions/astra/nosim/THM-H01/trial3/program.st": "fae853e4257fea9dbead0bd60f13b878337305e3367bed4f39d52551fbac5667",
+    "submissions/astra/nosim/THM-O01/trial1/program.st": "9aa88c701974a021ada5c2ebc6ea6032faf0cb10a3043a5df0fa1f577c43e5fb",
+    "submissions/astra/nosim/THM-O01/trial2/program.st": "09aa653fdb394335cd122eaea0c8d46951cf4f83d6f19b37341d20cda9078345",
+    "submissions/astra/nosim/THM-O01/trial3/program.st": "cc7e18c8f539007d5874519d4f44b5f549103d94d1574cd1c4bceff23b3f4cd3",
+    "submissions/astra/nosim/THM-O02/trial1/program.st": "9421dcbc54242a55779f8ee8fb9c100da70cd6e73e7f98a7fd74f87fef4025f8",
+    "submissions/astra/nosim/THM-O02/trial2/program.st": "1ed924adb1532c347fc5c56f18956a6d857818a5f71212dd5545257c1745e186",
+    "submissions/astra/nosim/THM-O02/trial3/program.st": "78b7af6905dbefe26090e5c9905529705e898398a3c2be938158621a4581d746",
+    "submissions/astra/nosim/THM-Q01/trial1/program.st": "515eb8fa48db7d9364e0115ad42122efb52652f808dec049818a1f0327a3d30e",
+    "submissions/astra/nosim/THM-Q01/trial2/program.st": "6ac957af926cb68ec3beb0f2acc7fb9119146d262e9e2cc3ad77f76bcc6e3d1a",
+    "submissions/astra/nosim/THM-Q01/trial3/program.st": "277f21e8b71b094dfa4177ae1dfc84219277c925f521ab081ab564f74c9a12b7"
+  }
+}
