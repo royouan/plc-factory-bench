@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "label": "qwen3.8-27b-thinking-64k",
+  "tasks": [
+    "THM-O01",
+    "THM-O02"
+  ],
+  "mode": "nosim",
+  "trials_per_task": 1,
+  "max_completion_tokens": 65536,
+  "max_model_len": 98304,
+  "enable_thinking": true,
+  "concurrency": 2,
+  "temperature": "checkpoint default",
+  "interpretation": "Single-attempt budget diagnostic; no causal certainty. Increased context capacity prevents prompt+output exceeding the server limit."
+}
