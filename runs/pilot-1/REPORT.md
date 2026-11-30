@@ -7,6 +7,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 | qwen3.8-27b | 0/3 | 0/3 | 0/2 completed; pending 1 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 8/15 |
 | deepseek-v4.1-flash | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/15 |
 | astra | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 15/15 |
+| qwen3.8-27b-nothinking | 0/3 | 0/3 | Not scheduled | Not scheduled | Not scheduled | 6/6 |
 
 ## Failed trials: classifier and unedited grader reasons
 
@@ -274,8 +275,153 @@ C4 mixed soak times: basket 1 taken out before its soak was complete (149 of 150
 C5 slow arm and door: basket 2 taken out before its soak was complete (200 of 200 s)
 ```
 
+### qwen3.8-27b-nothinking / THM-O01 / trial1
+
+Approach: 부품 온도 추적: 1차 지연 온도 갱신을 구현했으나 배열 인덱스 0 참조로 실행 중단
+
+```text
+C1 six mixed: runtime at t=323.80s: array index 0 out of bounds 1..3
+```
+
+```text
+C2 eight, heavy first: runtime at t=371.90s: array index 0 out of bounds 1..3
+```
+
+```text
+C3 ten light: runtime at t=323.80s: array index 0 out of bounds 1..3
+```
+
+```text
+C4 twelve mixed: runtime at t=355.70s: array index 0 out of bounds 1..3
+```
+
+```text
+C5 seven heavy: runtime at t=539.00s: array index 0 out of bounds 1..3
+```
+
+### qwen3.8-27b-nothinking / THM-O01 / trial2
+
+Approach: 고정 타이머: 재료별 가열시간 근사 사용; 빈 함수 인수 때문에 컴파일 실패
+
+```text
+C1 six mixed: compile: line 72: expected a name, found ','
+```
+
+```text
+C2 eight, heavy first: compile: line 72: expected a name, found ','
+```
+
+```text
+C3 ten light: compile: line 72: expected a name, found ','
+```
+
+```text
+C4 twelve mixed: compile: line 72: expected a name, found ','
+```
+
+```text
+C5 seven heavy: compile: line 72: expected a name, found ','
+```
+
+### qwen3.8-27b-nothinking / THM-O01 / trial3
+
+Approach: 부품 온도 추적: 1차 지연 갱신을 시도했으나 빈 함수 인수 때문에 컴파일 실패
+
+```text
+C1 six mixed: compile: line 49: expected a name, found ','
+```
+
+```text
+C2 eight, heavy first: compile: line 49: expected a name, found ','
+```
+
+```text
+C3 ten light: compile: line 49: expected a name, found ','
+```
+
+```text
+C4 twelve mixed: compile: line 49: expected a name, found ','
+```
+
+```text
+C5 seven heavy: compile: line 49: expected a name, found ','
+```
+
+### qwen3.8-27b-nothinking / THM-O02 / trial1
+
+Approach: 부품 온도 추적: 재료별 1차 지연 갱신; 장치 레지스터 재선언으로 컴파일 실패
+
+```text
+C1 six mixed: compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared
+```
+
+```text
+C2 eight, heavy first: compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared
+```
+
+```text
+C3 ten light: compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared
+```
+
+```text
+C4 twelve mixed: compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared
+```
+
+```text
+C5 seven heavy: compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared
+```
+
+### qwen3.8-27b-nothinking / THM-O02 / trial2
+
+Approach: 부품 온도 추적: 재료별 1차 지연 갱신; 실행문 중 VAR 선언으로 컴파일 실패
+
+```text
+C1 six mixed: compile: line 143: unexpected VAR
+```
+
+```text
+C2 eight, heavy first: compile: line 143: unexpected VAR
+```
+
+```text
+C3 ten light: compile: line 143: unexpected VAR
+```
+
+```text
+C4 twelve mixed: compile: line 143: unexpected VAR
+```
+
+```text
+C5 seven heavy: compile: line 143: unexpected VAR
+```
+
+### qwen3.8-27b-nothinking / THM-O02 / trial3
+
+Approach: 고정 타이머: 일정 오븐 온도를 가정한 재료별 가열시간; ROBOTBUSY 미선언으로 컴파일 실패
+
+```text
+C1 six mixed: compile: line 94: undeclared variable ROBOTBUSY
+```
+
+```text
+C2 eight, heavy first: compile: line 94: undeclared variable ROBOTBUSY
+```
+
+```text
+C3 ten light: compile: line 94: undeclared variable ROBOTBUSY
+```
+
+```text
+C4 twelve mixed: compile: line 94: undeclared variable ROBOTBUSY
+```
+
+```text
+C5 seven heavy: compile: line 94: undeclared variable ROBOTBUSY
+```
+
 ## Interpretation and protocol
 
+- qwen3.8-27b-nothinking is a separately authorized O01/O02 diagnostic (3 trials each). Only enable_thinking is changed to false; model revision, sampling defaults, task briefs and 32,000-token cap remain the same. It does not replace main pilot trials.
 - Astra: 15 fresh independent agents, one task/trial each, without parent conversation or prior submissions. Files were frozen and hashed before grading.
 - Qwen and DeepSeek: local OpenAI-compatible serving through the unchanged eval/run_api.py. Candidate input consists only of SYSTEM and the task instruction. Hidden reports are not returned to the model.
 - Astra and API runs use different harnesses. This is a pilot comparison, not a controlled claim about base-model superiority.
