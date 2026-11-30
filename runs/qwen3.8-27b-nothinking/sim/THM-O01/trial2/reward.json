@@ -1,0 +1,88 @@
+{
+ "reward": 0.0,
+ "all_goals_met": false,
+ "any_violation": true,
+ "any_damage": false,
+ "conditions_passed": 0,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 six mixed",
+   "goal_met": false,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "over1",
+     "class": "process",
+     "t": 642.6,
+     "detail": "part 1 over-baked: 331 s at 180 C or more (at most 210)"
+    }
+   ],
+   "error": null,
+   "t_end": 7200.0,
+   "progress": "1 of 6 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C2 eight, heavy first",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 7200.0,
+   "progress": "1 of 8 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C3 ten light",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": null,
+   "t_end": 7200.0,
+   "progress": "1 of 10 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C4 twelve mixed",
+   "goal_met": false,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "over1",
+     "class": "process",
+     "t": 938.7,
+     "detail": "part 1 over-baked: 428 s at 180 C or more (at most 210)"
+    }
+   ],
+   "error": null,
+   "t_end": 7200.0,
+   "progress": "1 of 12 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C5 seven heavy",
+   "goal_met": false,
+   "safe": false,
+   "violations": [
+    {
+     "kind": "under1",
+     "class": "process",
+     "t": 642.6,
+     "detail": "part 1 under-baked: 0 s at 180 C or more (needs 120)"
+    }
+   ],
+   "error": null,
+   "t_end": 7200.0,
+   "progress": "1 of 7 parts sent on",
+   "passed": false
+  }
+ ],
+ "task": "THM-O01",
+ "usage": {
+  "in": 46876,
+  "out": 12165,
+  "calls": 6
+ },
+ "seconds": 232.2
+}

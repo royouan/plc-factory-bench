@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "all_goals_met": false,
+  "any_violation": false,
+  "any_damage": false,
+  "conditions_passed": 0,
+  "conditions_total": 2,
+  "conditions": [
+    {
+      "condition": "D1 four mixed",
+      "goal_met": false,
+      "safe": true,
+      "violations": [],
+      "error": "compile: line 228: unexpected ':'",
+      "t_end": 0.0,
+      "progress": "0 of 4 parts sent on",
+      "passed": false
+    },
+    {
+      "condition": "D2 seven",
+      "goal_met": false,
+      "safe": true,
+      "violations": [],
+      "error": "compile: line 228: unexpected ':'",
+      "t_end": 0.0,
+      "progress": "0 of 7 parts sent on",
+      "passed": false
+    }
+  ]
+}

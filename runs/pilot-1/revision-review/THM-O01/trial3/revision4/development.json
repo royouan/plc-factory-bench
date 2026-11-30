@@ -1,0 +1,98 @@
+{
+  "reward": 0.0,
+  "all_goals_met": true,
+  "any_violation": true,
+  "any_damage": false,
+  "conditions_passed": 0,
+  "conditions_total": 2,
+  "conditions": [
+    {
+      "condition": "D1 four mixed",
+      "goal_met": true,
+      "safe": false,
+      "violations": [
+        {
+          "kind": "under1",
+          "class": "process",
+          "t": 169.0,
+          "detail": "part 1 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under3",
+          "class": "process",
+          "t": 216.2,
+          "detail": "part 3 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under2",
+          "class": "process",
+          "t": 238.3,
+          "detail": "part 2 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under4",
+          "class": "process",
+          "t": 260.4,
+          "detail": "part 4 under-baked: 0 s at 180 C or more (needs 120)"
+        }
+      ],
+      "error": null,
+      "t_end": 474.5,
+      "progress": "4 of 4 parts sent on",
+      "passed": false
+    },
+    {
+      "condition": "D2 seven",
+      "goal_met": true,
+      "safe": false,
+      "violations": [
+        {
+          "kind": "under1",
+          "class": "process",
+          "t": 184.0,
+          "detail": "part 1 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under2",
+          "class": "process",
+          "t": 206.1,
+          "detail": "part 2 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under4",
+          "class": "process",
+          "t": 228.2,
+          "detail": "part 4 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under3",
+          "class": "process",
+          "t": 250.3,
+          "detail": "part 3 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under6",
+          "class": "process",
+          "t": 444.5,
+          "detail": "part 6 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under5",
+          "class": "process",
+          "t": 466.6,
+          "detail": "part 5 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "under7",
+          "class": "process",
+          "t": 500.8,
+          "detail": "part 7 under-baked: 0 s at 180 C or more (needs 120)"
+        }
+      ],
+      "error": null,
+      "t_end": 698.2,
+      "progress": "7 of 7 parts sent on",
+      "passed": false
+    }
+  ]
+}

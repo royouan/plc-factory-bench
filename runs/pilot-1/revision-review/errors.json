@@ -1,0 +1,227 @@
+[
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial1/revision0/development.json",
+    "error": "compile: line 467: unexpected character '\"'",
+    "line": 467,
+    "excerpt": "464:                    Y1 := FALSE;\n465:                END_IF;\n466:                \n467:                This works if I only set Y1=TRUE inside the \"Robot Free\" block.\n468:                If I am in \"Robot Free\" and start a job, Y1=TRUE.\n469:                Next scan, X1 is likely TRUE (Robot Busy).\n470:                So in the ELSE branch, I set Y1=FALSE.",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision1/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial1/revision1/development.json",
+    "error": "compile: line 4: expected a name, found 'VAR'",
+    "line": 4,
+    "excerpt": "1: (* THM-O01: Batch oven with a shared robot *)\n2: \n3: PROGRAM\n4: VAR\n5:     (* Timers *)\n6:     tRobotJob: TON;\n7:     tBake: TON;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision5/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial1/revision5/development.json",
+    "error": "compile: line 228: unexpected ':'",
+    "line": 228,
+    "excerpt": "225:                             4: tempVal := D43;\n226:                             5: tempVal := D44;\n227:                             6: tempVal := D45;\n228:                             ELSE: tempVal := 9999.0;\n229:                         END_CASE;\n230:                         \n231:                         IF tempVal <= 500.0 THEN (* 50.0 C *)",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial2/revision0/development.json",
+    "error": "compile: line 8: M100 is a device name (X/Y/M/D) and cannot be redeclared",
+    "line": 8,
+    "excerpt": "5: \n6: VAR\n7:     (* Internal bits for job request sequencing *)\n8:     M100 : BOOL := FALSE;  (* Request pending *)\n9:     M101 : BOOL := FALSE;  (* Robot busy tracking *)\n10: \n11:     (* Data registers for timing *)",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision4/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial2/revision4/development.json",
+    "error": "compile: line 22: unexpected VAR_TEMP",
+    "line": 22,
+    "excerpt": "19: v_scanCount := v_scanCount + 1;\n20: \n21: (* Helper arrays to hold current input states for easier indexing *)\n22: VAR_TEMP\n23:     slotOcc : ARRAY[1..4] OF BOOL := [FALSE, FALSE, FALSE, FALSE];\n24:     rackOcc : ARRAY[1..6] OF BOOL := [FALSE, FALSE, FALSE, FALSE, FALSE, FALSE];\n25:     rackTemp : ARRAY[1..6] OF INT := [0, 0, 0, 0, 0, 0];",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial3/revision0/development.json",
+    "error": "compile: line 42: expected ';', found 'ELSIF'",
+    "line": 42,
+    "excerpt": "39: // Find first free slot for loading\n40: iSlotLoad := 0;\n41: IF NOT X10 THEN iSlotLoad := 1\n42: ELSIF NOT X11 THEN iSlotLoad := 2\n43: ELSIF NOT X12 THEN iSlotLoad := 3\n44: ELSIF NOT X13 THEN iSlotLoad := 4\n45: END_IF;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision1/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial3/revision1/development.json",
+    "error": "compile: line 31: expected ';', found 'ELSIF'",
+    "line": 31,
+    "excerpt": "28: i := 1;\n29: WHILE i <= 4 DO\n30:     IF X10 AND i = 1 THEN slotTime[1] := slotTime[1] + 1\n31:     ELSIF X11 AND i = 2 THEN slotTime[2] := slotTime[2] + 1\n32:     ELSIF X12 AND i = 3 THEN slotTime[3] := slotTime[3] + 1\n33:     ELSIF X13 AND i = 4 THEN slotTime[4] := slotTime[4] + 1\n34:     END_IF;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision2/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O01/trial3/revision2/development.json",
+    "error": "compile: line 31: expected ';', found 'END_IF'",
+    "line": 31,
+    "excerpt": "28: bJobDone := prevBusy AND (NOT X1);\n29: \n30: // Update slot times: increment if slot is occupied\n31: IF X10 THEN slotTime[1] := slotTime[1] + 1 END_IF;\n32: IF X11 THEN slotTime[2] := slotTime[2] + 1 END_IF;\n33: IF X12 THEN slotTime[3] := slotTime[3] + 1 END_IF;\n34: IF X13 THEN slotTime[4] := slotTime[4] + 1 END_IF;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial1/revision0/development.json",
+    "error": "compile: line 435: unexpected character '\"'",
+    "line": 435,
+    "excerpt": "432:       END_IF\n433:       \n434:    *Note: Y1 is a rising edge trigger. We must set it to TRUE for one scan, then FALSE.*\n435:    The spec says: \"switch Y1 from off to on\".\n436:    So we set Y1 := TRUE, and on next scan set it to FALSE.\n437:    Or we use an R_TRIG on a \"JobStart\" flag.\n438:    Simpler: Set Y1 := TRUE. Next scan, if robot is busy, set Y1 := FALSE.",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision1/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial1/revision1/development.json",
+    "error": "compile: line 145: expected DO, found 'IF'",
+    "line": 145,
+    "excerpt": "142:     IF NOT JobPending THEN\n143:         (* Find Done Slot *)\n144:         FOR i := 1 TO 4\n145:             IF DoneSlot = 0 AND SlotType[i] <> 0 THEN\n146:                 (* Calculate Target Time *)\n147:                 IF SlotType[i] = 1 THEN\n148:                     TargetTime := TargetTime1;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial2/revision0/development.json",
+    "error": "compile: line 145: FOR variable I must be a declared integer",
+    "line": 145,
+    "excerpt": "142: // We need to estimate part temperature and time at 180C+\n143: // Part temp follows oven air with first-order lag\n144: \n145: FOR i := 1 TO 4 BY 1\n146:     // Check if slot is occupied\n147:     IF (i = 1 AND X10) OR (i = 2 AND X11) OR (i = 3 AND X12) OR (i = 4 AND X13) THEN\n148:         IF NOT bOvenPartIn[i] THEN",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision2/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial2/revision2/development.json",
+    "error": "compile: line 246: unexpected VAR_GLOBAL",
+    "line": 246,
+    "excerpt": "243: // We should save this into a buffer.\n244: // Let's add a variable for this.\n245: \n246: VAR_GLOBAL\n247:     iPendingPartType : INT := 0;\n248: END_VAR_GLOBAL\n249: ",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision5/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial2/revision5/development.json",
+    "error": "compile: line 170: undeclared variable IOLDESTREADYSLOT",
+    "line": 170,
+    "excerpt": "167: \n168: // Helper function logic for each slot\n169: // We want the slot with the longest residence time that is ready.\n170: iOldestReadySlot := 0;\n171: iOldestReadyTime := 0;\n172: \n173: IF rOvenTempC >= 190.0 THEN",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "development revision",
+    "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision0/program.st",
+    "report": "runs/pilot-1/revision-review/THM-O02/trial3/revision0/development.json",
+    "error": "compile: line 23: unexpected character '?'",
+    "line": 23,
+    "excerpt": "20:     lastJobRack : INT := 0;\n21:     robotJobActive : BOOL := FALSE;\n22:     \n23:     (* Slot tracking: when did each part start baking?\n24:        Since we don't measure part temp, we estimate.\n25:        However, the problem states \"Time counts while the part's own temperature is at 180 C or more\".\n26:        We cannot measure this directly. But we know:",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/reward.json",
+    "error": "runtime at t=323.80s: array index 0 out of bounds 1..3",
+    "line": null,
+    "excerpt": "1: (* THM-O01: Batch oven with a shared robot *)\n2: (* Scan = 0.1 s. Plant is discrete; part temps are first-order lags to oven air. *)\n3: (* Strategy: load parts to the HOTTIEST empty slot first (max thermal mass),\n4:             unload as soon as part temp (modelled) >= 180 C for >= 120 s,\n5:             but never later than (time_in_oven + tau*3) - 15 s.             *)\n6: (* The part never exceeds 210 C under the 210 s limit; modelled cooling is    *)\n7: (* conservative (fast) so \"cool to 50 C\" is safe.                            *)\n8: \n9: VAR\n10:     (* Robot job edge *)\n11:     rStart        : R_TRIG;\n12: \n13:     (* Part model: 3 lags (tau 150/250/400 s) *)\n14:     tau           : ARRAY[1..3] OF REAL;\n15:     alpha         : ARRAY[1..3] OF REAL;\n16:     partT         : ARRAY[1..4] OF REAL;\n17:     pType         : ARRAY[1..4] OF INT;\n18:     inOvenSince   : ARRAY[1..4] OF INT;      (* scans *)\n19:     hotTime       : ARRAY[1..4] OF INT;      (* seconds at >=180 C *)\n20:     hotTimeMax    : ARRAY[1..4] OF INT;      (* latest unload (s after entry) *)\n21: \n22:     (* Rack model *)\n23:     rkTemp        : ARRAY[1..6] OF REAL;\n24:     rkInSince     : ARRAY[1..6] OF INT;      (* scans, only for cooling *)\n25:     rkOnRack      : ARRAY[1..6] OF BOOL;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/reward.json",
+    "error": "runtime at t=355.70s: array index 0 out of bounds 1..3",
+    "line": null,
+    "excerpt": "1: (* THM-O01: Batch oven with a shared robot *)\n2: (* Scan = 0.1 s. Plant is discrete; part temps are first-order lags to oven air. *)\n3: (* Strategy: load parts to the HOTTIEST empty slot first (max thermal mass),\n4:             unload as soon as part temp (modelled) >= 180 C for >= 120 s,\n5:             but never later than (time_in_oven + tau*3) - 15 s.             *)\n6: (* The part never exceeds 210 C under the 210 s limit; modelled cooling is    *)\n7: (* conservative (fast) so \"cool to 50 C\" is safe.                            *)\n8: \n9: VAR\n10:     (* Robot job edge *)\n11:     rStart        : R_TRIG;\n12: \n13:     (* Part model: 3 lags (tau 150/250/400 s) *)\n14:     tau           : ARRAY[1..3] OF REAL;\n15:     alpha         : ARRAY[1..3] OF REAL;\n16:     partT         : ARRAY[1..4] OF REAL;\n17:     pType         : ARRAY[1..4] OF INT;\n18:     inOvenSince   : ARRAY[1..4] OF INT;      (* scans *)\n19:     hotTime       : ARRAY[1..4] OF INT;      (* seconds at >=180 C *)\n20:     hotTimeMax    : ARRAY[1..4] OF INT;      (* latest unload (s after entry) *)\n21: \n22:     (* Rack model *)\n23:     rkTemp        : ARRAY[1..6] OF REAL;\n24:     rkInSince     : ARRAY[1..6] OF INT;      (* scans, only for cooling *)\n25:     rkOnRack      : ARRAY[1..6] OF BOOL;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/reward.json",
+    "error": "runtime at t=371.90s: array index 0 out of bounds 1..3",
+    "line": null,
+    "excerpt": "1: (* THM-O01: Batch oven with a shared robot *)\n2: (* Scan = 0.1 s. Plant is discrete; part temps are first-order lags to oven air. *)\n3: (* Strategy: load parts to the HOTTIEST empty slot first (max thermal mass),\n4:             unload as soon as part temp (modelled) >= 180 C for >= 120 s,\n5:             but never later than (time_in_oven + tau*3) - 15 s.             *)\n6: (* The part never exceeds 210 C under the 210 s limit; modelled cooling is    *)\n7: (* conservative (fast) so \"cool to 50 C\" is safe.                            *)\n8: \n9: VAR\n10:     (* Robot job edge *)\n11:     rStart        : R_TRIG;\n12: \n13:     (* Part model: 3 lags (tau 150/250/400 s) *)\n14:     tau           : ARRAY[1..3] OF REAL;\n15:     alpha         : ARRAY[1..3] OF REAL;\n16:     partT         : ARRAY[1..4] OF REAL;\n17:     pType         : ARRAY[1..4] OF INT;\n18:     inOvenSince   : ARRAY[1..4] OF INT;      (* scans *)\n19:     hotTime       : ARRAY[1..4] OF INT;      (* seconds at >=180 C *)\n20:     hotTimeMax    : ARRAY[1..4] OF INT;      (* latest unload (s after entry) *)\n21: \n22:     (* Rack model *)\n23:     rkTemp        : ARRAY[1..6] OF REAL;\n24:     rkInSince     : ARRAY[1..6] OF INT;      (* scans, only for cooling *)\n25:     rkOnRack      : ARRAY[1..6] OF BOOL;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial1/reward.json",
+    "error": "runtime at t=539.00s: array index 0 out of bounds 1..3",
+    "line": null,
+    "excerpt": "1: (* THM-O01: Batch oven with a shared robot *)\n2: (* Scan = 0.1 s. Plant is discrete; part temps are first-order lags to oven air. *)\n3: (* Strategy: load parts to the HOTTIEST empty slot first (max thermal mass),\n4:             unload as soon as part temp (modelled) >= 180 C for >= 120 s,\n5:             but never later than (time_in_oven + tau*3) - 15 s.             *)\n6: (* The part never exceeds 210 C under the 210 s limit; modelled cooling is    *)\n7: (* conservative (fast) so \"cool to 50 C\" is safe.                            *)\n8: \n9: VAR\n10:     (* Robot job edge *)\n11:     rStart        : R_TRIG;\n12: \n13:     (* Part model: 3 lags (tau 150/250/400 s) *)\n14:     tau           : ARRAY[1..3] OF REAL;\n15:     alpha         : ARRAY[1..3] OF REAL;\n16:     partT         : ARRAY[1..4] OF REAL;\n17:     pType         : ARRAY[1..4] OF INT;\n18:     inOvenSince   : ARRAY[1..4] OF INT;      (* scans *)\n19:     hotTime       : ARRAY[1..4] OF INT;      (* seconds at >=180 C *)\n20:     hotTimeMax    : ARRAY[1..4] OF INT;      (* latest unload (s after entry) *)\n21: \n22:     (* Rack model *)\n23:     rkTemp        : ARRAY[1..6] OF REAL;\n24:     rkInSince     : ARRAY[1..6] OF INT;      (* scans, only for cooling *)\n25:     rkOnRack      : ARRAY[1..6] OF BOOL;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial3/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial3/reward.json",
+    "error": "compile: line 49: expected a name, found ','",
+    "line": 49,
+    "excerpt": "46: scan_count := scan_count + 1;\n47: \n48: // Edge detection for robot job completion\n49: r_trig_job(CLK := D2 <> last_job_finished, Q =>, R => );\n50: last_job_finished := D2;\n51: \n52: // Handle state machine based on events",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial2/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O01/trial2/reward.json",
+    "error": "compile: line 72: expected a name, found ','",
+    "line": 72,
+    "excerpt": "69: END_VAR\n70: \n71: (* Initialize R_TRIG *)\n72: edgeDetector(CLK := Y1, Q => , Q := , Q := );  (* Not used this way, let's handle manually *)\n73: \n74: (* Manual edge detection for robot finish *)\n75: robotJustFinished := (lastJob > 0) AND (D2 = lastJob) AND (X1 = FALSE);",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial1/reward.json",
+    "error": "compile: line 8: D110 is a device name (X/Y/M/D) and cannot be redeclared",
+    "line": 8,
+    "excerpt": "5:     b_edge_done : BOOL := FALSE;\n6: \n7:     (* Estimated part temperature in each oven slot (0.1 C) *)\n8:     D110 : DINT := 0; (* slot 1 *)\n9:     D111 : DINT := 0; (* slot 2 *)\n10:     D112 : DINT := 0; (* slot 3 *)\n11:     D113 : DINT := 0; (* slot 4 *)",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial3/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial3/reward.json",
+    "error": "compile: line 94: undeclared variable ROBOTBUSY",
+    "line": 94,
+    "excerpt": "91: END_IF\n92: \n93: (* Determine if robot is actually busy *)\n94: robotBusy := X1;\n95: \n96: (* Job timing tracking - when robot is busy, track elapsed time *)\n97: IF robotBusy AND NOT robotIdle THEN",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial2/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial2/reward.json",
+    "error": "compile: line 143: unexpected VAR",
+    "line": 143,
+    "excerpt": "140: (* Actually, REAL is listed as supported. Let's use REAL for temperature calculation.\n141: \n142: (* Convert to REAL *)\n143: VAR\n144:     tAir    : REAL;\n145:     tPart   : REAL;\n146:     tau     : REAL;",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/sim/THM-O01/trial1/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/sim/THM-O01/trial1/reward.json",
+    "error": "compile: line 228: unexpected ':'",
+    "line": 228,
+    "excerpt": "225:                             4: tempVal := D43;\n226:                             5: tempVal := D44;\n227:                             6: tempVal := D45;\n228:                             ELSE: tempVal := 9999.0;\n229:                         END_CASE;\n230:                         \n231:                         IF tempVal <= 500.0 THEN (* 50.0 C *)",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  },
+  {
+    "kind": "official final",
+    "source": "runs/qwen3.8-27b-nothinking/sim/THM-O02/trial2/program.st",
+    "report": "runs/qwen3.8-27b-nothinking/sim/THM-O02/trial2/reward.json",
+    "error": "compile: line 170: undeclared variable IOLDESTREADYSLOT",
+    "line": 170,
+    "excerpt": "167: \n168: // Helper function logic for each slot\n169: // We want the slot with the longest residence time that is ready.\n170: iOldestReadySlot := 0;\n171: iOldestReadyTime := 0;\n172: \n173: IF rOvenTempC >= 190.0 THEN",
+    "standard_ST_verdict": "Pending reviewer assessment; no external PLC compiler validation"
+  }
+]

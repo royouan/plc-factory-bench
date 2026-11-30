@@ -1,0 +1,647 @@
+{
+  "ranking": [
+    "conditions_passed",
+    "conditions_without_error",
+    "safe_conditions",
+    "goals_met",
+    "sum_progress_fraction",
+    "negative_violation_count"
+  ],
+  "tie_break": "earliest revision",
+  "uses_hidden_scores": false,
+  "official_scores_unchanged": true,
+  "best": [
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.6785714285714286,
+        -3
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision3/program.st",
+      "sha256": "d0e8473f7e06c7b676c6f9a9f6cd0b3b20a3eb11bb84135d9274d2b5e23cb742"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 1,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision1/program.st",
+      "sha256": "719fb37747cd62721e74399fa3ae9457dfb58f422bdc3edacbffaf247680aa61"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        0,
+        2,
+        2.0,
+        -11
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision3/program.st",
+      "sha256": "123ab37ddaef8945c6aaf08ee8ad8d0d77f7254afbc4a7a091f014738e5e30e2"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 2,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision2/program.st",
+      "sha256": "6a86432e19d158bc472ecf2081610be391ff03cbb1784ef46f9d452841596bb3"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision3/program.st",
+      "sha256": "a1638e4c0cbb101200651fa138b46e58f4a1384762e11055ecd8ce1d85508fc9"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 1,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision1/program.st",
+      "sha256": "f74b02e8659112548bdc65bda6e9892c98f557d11ffaef4e2fc6284d85de16e7"
+    }
+  ],
+  "all_revisions": [
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision0/program.st",
+      "sha256": "5a9733dc97ef0bfadcb55b73cb8db6cf1c5cc87944bf9a5558ae70942f565fa2"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 1,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision1/program.st",
+      "sha256": "05ee6cb2066cfa4dea67abdc1c35ddab6782ca0f58838fbb2e0ca5b67e4b92f6"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 2,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.0,
+        -2
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision2/program.st",
+      "sha256": "a7694f5d123460c8af929239493647730f686577cc82fc37571449c95b10c910"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.6785714285714286,
+        -3
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision3/program.st",
+      "sha256": "d0e8473f7e06c7b676c6f9a9f6cd0b3b20a3eb11bb84135d9274d2b5e23cb742"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 4,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.6785714285714286,
+        -3
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision4/program.st",
+      "sha256": "d0e8473f7e06c7b676c6f9a9f6cd0b3b20a3eb11bb84135d9274d2b5e23cb742"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial1",
+      "revision": 5,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial1/revision5/program.st",
+      "sha256": "f27b7d9bf5c6b41a5cfb0a7834d86a0312225be812119563e35028a48f08b863"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision0/program.st",
+      "sha256": "63f3024993f4a2af5b8165419fb7c10534f3430582e04759218e695ab7432de5"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 1,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision1/program.st",
+      "sha256": "719fb37747cd62721e74399fa3ae9457dfb58f422bdc3edacbffaf247680aa61"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 2,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.0,
+        -2
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision2/program.st",
+      "sha256": "fc5c3f23f09740acddf24ba227abd6433b4e90cabddc8b4dcaab4c88976daa91"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.0,
+        -2
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision3/program.st",
+      "sha256": "2ff3a9ef1914b58596e314de9d0690edac884130149eb8f5546a743016908614"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 4,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision4/program.st",
+      "sha256": "387475ede7583f80a155ce69b90469443a03587b50c5fe45c59383af0cf25e96"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial2",
+      "revision": 5,
+      "rank": [
+        0,
+        2,
+        1,
+        0,
+        0.39285714285714285,
+        -1
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial2/revision5/program.st",
+      "sha256": "b989aa7459166e83bfe96d3dfda73bbe26d05ee246b71a4f7fefce24a4137931"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision0/program.st",
+      "sha256": "17f024fbbdc5ddb7726af434512c058648343dc1f5ccde1961203ea1ba3ba07b"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 1,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision1/program.st",
+      "sha256": "b52cbd3db7be2e746ae1ba032280703901ac14e707eebc33c4f13bcbbd7fe840"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 2,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision2/program.st",
+      "sha256": "fc341bbc850cb43ef7bf441dcd1fa14536e8afdf99b1d4c8d0c709e8f0786d7d"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        0,
+        2,
+        2.0,
+        -11
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision3/program.st",
+      "sha256": "123ab37ddaef8945c6aaf08ee8ad8d0d77f7254afbc4a7a091f014738e5e30e2"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 4,
+      "rank": [
+        0,
+        2,
+        0,
+        2,
+        2.0,
+        -11
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision4/program.st",
+      "sha256": "30a801be8edbc45a3634e243903633d06ada30f08c5cadf8891cfbacbf91be32"
+    },
+    {
+      "task": "THM-O01",
+      "trial": "trial3",
+      "revision": 5,
+      "rank": [
+        0,
+        2,
+        0,
+        2,
+        2.0,
+        -11
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O01/trial3/revision5/program.st",
+      "sha256": "af430273acdc3668c39cca680980d5b9ebc63f3b07304a1b7ca0397ab88a8aa3"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision0/program.st",
+      "sha256": "7b059253107f7083cb99cd2130b81b736967e7dd30952614c87de64265cd526e"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 1,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision1/program.st",
+      "sha256": "0c2eac2b112696b0f03f00b5ce44ad94a9f18600c03a81f3a42f7f9c82b3d998"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 2,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision2/program.st",
+      "sha256": "6a86432e19d158bc472ecf2081610be391ff03cbb1784ef46f9d452841596bb3"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision3/program.st",
+      "sha256": "f8d39b798a168d3b765f1ec2894799dea5dfc2e38e3d7553b679defc4a284eef"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 4,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision4/program.st",
+      "sha256": "282f73a92c8fe57f029b4d02184ece6b0cb552024dc2e2a34d342ef1226df592"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial1",
+      "revision": 5,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial1/revision5/program.st",
+      "sha256": "98a5f303d2a3bb99aad37790bbbe0dbcb1d22915291cc74db3e7d61ec5521f9e"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision0/program.st",
+      "sha256": "2a8c6828d22fa0644c21d63675c5f2ed94423a1d274fac516d647b1491e41b11"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 1,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        0.0,
+        -4
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision1/program.st",
+      "sha256": "5b115c2a60e14e4810249d39055e6033a24364f3056c6703a18faf574baa5128"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 2,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision2/program.st",
+      "sha256": "eb57ac1506127a06e818e66679788170a863f66b7a863fb1e0fbe4c2ccebbe37"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision3/program.st",
+      "sha256": "a1638e4c0cbb101200651fa138b46e58f4a1384762e11055ecd8ce1d85508fc9"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 4,
+      "rank": [
+        0,
+        2,
+        0,
+        0,
+        1.6071428571428572,
+        -7
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision4/program.st",
+      "sha256": "23b9b69883bfaf543919d45a2c8ee14016c24818ee49a90e624d6419b4977df9"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial2",
+      "revision": 5,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial2/revision5/program.st",
+      "sha256": "0aa4c4198d4723998b4898317d365f931c2db778024341d3b4df3788607e6702"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 0,
+      "rank": [
+        0,
+        0,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision0/program.st",
+      "sha256": "cb074df0cc14116156ee2f967f09096e16a5151fa914243e064935dad7866594"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 1,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision1/program.st",
+      "sha256": "f74b02e8659112548bdc65bda6e9892c98f557d11ffaef4e2fc6284d85de16e7"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 2,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision2/program.st",
+      "sha256": "b4e6dc5ae97048d531cda60c3df1d322544159a16a08aeb008b2400c15d90d57"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 3,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision3/program.st",
+      "sha256": "760b7652ba99a8c09f7709c3d77ba016cd48bf84307125b9a13d5c97800343eb"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 4,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision4/program.st",
+      "sha256": "a1a82dabc9966a0b7160532c0a77d00652735b890f66e7171285acf3dda602a5"
+    },
+    {
+      "task": "THM-O02",
+      "trial": "trial3",
+      "revision": 5,
+      "rank": [
+        0,
+        2,
+        2,
+        0,
+        0.0,
+        0
+      ],
+      "source": "runs/pilot-1/revision-review/THM-O02/trial3/revision5/program.st",
+      "sha256": "6aa1fa0bd2c8589bc664f21d3ae7096ebdc552713e5f2997f9143f563eba6bae"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    [
+      "THM-O01",
+      2
+    ],
+    [
+      "THM-O01",
+      3
+    ],
+    [
+      "THM-O02",
+      1
+    ],
+    [
+      "THM-O02",
+      2
+    ],
+    [
+      "THM-O02",
+      3
+    ]
+  ],
+  "max_workers": 5,
+  "eval_sha256": "7512652f1ad1ca6692b8df97e45b648662908bbad64454586444f469ec24428e",
+  "change": "Only per-worker trial iterator narrowed; same original evaluation logic.",
+  "infrastructure_abort": "O01 trial2 interrupted before final result to enable batching; restarted from scratch.",
+  "completed_preserved": "O01 trial1",
+  "server_max_num_seqs": 5
+}

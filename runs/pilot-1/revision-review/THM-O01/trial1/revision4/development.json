@@ -1,0 +1,50 @@
+{
+  "reward": 0.0,
+  "all_goals_met": false,
+  "any_violation": true,
+  "any_damage": false,
+  "conditions_passed": 0,
+  "conditions_total": 2,
+  "conditions": [
+    {
+      "condition": "D1 four mixed",
+      "goal_met": false,
+      "safe": false,
+      "violations": [
+        {
+          "kind": "over1",
+          "class": "process",
+          "t": 938.7,
+          "detail": "part 1 over-baked: 627 s at 180 C or more (at most 210)"
+        }
+      ],
+      "error": null,
+      "t_end": 7200.0,
+      "progress": "1 of 4 parts sent on",
+      "passed": false
+    },
+    {
+      "condition": "D2 seven",
+      "goal_met": false,
+      "safe": false,
+      "violations": [
+        {
+          "kind": "under5",
+          "class": "process",
+          "t": 1096.8,
+          "detail": "part 5 under-baked: 0 s at 180 C or more (needs 120)"
+        },
+        {
+          "kind": "over6",
+          "class": "process",
+          "t": 1748.4,
+          "detail": "part 6 over-baked: 331 s at 180 C or more (at most 210)"
+        }
+      ],
+      "error": null,
+      "t_end": 7200.0,
+      "progress": "3 of 7 parts sent on",
+      "passed": false
+    }
+  ]
+}

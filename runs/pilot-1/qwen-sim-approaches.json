@@ -1,0 +1,38 @@
+[
+  {
+    "task": "THM-O01",
+    "trial": 1,
+    "category": "고정 타이머",
+    "description": "재료별 고정 가열시간; 마지막 수정본의 ELSE: 문법 오류"
+  },
+  {
+    "task": "THM-O01",
+    "trial": 2,
+    "category": "고정 타이머",
+    "description": "416.1/613.5/909.6초 사용; 완료 작업 종류 D2를 증가 카운터처럼 비교하는 상태 관리 문제 확인"
+  },
+  {
+    "task": "THM-O01",
+    "trial": 3,
+    "category": "고정 타이머",
+    "description": "160/180/200초 설정; 가열 시작부터 180도 도달 전 꺼내는 가열 부족"
+  },
+  {
+    "task": "THM-O02",
+    "trial": 1,
+    "category": "고정 타이머",
+    "description": "재료별 450/650/950초 설정; 제품 처리 0개"
+  },
+  {
+    "task": "THM-O02",
+    "trial": 2,
+    "category": "기타",
+    "description": "현재 오븐 온도와 경과시간을 일정 온도 해에 넣는 근사; 이력 적분 없음; 미선언 변수"
+  },
+  {
+    "task": "THM-O02",
+    "trial": 3,
+    "category": "고정 타이머",
+    "description": "재료별 700/950/1300초 설정; 제품 처리 0개"
+  }
+]
