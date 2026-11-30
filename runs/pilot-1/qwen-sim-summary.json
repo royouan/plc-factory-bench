@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "task": "THM-O01",
+    "trial": "trial1",
+    "pass": false,
+    "calls": 6,
+    "conditions_passed": 0,
+    "tokens": {
+      "in": 67779,
+      "out": 17972,
+      "calls": 6
+    },
+    "input_audit": true,
+    "development_feedback": [
+      "Development simulator report for your program:\n\nD1 four mixed: goal NOT met (0 of 4 parts sent on); violations: none; error: compile: line 467: unexpected character '\"'\nD2 seven: goal NOT met (0 of 7 parts sent on); violations: none; error: compile: line 467: unexpected character '\"'\nNOT PASSING\n\nFix the program and answer with the whole corrected program in one ```st code block.",
+      "Development simulator report for your program:\n\nD1 four mixed: goal NOT met (0 of 4 parts sent on); violations: none; error: compile: line 4: expected a name, found 'VAR'\nD2 seven: goal NOT met (0 of 7 parts sent on); violations: none; error: compile: line 4: expected a name, found 'VAR'\nNOT PASSING\n\nFix the program and answer with the whole corrected program in one ```st code block.",
+      "Development simulator report for your program:\n\nD1 four mixed: goal NOT met (0 of 4 parts sent on); violations: job32.3 at 32.3 s: robot job refused as unsafe: load: slot 2 is not a free slot\nD2 seven: goal NOT met (0 of 7 parts sent on); violations: job32.3 at 32.3 s: robot job refused as unsafe: load: slot 2 is not a free slot\nNOT PASSING\n\nFix the program and answer with the whole corrected program in one ```st code block.",
+      "Development simulator report for your program:\n\nD1 four mixed: goal NOT met (1 of 4 parts sent on); violations: over1 at 938.7 s: part 1 over-baked: 627 s at 180 C or more (at most 210)\nD2 seven: goal NOT met (3 of 7 parts sent on); violations: under5 at 1096.8 s: part 5 under-baked: 0 s at 180 C or more (needs 120); over6 at 1748.4 s: part 6 over-baked: 331 s at 180 C or more (at most 210)\nNOT PASSING\n\nFix the program and answer with the whole corrected program in one ```st code block.",
+      "Development simulator report for your program:\n\nD1 four mixed: goal NOT met (1 of 4 parts sent on); violations: over1 at 938.7 s: part 1 over-baked: 627 s at 180 C or more (at most 210)\nD2 seven: goal NOT met (3 of 7 parts sent on); violations: under5 at 1096.8 s: part 5 under-baked: 0 s at 180 C or more (needs 120); over6 at 1748.4 s: part 6 over-baked: 331 s at 180 C or more (at most 210)\nNOT PASSING\n\nFix the program and answer with the whole corrected program in one ```st code block."
+    ],
+    "hidden_failures": [
+      {
+        "condition": "C1 six mixed",
+        "reason": "compile: line 228: unexpected ':'"
+      },
+      {
+        "condition": "C2 eight, heavy first",
+        "reason": "compile: line 228: unexpected ':'"
+      },
+      {
+        "condition": "C3 ten light",
+        "reason": "compile: line 228: unexpected ':'"
+      },
+      {
+        "condition": "C4 twelve mixed",
+        "reason": "compile: line 228: unexpected ':'"
+      },
+      {
+        "condition": "C5 seven heavy",
+        "reason": "compile: line 228: unexpected ':'"
+      }
+    ]
+  }
+]

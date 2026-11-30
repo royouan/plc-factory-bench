@@ -16,5 +16,13 @@
   "harness": "Unmodified eval/run_api.py",
   "authorization": "User explicitly requested sim execution",
   "comparison": "Same thinking-off server and checkpoint as nosim; fresh initial generations; maximum five development-feedback revisions; hidden conditions used only for final grading.",
-  "rounds": 5
+  "rounds": 5,
+  "parallelization": {
+    "server_max_num_seqs": 5,
+    "workers": 5,
+    "reason": "User requested faster GPU execution",
+    "preserved": "O01 trial1 complete",
+    "aborted": "O01 trial2 incomplete sequential attempt; restarted without feedback reuse",
+    "batching_caveat": "Batching can change numerical generation results; first completed trial used sequential server."
+  }
 }

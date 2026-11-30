@@ -1,0 +1,1 @@
+{"model": "qwen3.8-27b-nothinking", "mode": "sim", "task": "THM-O01", "difficulty": "medium", "trial": 1, "reward_json": "runs/qwen3.8-27b-nothinking/sim/THM-O01/trial1/reward.json", "cost_usd": null, "tokens_in": 67779, "tokens_out": 17972}
