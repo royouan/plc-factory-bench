@@ -8,9 +8,7 @@ grading, chosen so that waiting until the oven "looks right" is too slow:
   to the program, and can only be inferred from the zone temperatures it reads.
 - Board tracking, as on production ovens: a board is good only if every heated zone it crosses is within
   5 C of the board's recipe while the board's centre is inside that zone, and its profile is in window.
-- The time limit sits between a program that predicts when each zone will be ready for an arriving board
-  and the best program that only reacts to the present temperatures (changes zones as the last old board
-  clears them, then waits until every zone is in tolerance). See scripts/thm_p01_limits.py.
+- The time limit is set per condition (see the brief).
 
 Zone rates are assumptions (the calibration data hold no changeover logs); the ranges are broad on purpose.
 """

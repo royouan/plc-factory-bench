@@ -209,6 +209,33 @@
       txt(ctx, T0("through-thickness layers (surface, mid-plane, surface)", "두께 방향 층 (표면, 중앙, 표면)"), W / 2, y0 + hh + 30, C.dim, 10, "center");
     },
   };
+  RENDER["THM-O01"] = {
+    h: 250,
+    draw(ctx, W, s) {
+      const ox = 40, oy = 60, sw = 70;
+      ctx.fillStyle = s.door ? "#7a3a1a" : "#5a2a1a"; ctx.fillRect(ox - 10, oy - 10, sw * 4 + 30, 120);
+      txt(ctx, `${T0("oven air", "오븐 공기")} ${s.air.toFixed(1)} °C${s.door ? T0(" · door open", " · 문 열림") : ""}`, ox, 36, s.door ? C.hot : C.ink, 12);
+      s.slots.forEach((p, k) => {
+        const x = ox + k * (sw + 2);
+        ctx.strokeStyle = C.dim; ctx.strokeRect(x, oy, sw - 4, 96);
+        if (p) { ctx.fillStyle = [C.a, C.b, C.ok][p[1] - 1]; ctx.fillRect(x + 6, oy + 30, sw - 16, 40);
+          txt(ctx, `#${p[0]}`, x + sw / 2 - 2, oy + 22, C.ink, 10, "center");
+          txt(ctx, `${p[2].toFixed(0)}°`, x + sw / 2 - 2, oy + 54, "#111", 11, "center");
+          txt(ctx, `${p[3]}s`, x + sw / 2 - 2, oy + 88, p[3] > 210 ? C.bad : p[3] >= 120 ? C.ok : C.dim, 10, "center"); }
+      });
+      const rx = ox + sw * 4 + 60;
+      txt(ctx, T0("cooling rack", "냉각대"), rx, 36, C.dim, 10);
+      s.rack.forEach((p, r) => {
+        const x = rx + (r % 3) * 62, y = oy + Math.floor(r / 3) * 52;
+        ctx.strokeStyle = C.dim; ctx.strokeRect(x, y, 56, 44);
+        if (p) { ctx.fillStyle = [C.a, C.b, C.ok][p[1] - 1]; ctx.fillRect(x + 4, y + 4, 48, 20);
+          txt(ctx, `#${p[0]} ${p[2].toFixed(0)}°`, x + 28, y + 38, p[2] <= 50 ? C.ok : C.ink, 10, "center"); }
+      });
+      txt(ctx, `${T0("waiting", "대기")} ${s.q} · ${T0("sent", "배출")} ${s.out}`, W - 14, 22, C.ink, 12, "right");
+      txt(ctx, T0("slot: part # · true part temperature · seconds at 180 °C or more", "칸: 부품 번호 · 실제 부품 온도 · 180 °C 이상 누적 초"), ox, oy + 140, C.dim, 10);
+    },
+  };
+  RENDER["THM-O02"] = RENDER["THM-O01"];
   RENDER["THM-P01"] = RENDER["THM-H01"];
   RENDER["THM-Q01"] = {
     h: 260,
