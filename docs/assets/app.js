@@ -293,29 +293,75 @@
     },
   };
   RENDER["THM-O01"] = {
-    h: 250,
-    draw(ctx, W, s) {
-      const ox = 40, oy = 60, sw = 70;
-      ctx.fillStyle = s.door ? "#7a3a1a" : "#5a2a1a"; ctx.fillRect(ox - 10, oy - 10, sw * 4 + 30, 120);
-      txt(ctx, `${T0("oven air", "오븐 공기")} ${s.air.toFixed(1)} °C${s.door ? T0(" · door open", " · 문 열림") : ""}`, ox, 36, s.door ? C.hot : C.ink, 12);
+    h: 430,
+    draw(ctx, W, s, ex) {
+      const F = (sz, w) => `${w || 400} ${sz}px "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+      const t = (str, x, y, col, sz, al, w) => { ctx.fillStyle = col; ctx.font = F(sz, w); ctx.textAlign = al || "left"; ctx.fillText(str, x, y); };
+      const TYPE = [[T0("small", "작은 부품"), "#6fb2d2"], [T0("medium", "중간 부품"), "#e4a83a"], [T0("large", "큰 부품"), "#5fbf85"]];
+      // ---- header: oven air and door
+      t(T0("Oven air", "오븐 공기 온도"), 20, 30, C.dim, 13);
+      t(`${s.air.toFixed(0)} °C`, 20, 62, s.air < 200 ? C.hot : C.ink, 30, "left", 700);
+      if (s.door) {
+        ctx.fillStyle = "#7a1f1a"; ctx.beginPath(); ctx.roundRect(150, 36, 118, 32, 8); ctx.fill();
+        t(T0("DOOR OPEN", "문 열림"), 209, 58, "#ffd2cc", 16, "center", 700);
+      } else t(T0("door closed", "문 닫힘"), 160, 58, C.dim, 14);
+      t(`${T0("waiting", "대기")} ${s.q} · ${T0("sent on", "배출")} ${s.out}`, W - 20, 30, C.ink, 14, "right");
+      // ---- air temperature history (last 5 min)
+      const gx = 300, gy = 18, gw = W - 320 - 130, gh = 52;
+      if (ex && ex.trace) {
+        const now = s.t, from = now - 300, pts = [];
+        for (let i = ex.idx; i >= 0; i--) { const q = ex.trace[i]; if (!q || q.t < from) break; pts.unshift(q); }
+        const Y = v => gy + gh - (Math.max(150, Math.min(210, v)) - 150) / 60 * gh, X = tt => gx + (tt - from) / 300 * gw;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(gx, gy, gw, gh);
+        ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(gx, Y(205)); ctx.lineTo(gx + gw, Y(205)); ctx.stroke(); ctx.setLineDash([]);
+        pts.forEach(q => { if (q.door) { ctx.fillStyle = "rgba(239,107,96,0.25)"; ctx.fillRect(X(q.t) - 1, gy, 3, gh); } });
+        ctx.strokeStyle = C.hot; ctx.lineWidth = 2; ctx.beginPath();
+        pts.forEach((q, i) => i ? ctx.lineTo(X(q.t), Y(q.air)) : ctx.moveTo(X(q.t), Y(q.air))); ctx.stroke();
+        t("205", gx - 4, Y(205) + 4, C.dim, 10, "right"); t("150", gx - 4, gy + gh, C.dim, 10, "right");
+        t(T0("air, last 5 min (red = door open)", "최근 5분 공기 온도 (빨강 = 문 열림)"), gx + gw, gy + gh + 14, C.dim, 11, "right");
+      }
+      // ---- oven slots
+      const ox = 20, oy = 96, sw = 118, sh = 250;
+      ctx.fillStyle = s.door ? "#3a1714" : "#2a1a12"; ctx.beginPath(); ctx.roundRect(ox - 8, oy - 8, sw * 4 + 22, sh + 16, 10); ctx.fill();
+      if (s.door) { ctx.strokeStyle = "#ef6b60"; ctx.lineWidth = 3; ctx.stroke(); }
+      t(T0("OVEN (4 slots)", "오븐 (4칸)"), ox, oy + sh + 30, C.dim, 12);
       s.slots.forEach((p, k) => {
-        const x = ox + k * (sw + 2);
-        ctx.strokeStyle = C.dim; ctx.strokeRect(x, oy, sw - 4, 96);
-        if (p) { ctx.fillStyle = [C.a, C.b, C.ok][p[1] - 1]; ctx.fillRect(x + 6, oy + 30, sw - 16, 40);
-          txt(ctx, `#${p[0]}`, x + sw / 2 - 2, oy + 22, C.ink, 10, "center");
-          txt(ctx, `${p[2].toFixed(0)}°`, x + sw / 2 - 2, oy + 54, "#111", 11, "center");
-          txt(ctx, `${p[3]}s`, x + sw / 2 - 2, oy + 88, p[3] > 210 ? C.bad : p[3] >= 120 ? C.ok : C.dim, 10, "center"); }
+        const x = ox + k * (sw + 2), y = oy;
+        ctx.fillStyle = "#17171b"; ctx.beginPath(); ctx.roundRect(x, y, sw - 4, sh, 8); ctx.fill();
+        if (!p) { t(T0("empty", "비어 있음"), x + sw / 2 - 2, y + sh / 2, C.dim, 13, "center"); return; }
+        const [id, ty, temp, above] = p, [tn, tc] = TYPE[ty - 1];
+        t(`#${id}`, x + 10, y + 24, C.ink, 16, "left", 700);
+        ctx.fillStyle = tc; ctx.beginPath(); ctx.roundRect(x + 10, y + 34, sw - 24, 22, 5); ctx.fill();
+        t(tn, x + sw / 2 - 2, y + 50, "#111", 12, "center", 600);
+        t(T0("inside", "부품 속"), x + 10, y + 82, C.dim, 11);
+        t(`${temp.toFixed(0)} °C`, x + 10, y + 106, temp >= 180 ? "#ffb08a" : C.ink, 22, "left", 700);
+        t(T0("(PLC cannot see)", "(PLC는 모름)"), x + 10, y + 122, C.dim, 10);
+        // bake bar: seconds at 180 C or more, window 120-210 s
+        const bx = x + 10, by = y + 140, bw = sw - 24, bh = 74, max = 260, Yb = v => by + bh - Math.min(v, max) / max * bh;
+        ctx.fillStyle = "#26262c"; ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = "rgba(95,191,133,0.25)"; ctx.fillRect(bx, Yb(210), bw, Yb(120) - Yb(210));
+        const col = above > 210 ? C.bad : above >= 120 ? C.ok : "#9aa0a6";
+        ctx.fillStyle = col; ctx.fillRect(bx + bw * 0.3, Yb(above), bw * 0.4, by + bh - Yb(above));
+        t("210", bx + bw, Yb(210) + 4, C.dim, 9, "right"); t("120", bx + bw, Yb(120) + 4, C.dim, 9, "right");
+        t(`${above}${T0(" s at 180+", "초 (180°↑)")}`, x + sw / 2 - 2, by + bh + 18, col, 12, "center", 600);
+        const st = above > 210 ? T0("over-baked", "과하게 익음") : above >= 120 ? T0("ready", "꺼낼 때") : T0("baking", "굽는 중");
+        t(st, x + sw / 2 - 2, by + bh + 34, col, 11, "center");
       });
-      const rx = ox + sw * 4 + 60;
-      txt(ctx, T0("cooling rack", "냉각대"), rx, 36, C.dim, 10);
+      // ---- cooling rack
+      const rx = ox + sw * 4 + 40, ry = 96;
+      t(T0("COOLING RACK", "냉각대"), rx, oy + sh + 30, C.dim, 12);
       s.rack.forEach((p, r) => {
-        const x = rx + (r % 3) * 62, y = oy + Math.floor(r / 3) * 52;
-        ctx.strokeStyle = C.dim; ctx.strokeRect(x, y, 56, 44);
-        if (p) { ctx.fillStyle = [C.a, C.b, C.ok][p[1] - 1]; ctx.fillRect(x + 4, y + 4, 48, 20);
-          txt(ctx, `#${p[0]} ${p[2].toFixed(0)}°`, x + 28, y + 38, p[2] <= 50 ? C.ok : C.ink, 10, "center"); }
+        const x = rx + (r % 2) * 92, y = ry + Math.floor(r / 2) * 84;
+        ctx.fillStyle = "#17171b"; ctx.beginPath(); ctx.roundRect(x, y, 86, 76, 8); ctx.fill();
+        if (!p) return;
+        const [id, ty, temp] = p;
+        ctx.fillStyle = TYPE[ty - 1][1]; ctx.beginPath(); ctx.roundRect(x + 8, y + 8, 70, 16, 4); ctx.fill();
+        t(`#${id}`, x + 43, y + 20, "#111", 11, "center", 700);
+        t(`${temp.toFixed(0)} °C`, x + 43, y + 50, temp <= 50 ? C.ok : C.ink, 18, "center", 700);
+        t(temp <= 50 ? T0("ready to send", "내보내도 됨") : T0("cooling", "식는 중"), x + 43, y + 67, temp <= 50 ? C.ok : C.dim, 10, "center");
       });
-      txt(ctx, `${T0("waiting", "대기")} ${s.q} · ${T0("sent", "배출")} ${s.out}`, W - 14, 22, C.ink, 12, "right");
-      txt(ctx, T0("slot: part # · true part temperature · seconds at 180 °C or more", "칸: 부품 번호 · 실제 부품 온도 · 180 °C 이상 누적 초"), ox, oy + 140, C.dim, 10);
+      t(T0("Grey bar: seconds the part's inside has been at 180 °C or more. Take it out inside the green band (120 to 210 s).",
+           "막대: 부품 속이 180 °C 이상이었던 시간. 초록 구간(120~210초) 안에서 꺼내야 합니다."), 20, H0 - 14, C.dim, 12);
     },
   };
   RENDER["THM-O02"] = RENDER["THM-O01"];
@@ -381,6 +427,8 @@
       </div>`;
     const $ = k => root.querySelector(`[data-r="${k}"]`);
     const cv = $("cv"), ctx = cv.getContext("2d");
+    const DPR = Math.min(3, window.devicePixelRatio || 1);
+    cv.width = 760 * DPR; cv.height = R.h * DPR;
     const progRow = $("progs");
     programs.forEach(p => {
       const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.k = p.key;
@@ -425,9 +473,10 @@
     function draw() {
       const r = data.runs[ci], s = r.trace[idx];
       if (!s) return;
-      const W = cv.width; H0 = cv.height;
-      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, cv.height);
-      R.draw(ctx, W, s);
+      const W = 760; H0 = R.h;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H0);
+      R.draw(ctx, W, s, { trace: r.trace, idx });
       $("t").textContent = `t = ${s.t.toFixed(1)} s`;
       $("scrub").value = idx;
       $("outs").innerHTML = (opts.outputs || []).map(o => `<span class="${s.y.includes(o) ? "on" : ""}">${o}</span>`).join("");
