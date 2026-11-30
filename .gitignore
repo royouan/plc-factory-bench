@@ -3,3 +3,4 @@ jobs/
 results*.jsonl
 __pycache__/
 *.pyc
+faps_data/

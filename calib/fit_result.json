@@ -1,0 +1,122 @@
+{
+ "params": {
+  "tau": 23.30279882030364,
+  "air_factor": 1.0142621677742638,
+  "blend_mm": 716.236729496467,
+  "cool_air": 51.797790713130645,
+  "tau_cool": 5.020764202924309,
+  "vacuum_dwell_s": 0.24725654130950836
+ },
+ "runs": [
+  {
+   "id": "MD1",
+   "paste": "OM-565 HRL3",
+   "profile": "reference",
+   "speed_mm_s": 15.833333333333334,
+   "rmse": 11.292550599585404,
+   "peak_meas": 200.2,
+   "peak_sim": 181.22384861661158,
+   "t0": 28.4375
+  },
+  {
+   "id": "MD7",
+   "paste": "OM-565 HRL3",
+   "profile": "profile 2",
+   "speed_mm_s": 15.833333333333334,
+   "rmse": 8.521199454100982,
+   "peak_meas": 182.2,
+   "peak_sim": 167.0362512382163,
+   "t0": 34.053125
+  },
+  {
+   "id": "MD2",
+   "paste": "OM-565 HRL3",
+   "profile": "profile 3",
+   "speed_mm_s": 15.833333333333334,
+   "rmse": 9.551638806711155,
+   "peak_meas": 176.2,
+   "peak_sim": 161.06682521483077,
+   "t0": 32.849999999999994
+  },
+  {
+   "id": "MD9",
+   "paste": "OM-565 HRL3",
+   "profile": "profile 1",
+   "speed_mm_s": 17.5,
+   "rmse": 12.03083129986997,
+   "peak_meas": 194.5,
+   "peak_sim": 168.94289784286843,
+   "t0": 23.737499999999997
+  },
+  {
+   "id": "MD4",
+   "paste": "OM-565 HRL3",
+   "profile": "profile 3",
+   "speed_mm_s": 19.166666666666668,
+   "rmse": 9.014387450743868,
+   "peak_meas": 173.8,
+   "peak_sim": 159.93332748843733,
+   "t0": 23.868750000000006
+  },
+  {
+   "id": "I1",
+   "paste": "Durafuse LT",
+   "profile": "reference",
+   "speed_mm_s": 15.0,
+   "rmse": 15.383361508936241,
+   "peak_meas": 217.3,
+   "peak_sim": 217.39555619935592,
+   "t0": 18.919335937499998
+  },
+  {
+   "id": "I9",
+   "paste": "Durafuse LT",
+   "profile": "profile 1",
+   "speed_mm_s": 16.666666666666668,
+   "rmse": 9.193149303181567,
+   "peak_meas": 207.7,
+   "peak_sim": 202.19964179846903,
+   "t0": 31.25
+  },
+  {
+   "id": "I3",
+   "paste": "Durafuse LT",
+   "profile": "profile 3",
+   "speed_mm_s": 16.666666666666668,
+   "rmse": 7.973658700292177,
+   "peak_meas": 205.4,
+   "peak_sim": 199.76259162952027,
+   "t0": 38.252343749999994
+  },
+  {
+   "id": "I10",
+   "paste": "Durafuse LT",
+   "profile": "profile 1",
+   "speed_mm_s": 19.166666666666668,
+   "rmse": 9.87257087645257,
+   "peak_meas": 207.1,
+   "peak_sim": 201.99454843366118,
+   "t0": 28.861328124999996
+  },
+  {
+   "id": "I5",
+   "paste": "Durafuse LT",
+   "profile": "profile 2",
+   "speed_mm_s": 19.166666666666668,
+   "rmse": 10.179205310279425,
+   "peak_meas": 220.5,
+   "peak_sim": 212.46933078469843,
+   "t0": 28.360937500000002
+  },
+  {
+   "id": "I4",
+   "paste": "Durafuse LT",
+   "profile": "profile 3",
+   "speed_mm_s": 19.166666666666668,
+   "rmse": 9.638760058640203,
+   "peak_meas": 205.2,
+   "peak_sim": 199.01045883580215,
+   "t0": 29.34375
+  }
+ ]
+}
