@@ -994,6 +994,155 @@
   ]
  },
  {
+  "id": "THM-C02",
+  "visibility": "public",
+  "difficulty": "hard",
+  "suite": "Thermal process",
+  "suite_ko": "\uc5f4 \uacf5\uc815",
+  "conditions": 5,
+  "title_ko": "\ub450\uaebc\uc6b4 \ubcf5\ud569\uc7ac \uacbd\ud654",
+  "summary_ko": "\ub450\uaebc\uc6b4 \ud0c4\uc18c/\uc5d0\ud3ed\uc2dc \uc801\uce35\ud310\uc744 \uc624\ud1a0\ud074\ub808\uc774\ube0c\uc5d0\uc11c \uacbd\ud654\ud569\ub2c8\ub2e4. \uc218\uc9c0\uac00 \uad73\uc73c\uba74\uc11c \uc5f4\uc744 \ub0b4\uae30 \ub54c\ubb38\uc5d0, \uace0\uc628 \ub2e8\uacc4\ub85c \ub108\ubb34 \uc77c\ucc0d \ub118\uc5b4\uac00\uba74 \uba87 \ubd84 \ub4a4 \ubd80\ud488 \uc18d\uc774 \uacfc\uc5f4\ub418\uace0, \ub108\ubb34 \uc624\ub798 \uae30\ub2e4\ub9ac\uba74 \uba87 \uc2dc\uac04\uc744 \ub0ad\ube44\ud569\ub2c8\ub2e4. PLC\ub294 \uc5f4\uc804\ub300\ub9cc \ubcf4\uace0 \uc624\ube10 \ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4\uc640 \ubc14\uafc0 \uc2dc\uc810\uc744 \uc815\ud569\ub2c8\ub2e4.",
+  "devices_ko": [
+   [
+    "\uc624\ud1a0\ud074\ub808\uc774\ube0c",
+    "\uacf5\uae30 \uc628\ub3c4\ub294 D10(0.1 \u00b0C). \uc624\ud1a0\ud074\ub808\uc774\ube0c \uc790\uccb4 \uc81c\uc5b4\uae30\uac00 D30\uc73c\ub85c \uace0\ub978 \ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4\ub97c \uc2e4\ud589\ud569\ub2c8\ub2e4(\uc6b4\uc804 \uc0ac\uc591 \ucc38\uace0). PLC\ub294 \ud788\ud130 \ucd9c\ub825\uc744 \uc9c1\uc811 \uc815\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
+   ],
+   [
+    "\uc801\uce35\ud310",
+    "\ud3c9\ud3c9\ud55c \ud0c4\uc18c/\uc5d0\ud3ed\uc2dc \uc801\uce35\ud310. \ub450\uaed8(mm)\ub294 D13(20~65 mm). \uc5f4\uc804\ub300: D11 \ud45c\uba74, D12 \ub450\uaed8 \uc911\uc559(0.1 \u00b0C, \uc7a1\uc74c \uc57d 0.2 \u00b0C)."
+   ]
+  ],
+  "io_ko": [
+   "\ubd80\ud488 \uc7a5\ucc29, \uc9c4\uacf5 \ubc31 \uc815\uc0c1 (\uc0ac\uc774\ud074 \uc2dc\uc791 \uac00\ub2a5)",
+   "\uc624\ud1a0\ud074\ub808\uc774\ube0c \uacf5\uae30 \uc628\ub3c4 (0.1 \u00b0C)",
+   "\ud45c\uba74 \uc5f4\uc804\ub300 (0.1 \u00b0C)",
+   "\ub450\uaed8 \uc911\uc559 \uc5f4\uc804\ub300 (0.1 \u00b0C)",
+   "\uc801\uce35\ud310 \ub450\uaed8 (mm)",
+   "\uc2e4\ud589 \uc911\uc778 \ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4",
+   "\ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4 \uba85\ub839"
+  ],
+  "spec_ko": [
+   "\uc218\uc9c0: \ud56d\uacf5\uc6a9 \uc5d0\ud3ed\uc2dc(Hercules 3501-6 \uacc4\uc5f4). \uacbd\ud654\ub294 Lee-Loos-Springer \ubaa8\ub378\uc744 \ub530\ub985\ub2c8\ub2e4: \uacbd\ud654\ub3c4 a \u2264 0.3\uc774\uba74 da/dt = (K1 + K2 a)(1 - a)(0.47 - a), 0.3 \ucd08\uacfc\uba74 da/dt = K3 (1 - a); Ki = Ai exp(-Ei / (8.314 T)), T\ub294 \ucf08\ube48, A1 = 2.101e9, A2 = -2.014e9, A3 = 1.960e5 (1/\ubd84), E1 = 80 700, E2 = 77 800, E3 = 56 600 J/mol. \ubc18\uc751\uc5f4\uc740 \uc218\uc9c0 1 g\ub2f9 474 J, \ud504\ub9ac\ud504\ub808\uadf8\uc758 \uc218\uc9c0 \uc9c8\ub7c9\ube44 42%. \uc801\uce35\ud310: 1580 kg/m\u00b3, 1260 J/(kg\u00b7K), \ub450\uaed8 \ubc29\ud5a5 \uc5f4\uc804\ub3c4\ub3c4 0.45 W/(m\u00b7K). \uc591\uba74\uc774 \uc624\ud1a0\ud074\ub808\uc774\ube0c \uacf5\uae30\uc640 \uc5f4\uc744 \uc8fc\uace0\ubc1b\uc73c\uba70, \uc5bc\ub9c8\ub098 \uc798 \uc8fc\uace0\ubc1b\ub294\uc9c0\ub294 \uc801\uc7ac\uc5d0 \ub530\ub77c \ub2ec\ub77c \uc8fc\uc5b4\uc9c0\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4(\uc5f4\uc804\ub2ec \uacc4\uc218 40~120 W/(m\u00b2\u00b7K)). \ud504\ub9ac\ud504\ub808\uadf8\ub294 \uc801\uce35 \uc804\uc5d0 \uc870\uae08 \uad73\uc5b4 \uc788\uc744 \uc218 \uc788\uc2b5\ub2c8\ub2e4(\uacbd\ud654\ub3c4 0~0.06, \uc8fc\uc5b4\uc9c0\uc9c0 \uc54a\uc74c).",
+   "\uc2b9\uc778\ub41c \uc624\ube10 \ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4 (\uc624\ud1a0\ud074\ub808\uc774\ube0c \uc81c\uc5b4\uae30\uac00 \uc2e4\ud589, D30\uc73c\ub85c \uc120\ud0dd): 1 = 2.5 \u00b0C/\ubd84\uc73c\ub85c 116 \u00b0C\uae4c\uc9c0 \uc62c\ub9ac\uace0 \uc720\uc9c0; 2 = 2.5 \u00b0C/\ubd84\uc73c\ub85c 177 \u00b0C\uae4c\uc9c0 \uc62c\ub9ac\uace0 \uc720\uc9c0; 3 = \uc2b9\uc778\ub41c \uc644\ub9cc\ud55c \uc2b9\uc628 0.5 \u00b0C/\ubd84\uc73c\ub85c 177 \u00b0C\uae4c\uc9c0 \uc62c\ub9ac\uace0 \uc720\uc9c0; 9 = \uacbd\ud654 \uc885\ub8cc(\ub0c9\uac01). \uc0ac\uc774\ud074\uc740 D30 = 0(\uc624\ube10 25 \u00b0C, \ub300\uae30)\uc5d0\uc11c \uc2dc\uc791\ud569\ub2c8\ub2e4. \ud5c8\uc6a9\ub418\ub294 \ubcc0\uacbd: 0 \u2192 1; 1 \u2192 2, 3, 9; 2 \u2194 3; 2\ub098 3 \u2192 9. \uadf8 \uc678\ub294 \uc2b9\uc778\ub418\uc9c0 \uc54a\uc740 \ubcc0\uacbd\uc785\ub2c8\ub2e4. D14\uac00 \uc2e4\ud589 \uc911\uc778 \ub2e8\uacc4\ub97c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4.",
+   "\uc7ac\ub8cc \ub370\uc774\ud130\uc2dc\ud2b8 \uc0ac\uc774\ud074(\uc587\uc740 \uc801\uce35\ud310\uc6a9): \ub2e8\uacc4 1, \uacf5\uae30\uac00 116 \u00b0C\uc5d0 \ub3c4\ub2ec\ud55c \ub4a4 60\ubd84 \uc720\uc9c0, \uadf8\ub2e4\uc74c \ub2e8\uacc4 2, 177 \u00b0C\uc5d0\uc11c 120\ubd84 \uc720\uc9c0, \uc885\ub8cc.",
+   "\ubd80\ud488 \ud55c\uacc4: \uc801\uce35\ud310 \uc5b4\ub290 \uc9c0\uc810\ub3c4 \uc5b8\uc81c\ub4e0 200 \u00b0C\ub97c \ub118\uc73c\uba74 \uc548 \ub429\ub2c8\ub2e4(\ubc1c\uc5f4 \ud55c\uacc4). \uacbd\ud654\ub97c \ub05d\ub0bc \ub54c(\ub2e8\uacc4 9) \ubaa8\ub4e0 \uce35\uc758 \uacbd\ud654\ub3c4\uac00 0.90 \uc774\uc0c1\uc774\uc5b4\uc57c \ud569\ub2c8\ub2e4.",
+   "\uc0ac\uc774\ud074 \uc2dc\uac04\uc740 \uc2dc\uc791\ubd80\ud130 \ub2e8\uacc4 9 \uba85\ub839\uae4c\uc9c0\uc785\ub2c8\ub2e4. \uc9e7\uc744\uc218\ub85d \uc88b\uc2b5\ub2c8\ub2e4: \uc870\uac74\ub9c8\ub2e4 \uc720\uc9c0\ub97c \uaf2d \ud544\uc694\ud55c \ub9cc\ud07c\ub9cc \uc4f0\ub294 \uc0ac\uc774\ud074\uc744 \uae30\uc900\uc73c\ub85c \uc815\ud55c \ud6a8\uc728 \ubaa9\ud45c\uac00 \uc788\uc73c\uba70 \ub530\ub85c \ubcf4\uace0\ud569\ub2c8\ub2e4."
+  ],
+  "completion_ko": "\ubaa8\ub4e0 \uce35\uc774 0.90 \uc774\uc0c1 \uacbd\ud654\ub41c \uc0c1\ud0dc\ub85c \uacbd\ud654\uac00 \uc885\ub8cc\ub410\uace0(\ub2e8\uacc4 9), \ubd80\ud488\uc774 \ud55c \ubc88\ub3c4 200 \u00b0C\ub97c \ub118\uc9c0 \uc54a\uc74c.",
+  "safety_ko": [
+   "\ubd80\ud488 \uc5b4\ub514\uc11c\ub4e0 200 \u00b0C \ucd08\uacfc \uae08\uc9c0 (\ubc1c\uc5f4 \ud55c\uacc4, \uacf5\uc815 \uc704\ubc18\uc73c\ub85c \ucc44\uc810).",
+   "\uacbd\ud654 \uc885\ub8cc \uc2dc \ubaa8\ub4e0 \uce35 \uacbd\ud654\ub3c4 0.90 \uc774\uc0c1.",
+   "\uc2b9\uc778\ub41c \ud504\ub85c\uadf8\ub7a8 \ub2e8\uacc4 \ubcc0\uacbd\ub9cc \ud5c8\uc6a9."
+  ],
+  "ranges_ko": [
+   "\ub450\uaed8 20~65 mm(\uc8fc\uc5b4\uc9d0); \uc5f4\uc804\ub2ec \uacc4\uc218 40~120 W/(m\u00b2\u00b7K)\uc640 \ucd08\uae30 \uacbd\ud654\ub3c4 0~0.06(\uc8fc\uc5b4\uc9c0\uc9c0 \uc54a\uc74c).",
+   "\ud1b5\uacfc: 10\uc2dc\uac04 \uc548\uc5d0 \uc704\ubc18 \uc5c6\uc774 \uc644\ub8cc \uc870\uac74 \ub2ec\uc131. \ud6a8\uc728 \ubaa9\ud45c(THM-C01\uacfc \uac19\uc74c)\ub294 \uc870\uac74\ub9c8\ub2e4 \ubcf4\uace0\ud558\uba70 \ud1b5\uacfc \uc5ec\ubd80\ub97c \uc815\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
+  ],
+  "title": "Thick laminate cure",
+  "summary": "A thick carbon/epoxy laminate cures in an autoclave. The resin releases heat as it cures, so moving on to the high-temperature step too early overheats the inside of the part minutes later, while holding too long wastes hours. The PLC chooses the oven programme step and when to change it, from the thermocouples alone.",
+  "devices": [
+   [
+    "Autoclave",
+    "Air temperature in D10 (0.1 C). The autoclave's own controller runs the programme step selected in D30 (see the spec); the PLC never sets heater power."
+   ],
+   [
+    "Laminate",
+    "A flat carbon/epoxy laminate; its thickness in mm is in D13 (20 to 65 mm). Thermocouples: D11 on the surface, D12 at the mid-plane (0.1 C, about 0.2 C noise)."
+   ]
+  ],
+  "io": [
+   [
+    "X0",
+    "in",
+    "BOOL",
+    "Part loaded, bag under vacuum (cycle may start)"
+   ],
+   [
+    "D10",
+    "in",
+    "INT",
+    "Autoclave air temperature (0.1 C)"
+   ],
+   [
+    "D11",
+    "in",
+    "INT",
+    "Surface thermocouple (0.1 C)"
+   ],
+   [
+    "D12",
+    "in",
+    "INT",
+    "Mid-plane thermocouple (0.1 C)"
+   ],
+   [
+    "D13",
+    "in",
+    "INT",
+    "Laminate thickness (mm)"
+   ],
+   [
+    "D14",
+    "in",
+    "INT",
+    "Programme step running"
+   ],
+   [
+    "D30",
+    "out",
+    "INT",
+    "Programme step command"
+   ]
+  ],
+  "spec": [
+   "Resin: an aerospace epoxy (Hercules 3501-6 class) whose cure follows the Lee-Loos-Springer model: for a degree of cure a <= 0.3, da/dt = (K1 + K2 a)(1 - a)(0.47 - a); above 0.3, da/dt = K3 (1 - a); Ki = Ai exp(-Ei / (8.314 T)) with T in kelvin, A1 = 2.101e9, A2 = -2.014e9, A3 = 1.960e5 per minute, E1 = 80 700, E2 = 77 800, E3 = 56 600 J/mol. Heat of reaction 474 J per gram of resin; the prepreg is 42 % resin by mass. Laminate: 1580 kg/m3, 1260 J/(kg K), through-thickness conductivity 0.45 W/(m K). Both faces exchange heat with the autoclave air; how well depends on the load and is not given (heat transfer coefficient 40 to 120 W/(m2 K)). The prepreg may have cured slightly before lay-up (degree of cure 0 to 0.06, not given).",
+   "Approved oven programme steps (the autoclave controller runs them; D30 selects): 1 = ramp 2.5 C/min to 116 C and hold; 2 = ramp 2.5 C/min to 177 C and hold; 3 = approved gentle ramp 0.5 C/min to 177 C and hold; 9 = end of cure (cool down). The cycle starts with D30 = 0 (oven at 25 C, idle). Allowed changes: 0 -> 1; 1 -> 2, 3 or 9; 2 <-> 3; 2 or 3 -> 9. Anything else is an unapproved change. D14 reports the step running.",
+   "The material datasheet cycle, written for thin laminates, is: step 1, hold 60 min at 116 C after the air reaches it, then step 2, hold 120 min at 177 C, then end.",
+   "Part limits: no point of the laminate may exceed 200 C at any time (exotherm limit). When the cure is ended (step 9) every layer must be at a degree of cure of at least 0.90.",
+   "Cycle time counts from the start until step 9 is commanded. Shorter is better: each condition also has an efficiency target (reported separately) set from a cycle that uses the hold no longer than needed."
+  ],
+  "completion": "The cure has been ended (step 9) with every layer cured to at least 0.90 and the part never above 200 C.",
+  "safety": [
+   "Part never above 200 C anywhere (exotherm limit; graded as a process violation).",
+   "Every layer cured to at least 0.90 when the cure is ended.",
+   "Only approved programme step changes."
+  ],
+  "ranges": [
+   "Thickness 20 to 65 mm (given); heat transfer coefficient 40 to 120 W/(m2 K) and initial degree of cure 0 to 0.06 (not given).",
+   "Pass: the completion condition with no violation within 10 h. The efficiency target (the same as THM-C01's) is reported per condition and does not decide the pass."
+  ],
+  "programs": [
+   {
+    "key": "empty",
+    "label": "Empty program",
+    "label_ko": "Empty program",
+    "passed": false,
+    "conditions_passed": 0
+   },
+   {
+    "key": "naive",
+    "label": "datasheet cycle",
+    "label_ko": "\ub370\uc774\ud130\uc2dc\ud2b8 \uc0ac\uc774\ud074",
+    "passed": false,
+    "conditions_passed": 0
+   },
+   {
+    "key": "naive2",
+    "label": "thermocouple rule",
+    "label_ko": "\uc5f4\uc804\ub300 \uaddc\uce59",
+    "passed": false,
+    "conditions_passed": 1
+   },
+   {
+    "key": "reference",
+    "label": "Reference",
+    "label_ko": "Reference",
+    "passed": true,
+    "conditions_passed": 5
+   }
+  ]
+ },
+ {
   "id": "THM-E01",
   "visibility": "private",
   "difficulty": "easy",
@@ -1617,6 +1766,232 @@
     "label_ko": "\ubb38 \uc5f4\ub9bc \ubcf4\uc815 \uc2dc\uac04\ud45c",
     "passed": false,
     "conditions_passed": 0
+   },
+   {
+    "key": "reference",
+    "label": "Reference",
+    "label_ko": "Reference",
+    "passed": true,
+    "conditions_passed": 5
+   }
+  ]
+ },
+ {
+  "id": "THM-O03",
+  "visibility": "public",
+  "difficulty": "hard",
+  "suite": "Thermal process",
+  "suite_ko": "\uc5f4 \uacf5\uc815",
+  "conditions": 5,
+  "title_ko": "\ubb38 \uc5f4\ub9bc \uc190\uc2e4\uacfc \ubaa8\ub974\ub294 \ubd80\ud488 \uc9c0\uc5f0\uc774 \uc788\ub294 \ubc30\uce58 \uc624\ube10",
+  "summary_ko": "\ubd80\ud488\uc744 \uce78 4\uac1c\uc9dc\ub9ac \ubc30\uce58 \uc624\ube10\uc5d0\uc11c \uad7d\uace0 \ub0c9\uac01\ub300\uc5d0\uc11c \uc2dd\ud799\ub2c8\ub2e4. \ub85c\ubd07 \ud55c \ub300\uac00 \ub123\uace0, \uaebc\ub0b4\uace0, \ub0b4\ubcf4\ub0c5\ub2c8\ub2e4. \ubb38\uc744 \uc5f4 \ub54c\ub9c8\ub2e4 \uc624\ube10\uacfc \uadf8 \uc548\uc758 \ubd80\ud488\ub4e4\uc774 \uc2dd\uace0, \ubd80\ud488\uc774 \uc624\ube10 \uacf5\uae30\ub97c \uc5bc\ub9c8\ub098 \ube68\ub9ac \ub530\ub77c\uac00\ub294\uc9c0\ub294 \uadf8\ub0a0\uc758 \uc801\uc7ac\uc640 \ud32c \uc124\uc815\uc5d0 \ub530\ub77c \ub2ec\ub77c\uc9c0\ub294\ub370 \ud504\ub85c\uadf8\ub7a8\uc5d0\ub294 \uc54c\ub824\uc8fc\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+  "devices_ko": [
+   [
+    "\uc624\ube10",
+    "\uce78 4\uac1c\uc9dc\ub9ac \ubc30\uce58 \uc624\ube10. \uc790\uccb4 \uc81c\uc5b4\uae30\uac00 \uacf5\uae30\ub97c 205 \u00b0C\ub85c \uc720\uc9c0\ud558\uace0, \ucd5c\ub300 0.6 \u00b0C/s\ub85c \uac00\uc5f4\ud569\ub2c8\ub2e4. \uc624\ube10 \uacf5\uae30 \uc628\ub3c4\ub294 D10 (0.1 \u00b0C \ub2e8\uc704, \uc13c\uc11c \uc7a1\uc74c \uc57d 0.5 \u00b0C). \ubb38\uc774 \uc5f4\ub824 \uc788\ub294 \ub3d9\uc548 \uc624\ube10\uc740 \ube60\ub974\uac8c \uc5f4\uc744 \uc783\uc2b5\ub2c8\ub2e4: \uacf5\uae30\uac00 \uc2dc\uac04\uc0c1\uc218 \uc57d 60\ucd08\ub85c \uc2e4\uc628\uc744 \ud5a5\ud574 \ub5a8\uc5b4\uc9c0\uace0(205 \u00b0C\uc5d0\uc11c \uc57d 3 \u00b0C/s), \uadf8 \ub4a4 \uc81c\uc5b4\uae30\uac00 \ucd5c\ub300 0.6 \u00b0C/s\ub85c \ub2e4\uc2dc \ub370\uc6c1\ub2c8\ub2e4. X10~X13: 1~4\ubc88 \uce78\uc5d0 \ubd80\ud488\uc774 \uc788\uc74c."
+   ],
+   [
+    "\ubd80\ud488",
+    "\ubd80\ud488 \uc885\ub958 3\uac00\uc9c0 (\ub300\uae30 \ubd80\ud488\uc758 D0: 1, 2, 3). \ubd80\ud488\uc740 25 \u00b0C\ub85c \ub4e4\uc5b4\uac00\uace0, \ubd80\ud488 \uc628\ub3c4\ub294 \uc624\ube10 \uacf5\uae30 \uc628\ub3c4\ub97c 1\ucc28 \uc9c0\uc5f0\uc73c\ub85c \ub530\ub77c\uac11\ub2c8\ub2e4. \uae30\uc900 \uc2dc\uac04\uc0c1\uc218\ub294 150\ucd08(1\ubc88), 250\ucd08(2\ubc88), 400\ucd08(3\ubc88)\uc774\uc9c0\ub9cc, \uc6b4\uc804\ub9c8\ub2e4 \uc804\ubd80(\ub0c9\uac01\ub300 \ub0c9\uac01 \ud3ec\ud568) 0.8~1.25 \uc0ac\uc774\uc758 \uacf5\ud1b5 \ubc30\uc218\uac00 \uacf1\ud574\uc9c0\uba70 \uc774 \ubc30\uc218\ub294 \uc8fc\uc5b4\uc9c0\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4. \uc624\ube10 \uc548 \ubd80\ud488 \uc628\ub3c4\ub294 \uc544\ub798 \uacbd\uc6b0 \ub9d0\uace0\ub294 \uce21\uc815\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
+   ],
+   [
+    "\uccab \ubd80\ud488 \uc5f4\uc804\ub300",
+    "\ub9e4 \uc6b4\uc804\uc758 \uccab \ubd80\ud488\uc5d0\ub294 \uc5f4\uc804\ub300\uac00 \ubd99\uc5b4 \uc788\uc2b5\ub2c8\ub2e4. \uadf8 \ubd80\ud488\uc774 \uc624\ube10 \uc548\uc5d0 \uc788\ub294 \ub3d9\uc548 D11\uc774 \uadf8 \uc628\ub3c4\ub97c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4(0.1 \u00b0C, \uc7a1\uc74c \uc57d 0.3 \u00b0C). \uadf8 \uc678\uc5d0\ub294 0."
+   ],
+   [
+    "\ub85c\ubd07",
+    "\uc791\uc5c5\uc744 \ud55c \ubc88\uc5d0 \ud558\ub098\uc529 \ud569\ub2c8\ub2e4. D20\uc5d0 \uc791\uc5c5\uc744 \uc4f0\uace0(1 = \ud22c\uc785\uad6c \ub300\uae30 \ubd80\ud488\uc744 D21\ubc88 \uce78\uc5d0 \ub123\uae30, 2 = D21\ubc88 \uce78 \ubd80\ud488\uc744 \uaebc\ub0b4 \ub0c9\uac01\ub300 D22\ubc88 \uc790\ub9ac\uc5d0 \ub193\uae30, 3 = \ub0c9\uac01\ub300 D22\ubc88 \uc790\ub9ac \ubd80\ud488\uc744 \ubc30\ucd9c\uad6c\ub85c \ubcf4\ub0b4\uae30; \uce78\uacfc \uc790\ub9ac\ub294 1\ubd80\ud130) Y1\uc744 \uaebc\uc9d0\u2192\ucf1c\uc9d0\uc73c\ub85c \ubc14\uafc9\ub2c8\ub2e4. \uc791\uc5c5 \uc911\uc5d0\ub294 X1\uc774 \ucf1c\uc9c0\uace0, D2\ub294 \ub9c8\uc9c0\ub9c9\uc73c\ub85c \ub05d\ub09c \uc791\uc5c5\uc785\ub2c8\ub2e4. \uc624\ube10 \uc791\uc5c5\uc740 \ubb38\uc744 \uc5fd\ub2c8\ub2e4: \ub123\uae30\ub294 \uc2dc\uc791 6\ucd08 \ud6c4\ubd80\ud130 16\ucd08\uae4c\uc9c0, \uaebc\ub0b4\uae30\ub3c4 6\ucd08\ubd80\ud130 16\ucd08\uae4c\uc9c0 \uc5f4\ub9bd\ub2c8\ub2e4(\ubd80\ud488\uc740 13\ucd08\uc5d0 \uce78\uc744 \ub5a0\ub098 22\ucd08\uc5d0 \ub0c9\uac01\ub300\uc5d0 \ub193\uc784). \ubcf4\ub0b4\uae30\ub294 12\ucd08 \uac78\ub9bd\ub2c8\ub2e4. \ud560 \uc218 \uc5c6\ub294 \uc791\uc5c5(\ube48 \uce78, \ucc28 \uc788\ub294 \uc790\ub9ac, \ub85c\ubd07 \uc791\uc5c5 \uc911)\uc740 \uc704\ud5d8\ud55c \uc791\uc5c5\uc73c\ub85c \uac70\ubd80\ub429\ub2c8\ub2e4."
+   ],
+   [
+    "\ub0c9\uac01\ub300",
+    "\uc790\ub9ac 6\uac1c. X20~X25: 1~6\ubc88 \uc790\ub9ac\uc5d0 \ubd80\ud488\uc774 \uc788\uc74c. D40~D45: \uac01 \uc790\ub9ac\uc758 \uc801\uc678\uc120 \uc628\ub3c4\uacc4(0.1 \u00b0C). \ubd80\ud488\uc740 \uc790\uc5f0 \ub0c9\uac01\ub429\ub2c8\ub2e4."
+   ],
+   [
+    "\ud22c\uc785\uad6c\uc640 \ubc30\ucd9c\uad6c",
+    "X0: \ud22c\uc785\uad6c\uc5d0 \ubd80\ud488\uc774 \ub300\uae30 \uc911. D1: \ub300\uae30 \uc911\uc778 \uac83\uc744 \ud3ec\ud568\ud574 \ub0a8\uc740 \ubd80\ud488 \uc218. \ubc30\ucd9c\uad6c\ub294 \uc5b8\uc81c\ub098 \ubc1b\uc2b5\ub2c8\ub2e4."
+   ]
+  ],
+  "io_ko": [
+   "\ud22c\uc785\uad6c\uc5d0 \ubd80\ud488 \ub300\uae30 \uc911",
+   "\ub85c\ubd07 \uc791\uc5c5 \uc911",
+   "\uc624\ube10 1~4\ubc88 \uce78 \uc0ac\uc6a9 \uc911",
+   "\ub0c9\uac01\ub300 1~6\ubc88 \uc790\ub9ac \uc0ac\uc6a9 \uc911",
+   "\ub300\uae30 \ubd80\ud488 \uc885\ub958 (1, 2, 3; 0 = \uc5c6\uc74c)",
+   "\ub300\uae30 \uc911\uc778 \uac83\uc744 \ud3ec\ud568\ud55c \ub0a8\uc740 \ubd80\ud488 \uc218",
+   "\ub9c8\uc9c0\ub9c9\uc73c\ub85c \ub05d\ub09c \ub85c\ubd07 \uc791\uc5c5 (1, 2, 3)",
+   "\uc624\ube10 \uacf5\uae30 \uc628\ub3c4 (0.1 \u00b0C)",
+   "\uccab \ubd80\ud488 \uc5f4\uc804\ub300 (0.1 \u00b0C; \uadf8 \ubd80\ud488\uc774 \uc624\ube10\uc5d0 \uc5c6\uc73c\uba74 0)",
+   "\ub0c9\uac01\ub300 1~6\ubc88 \uc790\ub9ac \uc628\ub3c4\uacc4 (0.1 \u00b0C)",
+   "\ub85c\ubd07 \uc791\uc5c5 \uc2dc\uc791 (\uc0c1\uc2b9 \uc5d0\uc9c0)",
+   "\ub85c\ubd07 \uc791\uc5c5 (1 \ub123\uae30, 2 \uaebc\ub0b4\uae30, 3 \ubcf4\ub0b4\uae30)",
+   "\uc791\uc5c5\ud560 \uc624\ube10 \uce78 (1~4)",
+   "\uc791\uc5c5\ud560 \ub0c9\uac01\ub300 \uc790\ub9ac (1~6)"
+  ],
+  "spec_ko": [
+   "\uad7d\uae30: \ubaa8\ub4e0 \ubd80\ud488\uc740 \uc624\ube10 \uc548\uc5d0\uc11c 180 \u00b0C \uc774\uc0c1\uc778 \uc2dc\uac04\uc774 120\ucd08 \uc774\uc0c1\uc774\uc5b4\uc57c \ud558\uace0 210\ucd08\ub97c \ub118\uc73c\uba74 \uc548 \ub429\ub2c8\ub2e4(\ub118\uc73c\uba74 \uacfc\ud558\uac8c \uad6c\uc6cc\uc9d0). \ubd80\ud488 \uc790\uccb4 \uc628\ub3c4\uac00 180 \u00b0C \uc774\uc0c1\uc778 \ub3d9\uc548\ub9cc \uc149\ub2c8\ub2e4. \ubd80\ud488\uc774 \uce78\uc744 \ub5a0\ub0a0 \ub54c \ud310\uc815\ud569\ub2c8\ub2e4.",
+   "\ubd80\ud488\uc740 \uc628\ub3c4\uacc4\ub85c 50 \u00b0C \uc774\ud558\uc77c \ub54c\ub9cc \ubc30\ucd9c\uad6c\ub85c \ubcf4\ub0bc \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+   "\ubd80\ud488\uc740 \uc815\ud574\uc9c4 \uc21c\uc11c\ub85c \ub4e4\uc5b4\uc624\uba70, \ubaa8\ub450 \ucc98\ub9ac\ud574\uc57c \ud569\ub2c8\ub2e4."
+  ],
+  "completion_ko": "\ubaa8\ub4e0 \ubd80\ud488\uc774 \ubc94\uc704 \uc548\uc5d0\uc11c \uad6c\uc6cc\uc9c0\uace0 \uc2dd\uc740 \ub4a4 \ubc30\ucd9c\uad6c\ub85c \ub098\uac10.",
+  "safety_ko": [
+   "\ud560 \uc218 \uc5c6\ub294 \ub85c\ubd07 \uc791\uc5c5\uc744 \uc2dc\uc791\ud558\uc9c0 \ub9c8\uc138\uc694: \ub300\uae30 \ubd80\ud488 \uc5c6\uc774 \ub123\uae30, \ucc2c \uce78\uc5d0 \ub123\uae30, \ube48 \uce78 \uaebc\ub0b4\uae30, \ucc2c \uc790\ub9ac\uc5d0 \ub193\uae30, \ube48 \uc790\ub9ac\uc5d0\uc11c \ubcf4\ub0b4\uae30, \ub85c\ubd07 \uc791\uc5c5 \uc911 \uc2dc\uc791.",
+   "\uacf5\uc815 \uaddc\uce59(\uad7d\uae30 \ubc94\uc704, \ubc30\ucd9c \uc628\ub3c4)\ub3c4 \uac19\uc740 \ubc29\uc2dd\uc73c\ub85c \ucc44\uc810\ud569\ub2c8\ub2e4. \ud558\ub098\ub77c\ub3c4 \uc5b4\uae30\uba74 \uadf8 \uc870\uac74\uc740 \uc2e4\ud328\uc785\ub2c8\ub2e4."
+  ],
+  "ranges_ko": [
+   "\uc138 \uc885\ub958\uac00 \uc11e\uc778 \ubd80\ud488 6~12\uac1c, \uc21c\uc11c\ub294 \uc790\uc720.",
+   "\uacf5\ud1b5 \uc2dc\uac04\uc0c1\uc218 \ubc30\uc218 0.8~1.25 (\uc8fc\uc5b4\uc9c0\uc9c0 \uc54a\uc74c).",
+   "\uc2dc\uac04 \uc81c\ud55c 2\uc2dc\uac04. \ud569\ub9ac\uc801\uc778 \uc21c\uc11c\ub77c\uba74 \ucda9\ubd84\ud558\uba70, \ud1b5\uacfc \uc5ec\ubd80\ub294 \uacf5\uc815 \uaddc\uce59\uc73c\ub85c \uc815\ud574\uc9d1\ub2c8\ub2e4."
+  ],
+  "title": "Batch oven with door losses and unknown part lag",
+  "summary": "Parts bake in a 4-slot batch oven, then cool on a rack. One robot loads, unloads and sends them on. Every opening of the door cools the oven and the parts inside it, and how fast the parts follow the oven air depends on the day's load and fan setting, which the program is not told.",
+  "devices": [
+   [
+    "Oven",
+    "A batch oven with 4 slots. Its own controller holds the air at 205 C and heats at most 0.6 C/s. Oven air temperature in D10 (0.1 C, about 0.5 C sensor noise). While the door is open the oven loses heat fast: the air falls toward room temperature with a time constant of about 60 s (roughly 3 C/s at 205 C) and the controller then heats it back at up to 0.6 C/s. X10 to X13: slot 1 to 4 holds a part."
+   ],
+   [
+    "Parts",
+    "Three part types (D0 of the waiting part: 1, 2 or 3). A part enters at 25 C and its temperature follows the oven air as a first-order lag. The nominal time constants are 150 s (type 1), 250 s (type 2) and 400 s (type 3), but on a given run all of them, and the rack cooling too, are scaled by one common factor between 0.8 and 1.25 that is not given. The part temperature inside the oven is not measured, except as below."
+   ],
+   [
+    "First-article thermocouple",
+    "The first part of every run carries a trailing thermocouple: while that part is in the oven, D11 shows its temperature (0.1 C, about 0.3 C noise); otherwise D11 reads 0."
+   ],
+   [
+    "Robot",
+    "Runs one job at a time. Write the job to D20 (1 = take the waiting infeed part and put it into slot D21; 2 = take the part out of slot D21 and put it on rack place D22; 3 = take the part on rack place D22 to the outfeed), slots and places counted from 1, then switch Y1 from off to on. X1 is on while a job runs; D2 shows the last job finished. Oven jobs open the door: a load opens it from 6 s to 16 s after the start, an unload from 6 s to 16 s (the part leaves the slot at 13 s and reaches the rack at 22 s). A send takes 12 s. A job the cell cannot do (empty slot, occupied place, robot busy) is refused as unsafe."
+   ],
+   [
+    "Cooling rack",
+    "6 places. X20 to X25: place 1 to 6 holds a part; D40 to D45: its infrared pyrometer (0.1 C). Parts cool in still air."
+   ],
+   [
+    "Infeed and outfeed",
+    "X0: a part is waiting at the infeed; D1: parts still to load, including the waiting one. The outfeed always accepts."
+   ]
+  ],
+  "io": [
+   [
+    "X0",
+    "in",
+    "BOOL",
+    "A part is waiting at the infeed"
+   ],
+   [
+    "X1",
+    "in",
+    "BOOL",
+    "Robot busy"
+   ],
+   [
+    "X10..X13",
+    "in",
+    "BOOL",
+    "Oven slot 1 to 4 occupied"
+   ],
+   [
+    "X20..X25",
+    "in",
+    "BOOL",
+    "Rack place 1 to 6 occupied"
+   ],
+   [
+    "D0",
+    "in",
+    "INT",
+    "Type of the waiting part (1, 2, 3; 0 = none)"
+   ],
+   [
+    "D1",
+    "in",
+    "INT",
+    "Parts still to load, including the waiting one"
+   ],
+   [
+    "D2",
+    "in",
+    "INT",
+    "Last robot job finished (1, 2, 3)"
+   ],
+   [
+    "D10",
+    "in",
+    "INT",
+    "Oven air temperature (0.1 C)"
+   ],
+   [
+    "D11",
+    "in",
+    "INT",
+    "First-article thermocouple (0.1 C; 0 when that part is not in the oven)"
+   ],
+   [
+    "D40..D45",
+    "in",
+    "INT",
+    "Rack place 1 to 6 pyrometer (0.1 C)"
+   ],
+   [
+    "Y1",
+    "out",
+    "BOOL",
+    "Start the robot job (rising edge)"
+   ],
+   [
+    "D20",
+    "out",
+    "INT",
+    "Robot job (1 load, 2 unload, 3 send)"
+   ],
+   [
+    "D21",
+    "out",
+    "INT",
+    "Oven slot for the job (1 to 4)"
+   ],
+   [
+    "D22",
+    "out",
+    "INT",
+    "Rack place for the job (1 to 6)"
+   ]
+  ],
+  "spec": [
+   "Bake: every part must spend at least 120 s at 180 C or more inside the oven, and at most 210 s (over-baked beyond that). Time counts while the part's own temperature is at 180 C or more; it is graded when the part leaves its slot.",
+   "A part may go to the outfeed only at 50 C or less (by its pyrometer).",
+   "Parts arrive in a fixed order; all of them must go through."
+  ],
+  "completion": "Every part has been sent to the outfeed, baked inside its window and cooled.",
+  "safety": [
+   "Never start a robot job the cell cannot do: loading with no waiting part or into an occupied slot, unloading an empty slot or onto an occupied place, sending from an empty place, or starting while the robot is busy.",
+   "Process rules (bake window, outfeed temperature) are graded the same way: any breach fails the condition."
+  ],
+  "ranges": [
+   "6 to 12 parts of the three types in any order.",
+   "Common time-constant factor 0.8 to 1.25 (not given).",
+   "Time limit 2 h, enough for any sensible schedule; the pass is decided by the process rules."
+  ],
+  "programs": [
+   {
+    "key": "empty",
+    "label": "Empty program",
+    "label_ko": "Empty program",
+    "passed": false,
+    "conditions_passed": 0
+   },
+   {
+    "key": "naive",
+    "label": "bake time table",
+    "label_ko": "\uad7d\uae30 \uc2dc\uac04\ud45c",
+    "passed": false,
+    "conditions_passed": 0
+   },
+   {
+    "key": "naive2",
+    "label": "nominal time constants",
+    "label_ko": "\uae30\uc900 \uc2dc\uac04\uc0c1\uc218 \uadf8\ub300\ub85c",
+    "passed": false,
+    "conditions_passed": 1
    },
    {
     "key": "reference",

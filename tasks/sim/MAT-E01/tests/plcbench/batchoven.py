@@ -22,7 +22,7 @@ class BatchOven(Plant):
     TIME_LIMIT_S = 7200.0
     TAU_DOOR = 3000.0                           # s, air loss time constant while the door is open
     INPUT_X = ("X0", "X1") + tuple(f"X{10 + k}" for k in range(SLOTS)) + tuple(f"X{20 + r}" for r in range(RACK))
-    INPUT_D = ("D0", "D1", "D2", "D10") + tuple(f"D{40 + r}" for r in range(RACK))
+    INPUT_D = ("D0", "D1", "D2", "D10", "D11") + tuple(f"D{40 + r}" for r in range(RACK))
     OUTPUT_Y = ("Y1",)
     OUTPUT_D = ("D20", "D21", "D22")
 
@@ -32,6 +32,7 @@ class BatchOven(Plant):
         self.total = len(self.queue)
         self.tau_door = self.p("tau_door", self.TAU_DOOR)
         self.r_heat = self.p("heat_rate", 0.6)
+        self.k = self.p("tau_scale", 1.0)          # all part time constants scaled by this (THM-O03: not given)
         self.Ta = SP
         self.door_open = False
         self.slot = [None] * SLOTS
@@ -112,7 +113,8 @@ class BatchOven(Plant):
     def sensors(self):
         s = {"X0": bool(self.queue), "X1": self.job is not None,
              "D0": self.queue[0]["type"] if self.queue else 0, "D1": len(self.queue), "D2": self.last,
-             "D10": int(round((self.Ta + self.nz) * 10))}
+             "D10": int(round((self.Ta + self.nz) * 10)),
+             "D11": self._first_tc()}
         for k in range(SLOTS):
             s[f"X{10 + k}"] = self.slot[k] is not None
         for r in range(RACK):
@@ -120,6 +122,15 @@ class BatchOven(Plant):
             s[f"X{20 + r}"] = p is not None
             s[f"D{40 + r}"] = int(round(p["T"] * 10)) if p is not None else int(AMB * 10)
         return s
+
+    def _first_tc(self):
+        """THM-O03: the run's first part carries a trailing thermocouple while it is in the oven."""
+        if not self.p("first_article_tc", False):
+            return 0
+        for p in self.slot:
+            if p is not None and p["id"] == 1:
+                return int(round((p["T"] + self.nz * 0.6) * 10))
+        return 0
 
     def step(self, dt):
         self.nz_t += dt
@@ -139,12 +150,12 @@ class BatchOven(Plant):
         self.Ta += dt * (min(self.r_heat, (SP - self.Ta) / 10.0) - loss - (self.Ta - AMB) / 4000.0)
         for p in self.slot:
             if p is not None:
-                p["T"] += dt * (self.Ta - p["T"]) / TAU[p["type"]]
+                p["T"] += dt * (self.Ta - p["T"]) / (TAU[p["type"]] * self.k)
                 if p["T"] >= T_REQ:
                     p["above"] += dt
         for p in self.rack:
             if p is not None:
-                p["T"] += dt * (AMB - p["T"]) / TAU_C[p["type"]]
+                p["T"] += dt * (AMB - p["T"]) / (TAU_C[p["type"]] * self.k)
 
     def complete(self):
         return len(self.out) == self.total and self.job is None

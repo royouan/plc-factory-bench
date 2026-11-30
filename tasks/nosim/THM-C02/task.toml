@@ -1,0 +1,20 @@
+version = "1.0"
+
+[metadata]
+author_name = "plc-factory-bench"
+difficulty = "hard"
+category = "industrial-control"
+tags = ["plc", "iec-61131-3", "structured-text", "thermal-process", "nosim"]
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 2048
+allow_internet = false

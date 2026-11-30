@@ -9,7 +9,7 @@ without Docker.
 1. **Read only the task brief.** For task `<ID>`, the brief is `tasks/nosim/<ID>/instruction.md`
    (main protocol) or `tasks/sim/<ID>/instruction.md` (simulator protocol).
 2. **Do not open** `solutions/`, `baselines/`, `calib/`, `docs/`, `runs/`, `submissions/` of other
-   labels, any `tests/` or `solution/` folder under `tasks/`, `plcbench/tasks/`, or `plcbench/reflow.py`.
+   labels, any `tests/` or `solution/` folder under `tasks/`, `plcbench/tasks/`, or the plant model modules `plcbench/reflow.py`, `plcbench/cure.py`, `plcbench/curecell.py`, `plcbench/batchoven.py`.
    They contain the reference programs and the graded conditions. Reading them invalidates the run.
 3. Write one IEC 61131-3 Structured Text program per task and trial to
    `submissions/<label>/<mode>/<ID>/trial<k>/program.st`, with `<k>` = 1, 2, 3. Write each trial
@@ -22,7 +22,7 @@ without Docker.
 
 ## Tasks
 
-Every task present in `tasks/nosim/`: currently MAT-E01 (easy), MOT-H01, MAT-H01, THM-H01, THM-P01, THM-Q01, THM-C01, THM-O02 (hard), THM-O01 (medium).
+Every task present in `tasks/nosim/`: currently MAT-E01 (easy), MOT-H01, MAT-H01, THM-H01, THM-P01, THM-Q01, THM-C01, THM-C02, THM-O02, THM-O03 (hard), THM-O01 (medium).
 
 ## After all programs are written
 

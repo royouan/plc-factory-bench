@@ -319,6 +319,8 @@
     },
   };
   RENDER["THM-O02"] = RENDER["THM-O01"];
+  RENDER["THM-O03"] = RENDER["THM-O01"];
+  RENDER["THM-C02"] = RENDER["THM-C01"];
   RENDER["THM-P01"] = RENDER["THM-H01"];
   RENDER["THM-Q01"] = {
     h: 260,
