@@ -193,6 +193,35 @@
     },
   };
   RENDER["THM-P01"] = RENDER["THM-H01"];
+  RENDER["THM-Q01"] = {
+    h: 260,
+    draw(ctx, W, s) {
+      const X = k => 90 + k * (W - 180) / 2, gy = 200;
+      // furnace
+      ctx.fillStyle = "#5a2a1a"; ctx.fillRect(X(0) - 60, 70, 120, 110);
+      ctx.fillStyle = "#2a2930"; ctx.fillRect(X(0) + 56, 70 + 110 * s.door, 8, 110 * (1 - s.door));
+      txt(ctx, T0("furnace", "가열로"), X(0), 60, C.dim, 10, "center");
+      txt(ctx, `${s.tf.toFixed(1)} °C`, X(0), 100, C.ink, 13, "center");
+      txt(ctx, `${T0("set", "설정")} ${s.sp}`, X(0), 118, C.dim, 10, "center");
+      if (s.fb) { ctx.fillStyle = C.a; ctx.fillRect(X(0) - 25, 140, 50, 26); txt(ctx, `#${s.fb[0]} ${s.fb[1]}/${s.fb[2]} s`, X(0), 158, "#111", 10, "center"); }
+      // tank
+      ctx.fillStyle = "#1e3a4a"; ctx.fillRect(X(1) - 55, 120, 110, 60 * s.lvl / 100);
+      ctx.strokeStyle = C.dim; ctx.strokeRect(X(1) - 55, 110, 110, 70);
+      txt(ctx, T0("quench tank", "냉각조"), X(1), 60, C.dim, 10, "center");
+      txt(ctx, `${s.tt.toFixed(1)} °C`, X(1), 100, s.tt > 40 ? C.bad : C.ink, 13, "center");
+      txt(ctx, s.circ ? T0("circulating", "순환 중") : T0("circulation off", "순환 꺼짐"), X(1), 196, C.dim, 10, "center");
+      // exit
+      ctx.strokeStyle = C.dim; ctx.strokeRect(X(2) - 40, 150, 80, 30);
+      txt(ctx, T0("exit", "배출"), X(2), 60, C.dim, 10, "center");
+      if (s.ex) { ctx.fillStyle = C.ok; ctx.fillRect(X(2) - 25, 152, 50, 26); txt(ctx, `#${s.ex}`, X(2), 169, "#111", 10, "center"); }
+      // arm
+      const ax = 90 + s.arm * (W - 180) / 2;
+      ctx.fillStyle = C.ink; ctx.fillRect(ax - 3, 24, 6, 20 + 90 * s.low);
+      ctx.fillRect(90, 22, W - 180, 3);
+      if (s.held) { ctx.fillStyle = C.b; ctx.fillRect(ax - 22, 44 + 90 * s.low, 44, 20); txt(ctx, `#${s.held}`, ax, 58 + 90 * s.low, "#111", 10, "center"); }
+      txt(ctx, `${T0("delivered", "배출")} ${s.out} · ${T0("waiting", "대기")} ${s.q}`, W - 14, 16, C.ink, 12, "right");
+    },
+  };
   let H0 = 300;
   const T0 = (en, ko) => (document.documentElement.dataset.lang === "ko" ? ko : en);
 
