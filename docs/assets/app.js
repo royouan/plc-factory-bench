@@ -192,6 +192,23 @@
       },
     },
   };
+  RENDER["THM-C01"] = {
+    h: 240,
+    draw(ctx, W, s) {
+      const n = s.T.length, x0 = 60, w = W - 120, y0 = 60, hh = 120;
+      const col = T => { const f = Math.max(0, Math.min(1, (T - 25) / 180)); return `rgb(${Math.round(40 + 215 * f)},${Math.round(60 + 120 * Math.max(0, f - 0.6))},${Math.round(90 * (1 - f))})`; };
+      ctx.fillStyle = "#2a2930"; ctx.fillRect(x0 - 8, y0 - 8, w + 16, hh + 16);
+      for (let i = 0; i < n; i++) {
+        const y = y0 + i * hh / n;
+        ctx.fillStyle = col(s.T[i]); ctx.fillRect(x0, y, w, hh / n - 1);
+        txt(ctx, `${s.T[i].toFixed(0)} °C · ${T0("cure", "경화도")} ${(s.a[i] * 100).toFixed(0)}%`, x0 + w / 2, y + hh / n / 2 + 4, "#fff", 10, "center");
+      }
+      txt(ctx, `${T0("air", "공기")} ${s.air.toFixed(1)} °C`, 14, 24, C.ink, 13);
+      txt(ctx, `${T0("step", "단계")} ${s.step}`, W / 2, 24, C.ink, 13, "center");
+      txt(ctx, `${T0("part peak", "부품 최고")} ${s.pk.toFixed(0)} °C`, W - 14, 24, s.pk > 200 ? C.bad : C.ink, 13, "right");
+      txt(ctx, T0("through-thickness layers (surface, mid-plane, surface)", "두께 방향 층 (표면, 중앙, 표면)"), W / 2, y0 + hh + 30, C.dim, 10, "center");
+    },
+  };
   RENDER["THM-P01"] = RENDER["THM-H01"];
   RENDER["THM-Q01"] = {
     h: 260,

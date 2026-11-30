@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from plcbench.registry import all_tasks  # noqa: E402
 
-CORE = ["__init__.py", "st.py", "plant.py", "registry.py", "verify.py", "reflow.py"]
+CORE = ["__init__.py", "st.py", "plant.py", "registry.py", "verify.py", "reflow.py", "cure.py"]
 
 DIALECT = """\
 ## The PLC
@@ -90,6 +90,11 @@ def strip_hidden(src: str) -> str:
 
 
 def instruction(tid, b, mode, n_hidden):
+    dialect = DIALECT
+    if b.get("scan_s"):
+        dialect = dialect.replace("a\n  scan is **10 ms** of plant time", f"a\n  scan is **{b['scan_s']:g} s** of plant time (this is a slow process)")
+        assert dialect != DIALECT, "scan text not found"
+        dialect = dialect.replace("moves on 10 ms", f"moves on {b['scan_s']:g} s")
     io = "\n".join(f"| `{a}` | {d} | {t} | {desc} |" for a, d, t, desc in b["io"])
     dev = "\n".join(f"- **{n}**: {d}" for n, d in b["devices"])
     return f"""# {tid}: {b['title']}
@@ -100,7 +105,7 @@ def instruction(tid, b, mode, n_hidden):
 
 Write the PLC program for this cell. {MODE[mode]}
 
-{DIALECT}
+{dialect}
 ## The cell
 
 {dev}

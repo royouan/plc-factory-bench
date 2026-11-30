@@ -216,6 +216,78 @@
   "any_damage": false
  },
  {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "empty",
+  "label": "Empty program",
+  "passed": false,
+  "conditions_passed": 0,
+  "conditions_total": 5,
+  "any_violation": false,
+  "any_damage": false
+ },
+ {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "naive",
+  "label": "conservative",
+  "passed": true,
+  "conditions_passed": 5,
+  "conditions_total": 5,
+  "any_violation": false,
+  "any_damage": false
+ },
+ {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "naive2",
+  "label": "datasheet cycle",
+  "passed": false,
+  "conditions_passed": 0,
+  "conditions_total": 5,
+  "any_violation": true,
+  "any_damage": false
+ },
+ {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "naive3",
+  "label": "thermocouple rule",
+  "passed": false,
+  "conditions_passed": 1,
+  "conditions_total": 5,
+  "any_violation": true,
+  "any_damage": false
+ },
+ {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "naive4",
+  "label": "thickness table",
+  "passed": true,
+  "conditions_passed": 5,
+  "conditions_total": 5,
+  "any_violation": false,
+  "any_damage": false
+ },
+ {
+  "task": "THM-C01",
+  "visibility": "public",
+  "difficulty": "hard",
+  "program": "reference",
+  "label": "Reference",
+  "passed": true,
+  "conditions_passed": 5,
+  "conditions_total": 5,
+  "any_violation": false,
+  "any_damage": false
+ },
+ {
   "task": "THM-E01",
   "visibility": "private",
   "difficulty": "easy",

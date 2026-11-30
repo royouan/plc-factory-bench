@@ -20,6 +20,7 @@ SCAN_MS = 10
 class Plant:
     TASK_ID = ""
     TIME_LIMIT_S = 120.0
+    SCAN_MS = SCAN_MS            # plant time per PLC scan (slow processes may use a longer scan)
     SETTLE_S = 1.0               # completion must hold this long before the run ends early
     INPUT_X: tuple = ()          # X devices this plant drives
     INPUT_D: tuple = ()          # D registers this plant drives
@@ -86,13 +87,14 @@ def run_condition(src: str, plant_cls, cond: dict, record_every_ms: int = 100, w
 
     settle = 0.0
     completed = False
-    steps = int(limit * 1000 / SCAN_MS)
+    scan_ms = getattr(plant_cls, "SCAN_MS", SCAN_MS)
+    steps = int(limit * 1000 / scan_ms)
     t_wall = time.perf_counter()
     for k in range(steps):
         for name, v in plant.sensors().items():
             prog.dev[name] = v
         try:
-            prog.scan(SCAN_MS)
+            prog.scan(scan_ms)
         except STError as e:
             error = f"runtime at t={plant.t:.2f}s: {e}"
             break
@@ -102,15 +104,15 @@ def run_condition(src: str, plant_cls, cond: dict, record_every_ms: int = 100, w
         y = {n: bool(prog.dev.get(n, False)) for n in plant.OUTPUT_Y}
         d = {n: int(prog.dev.get(n, 0)) for n in plant.OUTPUT_D}
         plant.apply(y, d)
-        plant.step(SCAN_MS / 1000.0)
-        plant.t = round(plant.t + SCAN_MS / 1000.0, 6)
-        if k % (record_every_ms // SCAN_MS) == 0:
+        plant.step(scan_ms / 1000.0)
+        plant.t = round(plant.t + scan_ms / 1000.0, 6)
+        if k % max(1, record_every_ms // scan_ms) == 0:
             snap = plant.snapshot()
             snap["t"] = round(plant.t, 2)
             snap["y"] = [n for n, v in y.items() if v]
             trace.append(snap)
         if plant.complete():
-            settle += SCAN_MS / 1000.0
+            settle += scan_ms / 1000.0
             if settle >= plant.SETTLE_S:
                 completed = True
                 break
@@ -133,6 +135,8 @@ def _result(plant, cond, completed, error, trace):
         "progress": plant.progress(),
         "passed": bool(completed and not plant.violations and error is None),
     }
+    if hasattr(plant, "metrics"):
+        res["metrics"] = plant.metrics()
     return res, {"condition": cond, "trace": trace, "events": plant.events}
 
 

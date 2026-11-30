@@ -22,7 +22,7 @@ without Docker.
 
 ## Tasks
 
-Every task present in `tasks/nosim/`: currently MAT-E01 (easy), MOT-H01, MAT-H01, THM-H01, THM-P01, THM-Q01 (hard).
+Every task present in `tasks/nosim/`: currently MAT-E01 (easy), MOT-H01, MAT-H01, THM-H01, THM-P01, THM-Q01, THM-C01 (hard).
 
 ## After all programs are written
 
