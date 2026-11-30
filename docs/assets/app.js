@@ -182,14 +182,17 @@
         s.b.forEach(([id, kind, x, T]) => board(id, kind, x, T, by));
         if (s.ex) board(s.ex[0], s.ex[1], L + 0.25, null, by, s.ex[2]);
         if (s.wait) { txt(ctx, T0("next:", "대기:"), 14, by + 50, C.dim, 10); ctx.fillStyle = s.wait === 1 ? C.a : C.b; ctx.fillRect(52, by + 40, 20, 12); }
-        ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 50, 6, 0, 7); ctx.fill();
-        txt(ctx, T0("downstream", "하류"), W - 34, by + 54, C.dim, 10, "right");
+        if (s.ds !== undefined) {
+          ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 50, 6, 0, 7); ctx.fill();
+          txt(ctx, T0("downstream", "하류"), W - 34, by + 54, C.dim, 10, "right");
+        }
         txt(ctx, `${s.v.toFixed(0)} mm/min`, 14, 22, C.ink, 12);
         txt(ctx, `${T0("delivered", "배출")} ${s.out}${s.bad ? ` (${s.bad} ${T0("out of window", "공정 창 이탈")})` : ""}`, W - 14, 22, s.bad ? C.bad : C.ink, 12, "right");
         txt(ctx, T0("A = Durafuse LT, B = SAC305 · oven calibrated on measured Rehm VXP+ profiles (FAU FAPS)", "A = Durafuse LT, B = SAC305 · 오븐은 Rehm VXP+ 실측 프로파일로 보정 (FAU FAPS)"), 14, H0 - 12, C.dim, 10);
       },
     },
   };
+  RENDER["THM-P01"] = RENDER["THM-H01"];
   let H0 = 300;
   const T0 = (en, ko) => (document.documentElement.dataset.lang === "ko" ? ko : en);
 

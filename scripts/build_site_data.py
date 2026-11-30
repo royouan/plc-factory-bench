@@ -44,8 +44,8 @@ def programs_for(tid, vis):
     bdir = ROOT / ("baselines" if vis == "public" else "private/baselines")
     naive = sorted(bdir.glob(f"{tid}_*.st"))
     progs = [("empty", "Empty program", ROOT / "baselines" / "empty.st")]
-    if naive:
-        progs.append(("naive", naive[0].stem.split("_", 1)[1].replace("_", " "), naive[0]))
+    for i, f in enumerate(naive):
+        progs.append(("naive" if i == 0 else f"naive{i + 1}", f.stem.split("_", 1)[1].replace("_", " "), f))
     progs.append(("reference", "Reference", sol))
     return progs
 

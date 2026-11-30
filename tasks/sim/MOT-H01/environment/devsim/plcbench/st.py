@@ -7,7 +7,7 @@ Supported:
   standard function blocks TON, TOF, TP, R_TRIG, F_TRIG, CTU, CTD, CTUD, SR, RS.
   Statements: :=, FB calls, IF/ELSIF/ELSE, CASE (lists and ranges), FOR, WHILE, REPEAT, EXIT, RETURN.
   Expressions: OR XOR AND & = <> < > <= >= + - * / MOD ** NOT unary-, literals (TRUE, FALSE, 12,
-  16#FF, 2#1010, 1.5, 1.0E3, T#1s500ms, TIME#..., INT#5), functions ABS SQRT MIN MAX LIMIT SEL MUX
+  16#FF, 2#1010, 1.5, 1.0E3, T#1s500ms, TIME#..., INT#5), functions ABS SQRT EXP LN LOG MIN MAX LIMIT SEL MUX
   TRUNC SHL SHR and <type>_TO_<type> conversions.
   Device variables (no declaration needed): X<n> inputs, Y<n> outputs, M<n> internal bits (BOOL),
   D<n> data registers (DINT range).
@@ -1139,6 +1139,11 @@ def _builtin(name, args, line):
         need(1)
         a = args[0]
         return lambda: math.sqrt(a())
+    if name in ("EXP", "LN", "LOG"):
+        need(1)
+        a = args[0]
+        f = {"EXP": math.exp, "LN": math.log, "LOG": math.log10}[name]
+        return lambda: f(a())
     if name in ("MIN", "MAX"):
         if n < 2:
             raise STError(f"{name} needs at least 2 arguments", line)

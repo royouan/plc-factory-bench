@@ -36,7 +36,7 @@ DIALECT = """\
   TOF, TP, R_TRIG, F_TRIG, CTU, CTD, CTUD, SR, RS (call them with named inputs and read `.Q`, `.ET`,
   `.CV`), IF / ELSIF / ELSE, CASE (lists and ranges), FOR, WHILE, REPEAT, EXIT, RETURN, the operators
   AND OR XOR NOT MOD and arithmetic, TIME literals such as `T#1s500ms`, and the functions ABS, MIN, MAX,
-  LIMIT, SEL, MUX, TRUNC, SQRT and `<type>_TO_<type>` conversions. User-defined functions and function
+  LIMIT, SEL, MUX, TRUNC, SQRT, EXP, LN, LOG and `<type>_TO_<type>` conversions. User-defined functions and function
   blocks are not supported.
 - A scan must finish: a loop that does not end stops the run (scan watchdog).
 """
