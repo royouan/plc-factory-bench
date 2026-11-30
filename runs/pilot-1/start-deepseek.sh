@@ -9,7 +9,7 @@ export HF_HOME=/mnt/nvme/youna-pilot1-hf
 export VLLM_ENGINE_READY_TIMEOUT_S=3600
 nohup vllm serve deepseek-ai/DeepSeek-V4.1-Flash \
  --revision 314113f8a7dadb388215396ba5fbee2c610a04d6 \
- --tokenizer-mode deepseek_v41 --reasoning-parser deepseek_v41 \
+ --tokenizer-mode deepseek_v41 \
  --tensor-parallel-size 2 --max-model-len 65536 --max-num-seqs 1 \
  --max-num-batched-tokens 2048 --enforce-eager \
  --engram-config '{"cpu_offload":true}' --cpu-offload-gb 64 \

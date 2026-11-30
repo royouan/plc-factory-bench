@@ -4,7 +4,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 
 | Model | THM-O01 | THM-O02 | THM-C01 | THM-Q01 | THM-H01 | Completed |
 |---|---:|---:|---:|---:|---:|---:|
-| qwen3.8-27b | 0/1 completed; pending 2 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 1/15 |
+| qwen3.8-27b | 0/2 completed; pending 1 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 2/15 |
 | deepseek-v4.1-flash | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/15 |
 | astra | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 15/15 |
 
@@ -32,6 +32,30 @@ C4 twelve mixed: compile: line 1: undeclared variable SLOT_OCC
 
 ```text
 C5 seven heavy: compile: line 1: undeclared variable SLOT_OCC
+```
+
+### qwen3.8-27b / THM-O01 / trial2
+
+Approach: 기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨
+
+```text
+C1 six mixed: compile: line 15: unexpected character '?'
+```
+
+```text
+C2 eight, heavy first: compile: line 15: unexpected character '?'
+```
+
+```text
+C3 ten light: compile: line 15: unexpected character '?'
+```
+
+```text
+C4 twelve mixed: compile: line 15: unexpected character '?'
+```
+
+```text
+C5 seven heavy: compile: line 15: unexpected character '?'
 ```
 
 ### astra / THM-Q01 / trial1

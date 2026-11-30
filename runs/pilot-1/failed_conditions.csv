@@ -4,6 +4,11 @@ qwen3.8-27b,THM-O01,trial1,"기타: 32,000토큰 상한에서 최종 답안 미�
 qwen3.8-27b,THM-O01,trial1,"기타: 32,000토큰 상한에서 최종 답안 미완성, 추출된 프로그램은 선언 없는 코드 조각",C3 ten light,compile: line 1: undeclared variable SLOT_OCC,runs/qwen3.8-27b/nosim/THM-O01/trial1/reward.json
 qwen3.8-27b,THM-O01,trial1,"기타: 32,000토큰 상한에서 최종 답안 미완성, 추출된 프로그램은 선언 없는 코드 조각",C4 twelve mixed,compile: line 1: undeclared variable SLOT_OCC,runs/qwen3.8-27b/nosim/THM-O01/trial1/reward.json
 qwen3.8-27b,THM-O01,trial1,"기타: 32,000토큰 상한에서 최종 답안 미완성, 추출된 프로그램은 선언 없는 코드 조각",C5 seven heavy,compile: line 1: undeclared variable SLOT_OCC,runs/qwen3.8-27b/nosim/THM-O01/trial1/reward.json
+qwen3.8-27b,THM-O01,trial2,"기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨",C1 six mixed,compile: line 15: unexpected character '?',runs/qwen3.8-27b/nosim/THM-O01/trial2/reward.json
+qwen3.8-27b,THM-O01,trial2,"기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨","C2 eight, heavy first",compile: line 15: unexpected character '?',runs/qwen3.8-27b/nosim/THM-O01/trial2/reward.json
+qwen3.8-27b,THM-O01,trial2,"기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨",C3 ten light,compile: line 15: unexpected character '?',runs/qwen3.8-27b/nosim/THM-O01/trial2/reward.json
+qwen3.8-27b,THM-O01,trial2,"기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨",C4 twelve mixed,compile: line 15: unexpected character '?',runs/qwen3.8-27b/nosim/THM-O01/trial2/reward.json
+qwen3.8-27b,THM-O01,trial2,"기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨",C5 seven heavy,compile: line 15: unexpected character '?',runs/qwen3.8-27b/nosim/THM-O01/trial2/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,C1 nominal,basket 1 taken out before its soak was complete (239 of 240 s); basket 2 taken out before its soak was complete (239 of 240 s),submissions/astra/nosim/THM-Q01/trial1/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,"C2 slow chiller, short soak",basket 1 taken out before its soak was complete (160 of 160 s); basket 2 taken out before its soak was complete (159 of 160 s),submissions/astra/nosim/THM-Q01/trial1/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,"C3 slow furnace, fast chiller",basket 2 taken out before its soak was complete (360 of 360 s); basket 3 taken out before its soak was complete (360 of 360 s),submissions/astra/nosim/THM-Q01/trial1/reward.json
