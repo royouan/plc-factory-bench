@@ -18,7 +18,7 @@
   </section>
 
   <section>
-    <h2># run a program</h2>
+    <h2># <span lang="en">run a program</span><span lang="ko">프로그램 실행</span></h2>
     <p><span lang="en">The PLC runtime and the verifier are plain Python 3.10+ with no dependencies.</span><span lang="ko">PLC 실행기와 채점기는 의존성 없는 Python 3.10 이상 코드입니다.</span></p>
 <pre>git clone https://github.com/royouan/plc-factory-bench
 cd plc-factory-bench
@@ -27,7 +27,7 @@ python3 -m plcbench.verify MOT-H01 my_program.st --set dev         # development
   </section>
 
   <section>
-    <h2># evaluate a model</h2>
+    <h2># <span lang="en">evaluate a model</span><span lang="ko">모델 평가</span></h2>
     <p><span lang="en">Tasks are <a href="https://github.com/harbor-framework/harbor">Harbor</a> tasks. Use <code>tasks/nosim</code> for the main protocol and <code>tasks/sim</code> for the protocol with a development simulator. Run each task three times, then score:</span><span lang="ko">과제는 <a href="https://github.com/harbor-framework/harbor">Harbor</a> 형식입니다. 기본 방식은 <code>tasks/nosim</code>, 개발용 시뮬레이터가 있는 방식은 <code>tasks/sim</code>을 씁니다. 과제마다 3회 실행한 뒤 점수를 냅니다:</span></p>
 <pre>harbor run -p tasks/nosim/MOT-H01 -a &lt;agent&gt; -m &lt;model&gt; -k 3
 python3 scripts/collect_harbor.py jobs/&lt;job&gt; --model "&lt;model&gt;" --mode nosim &gt;&gt; results.jsonl
@@ -36,13 +36,13 @@ python3 scripts/score.py results.jsonl</pre>
   </section>
 
   <section>
-    <h2># add results</h2>
+    <h2># <span lang="en">add results</span><span lang="ko">결과 추가</span></h2>
     <p><span lang="en">Open a pull request that adds your <code>results.jsonl</code> and the Harbor job folders (or a link to them). Results on the private tasks are run by the maintainers under the same conditions; open an issue to ask.</span><span lang="ko"><code>results.jsonl</code>과 Harbor 작업 폴더(또는 링크)를 추가하는 PR을 올려주세요. 비공개 과제 결과는 관리자가 같은 조건으로 돌립니다. 이슈로 요청하세요.</span></p>
     <div class="btns"><a class="btn" id="issues"><span lang="en">Open an issue</span><span lang="ko">이슈 열기</span></a></div>
   </section>
 
   <section>
-    <h2># add a task</h2>
+    <h2># <span lang="en">add a task</span><span lang="ko">과제 추가</span></h2>
     <p><span lang="en">A task is one Python module: a plant class (its sensors, its physics at 10 ms steps, its safety checks and its completion condition), a brief, graded conditions and development conditions, plus a reference Structured Text program that passes every condition. A task is accepted when the reference passes, an empty program fails, and at least one plausible shortcut fails.</span><span lang="ko">과제 하나는 파이썬 모듈 하나입니다: 설비 클래스(센서, 10ms 단위 물리, 안전 판정, 완료 조건), 과제 설명, 채점 조건과 개발 조건, 그리고 모든 조건을 통과하는 참조 Structured Text 프로그램. 참조가 통과하고, 빈 프로그램이 떨어지고, 그럴듯한 지름길이 적어도 하나 떨어지면 채택합니다.</span></p>
   </section>
 </main>

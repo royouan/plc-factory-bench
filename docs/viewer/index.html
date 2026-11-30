@@ -34,16 +34,16 @@
     function show(t) {
       cur = t.id;
       row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === cur));
-      document.getElementById("taskSum").innerHTML = `<b>${t.id} · ${t.title}</b> · ${t.suite} · ${t.difficulty} · ${t.summary}`;
+      document.getElementById("taskSum").innerHTML = `<b>${t.id} · ${T(t.title, t.title_ko || t.title)}</b> · ${T(t.suite, t.suite_ko || t.suite)} · ${PFB.diff(t.difficulty)} · ${T(t.summary, t.summary_ko || t.summary)}`;
       const outs = t.io.filter(r => r[1] === "out" && r[0][0] === "Y").map(r => r[0]);
       const order = { reference: 0, naive: 1, empty: 2 };
-      const progs = t.programs.map(p => ({ ...p, labelHtml: p.key === "empty" ? T("Empty program", "빈 프로그램") : p.key === "reference" ? T("Reference", "참조") : T("Naive: " + p.label, "단순: " + p.label) }))
+      const progs = t.programs.map(p => ({ ...p, labelHtml: p.key === "empty" ? T("Empty program", "빈 프로그램") : p.key === "reference" ? T("Reference", "참조") : T("Naive: " + p.label, "단순: " + (p.label_ko || p.label)) }))
         .sort((a, b) => order[a.key] - order[b.key]);
       PFB.player(document.getElementById("player"), t.id, progs, { outputs: outs, autoplay: true });
     }
     pub.forEach(t => {
       const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.id = t.id;
-      b.textContent = `${t.id} · ${t.title}`; b.onclick = () => show(t); row.appendChild(b);
+      b.innerHTML = `${t.id} · ${T(t.title, t.title_ko || t.title)}`; b.onclick = () => show(t); row.appendChild(b);
     });
     show(pub[0]);
   });

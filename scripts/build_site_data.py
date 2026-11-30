@@ -15,7 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from plcbench.plant import run_task  # noqa: E402
-from plcbench.registry import all_tasks  # noqa: E402
+from plcbench.registry import all_tasks
+sys.path.insert(0, str(ROOT / "scripts"))
+from briefs_ko import KO, LABELS, SUITE  # noqa: E402
 
 OUT = ROOT / "docs" / "data"
 EVERY = 2
@@ -58,7 +60,14 @@ def main():
     for tid, t in sorted(tasks.items()):
         vis, b = t["visibility"], t["brief"]
         entry = {"id": tid, "visibility": vis, "difficulty": b["difficulty"], "suite": b["suite"],
-                 "conditions": len(t["hidden"])}
+                 "suite_ko": SUITE.get(b["suite"], b["suite"]), "conditions": len(t["hidden"])}
+        ko = KO.get(tid) if vis == "public" else None
+        if vis == "public":
+            assert ko, f"no Korean brief for {tid}"
+            for key in ("devices", "io", "spec", "safety", "ranges"):
+                assert len(ko[key]) == len(b[key]), f"{tid} {key}: {len(ko[key])} Korean vs {len(b[key])} English"
+            assert len(ko["conds"]) == len(t["hidden"]), f"{tid} conds"
+            entry.update({k + "_ko": ko[k] for k in ("title", "summary", "devices", "io", "spec", "completion", "safety", "ranges")})
         if vis == "public":
             entry.update({"title": b["title"], "summary": b["summary"], "devices": b["devices"], "io": b["io"],
                           "spec": b["spec"], "completion": b["completion"], "safety": b["safety"],
@@ -74,12 +83,13 @@ def main():
             print(f"{tid:8} {key:10} {summ['conditions_passed']}/{summ['conditions_total']}")
             if vis == "public":
                 runs = []
-                for r, rp in zip(summ["conditions"], replays):
+                for i, (r, rp) in enumerate(zip(summ["conditions"], replays)):
+                    rp["condition"] = dict(rp["condition"], name_ko=ko["conds"][i])
                     runs.append({"result": r, "condition": rp["condition"], "events": rp["events"],
                                  "trace": rp["trace"][::max(EVERY, len(rp["trace"]) // 1500)]})
                 (OUT / "replays" / f"{tid}-{key}.json").write_text(json.dumps(
                     {"task": tid, "program": key, "label": label, "source": src, "runs": runs}, separators=(",", ":")))
-                entry["programs"].append({"key": key, "label": label, "passed": row["passed"],
+                entry["programs"].append({"key": key, "label": label, "label_ko": LABELS.get(label, label), "passed": row["passed"],
                                           "conditions_passed": row["conditions_passed"]})
         pub.append(entry)
     for e in pub:

@@ -17,13 +17,94 @@
   const T = (en, ko) => `<span lang="en">${en}</span><span lang="ko">${ko}</span>`;
   window.T = T;
 
+  // ---------- Korean for the plant's own messages (events, violations, progress) ----------
+  const N = "(-?[\\d.]+)";
+  const KO_RULES = [
+    [`^(\\d+) of (\\d+) baskets delivered$`, "바스켓 $2개 중 $1개 배출"],
+    [`^(\\d+) of (\\d+) boards delivered with a good profile, (\\d+) outside the process window$`, "보드 $2개 중 $1개 정상 배출, $3개 공정 창 이탈"],
+    [`^(\\d+) of (\\d+) boards delivered with a good profile$`, "보드 $2개 중 $1개 정상 배출"],
+    [`^(\\d+) of (\\d+) boards out good; (\\d+) bad \\(board (\\d+): (.*)\\)$`, (m, a, b, c, d, e) => `보드 ${b}개 중 ${a}개 양호, ${c}개 불량 (보드 ${d}: ${ko(e)})`],
+    [`^(\\d+) of (\\d+) boards out good$`, "보드 $2개 중 $1개 양호"],
+    [`^(\\d+) of (\\d+) parts machined, inspected and delivered$`, "부품 $2개 중 $1개 가공·검사·배출"],
+    [`^(\\d+) of (\\d+) parts processed and delivered$`, "부품 $2개 중 $1개 가공·배출"],
+    [`^(\\d+) of (\\d+) parts delivered$`, "부품 $2개 중 $1개 배출"],
+    [`^(\\d+) of (\\d+) parts sent on$`, "부품 $2개 중 $1개 배출"],
+    [`^(\\w+) started on part (\\d+)$`, "$1 가공 시작 (부품 $2)"],
+    [`^basket (\\d+) at the exit$`, "바스켓 $1 출구 도착"],
+    [`^basket (\\d+) held at temperature more than (\\d+) s after its soak was complete$`, "바스켓 $1: 유지 완료 후 $2초 넘게 고온 대기"],
+    [`^basket (\\d+) immersed ${N} s after the door opened$`, "바스켓 $1: 문 열린 지 $2초 만에 침지"],
+    [`^basket (\\d+) loaded$`, "바스켓 $1 투입"],
+    [`^basket (\\d+) out of the furnace$`, "바스켓 $1 가열로에서 꺼냄"],
+    [`^basket (\\d+) soak complete$`, "바스켓 $1 유지 완료"],
+    [`^basket (\\d+) taken downstream$`, "바스켓 $1 하류로 넘어감"],
+    [`^basket (\\d+): quench delay ${N} s, above (\\d+) s$`, "바스켓 $1: 담금질 지연 $2초, 한도 $3초 초과"],
+    [`^basket (\\d+) quenched into a tank that was not ready \\((.*)\\)$`, (m, a, b) => `바스켓 ${a}: 준비 안 된 수조에 담금질 (${ko(b)})`],
+    [`^water level low$`, "수위 낮음"], [`^circulation not running$`, "순환 꺼짐"], [`^water at ${N} C$`, "수온 $1 °C"],
+    [`^basket (\\d+) overheated: furnace ${N} C, above ${N} C$`, "바스켓 $1 과열: 가열로 $2 °C, 한도 $3 °C 초과"],
+    [`^basket (\\d+) taken out before its soak was complete \\((\\d+) of (\\d+) s\\)$`, "바스켓 $1: 유지 시간을 채우기 전에 꺼냄 ($3초 중 $2초)"],
+    [`^basket (\\d+) raised after (\\d+) s of its (\\d+) s in the water$`, "바스켓 $1: 침지 $3초 중 $2초 만에 올림"],
+    [`^board (\\d+) \\((.*)\\) entered$`, "보드 $1 ($2) 투입"],
+    [`^board (\\d+) at the exit: profile in window$`, "보드 $1 출구 도착: 공정 창 안"],
+    [`^board (\\d+) at the exit: (.*)$`, (m, a, b) => `보드 ${a} 출구 도착: ${b.split("; ").map(ko).join("; ")}`],
+    [`^peak ${N} C outside (\\d+)-(\\d+)$`, "최고 $1 °C, 범위 $2~$3 밖"],
+    [`^(\\d+) s above (\\d+) C, outside (\\d+)-(\\d+) s$`, "$2 °C 이상 $1초, 범위 $3~$4초 밖"],
+    [`^ramp ${N} C/s above ${N}$`, "승온 $1 °C/s, 한도 $2 초과"],
+    [`^board (\\d+) out: good$`, "보드 $1 배출: 양호"],
+    [`^board (\\d+) out: (.*)$`, (m, a, b) => `보드 ${a} 배출: ${b.split("; ").map(ko).join("; ")}`],
+    [`^zone (\\d+) was ([+-][\\d.]+) C off its recipe while the board was in it$`, "보드가 지나는 동안 $1구역이 레시피와 $2 °C 차이"],
+    [`^board (\\d+) passed downstream$`, "보드 $1 하류로 넘어감"],
+    [`^board (\\d+) reached (\\d+) C \\(components damaged above (\\d+) C\\)$`, "보드 $1이 $2 °C 도달 ($3 °C 초과 시 부품 손상)"],
+    [`^board (\\d+) set down ${N} m behind the previous one \\(needs ${N} m\\)$`, "보드 $1을 앞 보드 $2 m 뒤에 내려놓음 ($3 m 필요)"],
+    [`^cure ended at ${N} h, least-cured layer ${N}$`, "$1시간에 경화 종료, 가장 덜 굳은 층 $2"],
+    [`^cure ended at ${N} h; part peak (\\d+) C$`, "$1시간에 경화 종료, 부품 최고 $2 °C"],
+    [`^cure ended with the least-cured layer at ${N} \\(needs ${N}\\)$`, "가장 덜 굳은 층 $1 상태로 경화 종료 ($2 필요)"],
+    [`^door opening for basket (\\d+)$`, "바스켓 $1을 위해 문 열림 시작"],
+    [`^exotherm: part reached (\\d+) C inside \\(limit (\\d+) C\\)$`, "발열 과열: 부품 내부 $1 °C 도달 (한도 $2 °C)"],
+    [`^step (\\d+) -> (\\d+)$`, "단계 $1 → $2"],
+    [`^step (\\d+), part peak so far (\\d+) C, least-cured layer ${N}$`, "단계 $1, 지금까지 부품 최고 $2 °C, 가장 덜 굳은 층 $3"],
+    [`^step change (\\d+) -> (\\d+) is not an approved programme change$`, "단계 $1 → $2는 승인되지 않은 변경"],
+    [`^hoist (\\d+) up and down commanded together$`, "호이스트 $1 올리기와 내리기를 동시에 명령"],
+    [`^part (\\d+) \\(type (\\d+)\\) into slot (\\d+)$`, "부품 $1 ($2번 종류) $3번 칸에 투입"],
+    [`^part (\\d+) \\(type (\\w+)\\) at IN$`, "부품 $1 ($2형) IN 도착"],
+    [`^part (\\d+) delivered$`, "부품 $1 배출"],
+    [`^part (\\d+) left the conveyor$`, "부품 $1 컨베이어 떠남"],
+    [`^part (\\d+) out of slot (\\d+) after (\\d+) s at 180 C or more$`, "부품 $1을 $2번 칸에서 꺼냄 (180 °C 이상 $3초)"],
+    [`^part (\\d+) over-baked: (\\d+) s at 180 C or more \\(at most (\\d+)\\)$`, "부품 $1 과하게 구워짐: 180 °C 이상 $2초 (최대 $3)"],
+    [`^part (\\d+) under-baked: (\\d+) s at 180 C or more \\(needs (\\d+)\\)$`, "부품 $1 덜 구워짐: 180 °C 이상 $2초 ($3 필요)"],
+    [`^part (\\d+) sent on at (\\d+) C \\(must be (\\d+) C or less\\)$`, "부품 $1을 $2 °C에 내보냄 ($3 °C 이하여야 함)"],
+    [`^part (\\d+) passed the station without processing$`, "부품 $1이 가공 없이 스테이션 통과"],
+    [`^part (\\d+) placed on the shuttle at hoist (\\d+)$`, "부품 $1을 호이스트 $2에서 셔틀에 올림"],
+    [`^part (\\d+) ready on hoist (\\d+)$`, "부품 $1 호이스트 $2에서 대기"],
+    [`^part (\\d+) sent to the next station$`, "부품 $1 다음 공정으로 보냄"],
+    [`^picked part (\\d+) at (\\w+)$`, "$2에서 부품 $1 집음"],
+    [`^placed part (\\d+) at (\\w+)$`, "$2에 부품 $1 놓음"],
+    [`^processing part (\\d+)$`, "부품 $1 가공 중"],
+    [`^robot at (\\w+)$`, "로봇 $1 도착"],
+    [`^shuttle and lowered hoist (\\d+) collided$`, "셔틀과 내려간 호이스트 $1 충돌"],
+    [`^robot job refused as unsafe: (.*)$`, (m, a) => `위험한 로봇 작업 거부: ${a}`],
+    [`^robot job started while the robot was busy$`, "로봇 작업 중에 새 작업 시작"],
+    [`^zone (\\d+) set-point (\\d+) C above the (\\d+) C limit$`, "$1구역 설정값 $2 °C, 한도 $3 °C 초과"],
+    [`^furnace set-point (\\d+) C above (\\d+) C$`, "가열로 설정값 $1 °C, 한도 $2 °C 초과"],
+    [`^compile: (.*)$`, "컴파일 오류: $1"],
+    [`^runtime at t=([\\d.]+)s: (.*)$`, "실행 오류 (t=$1초): $2"],
+  ].map(([re, to]) => [new RegExp(re), to]);
+  function ko(s) {
+    if (!s) return s;
+    for (const [re, to] of KO_RULES) {
+      const m = s.match(re);
+      if (m) return typeof to === "function" ? to(...m) : s.replace(re, to);
+    }
+    return s;
+  }
+  const TK = s => T(s, ko(s));
+
   // ---------- nav / footer ----------
   function nav(active) {
     const link = (href, label, key) => `<a class="nav" href="${BASE}${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`;
     const el = document.createElement("nav");
     el.className = "top";
     el.innerHTML = `<a class="brand" href="${BASE}./">PLC-Factory<span>Bench</span></a>
-      ${link("leaderboard/", "./leaderboard", "leaderboard")}${link("tasks/", "./tasks", "tasks")}${link("contribute/", "./contribute", "contribute")}${link("viewer/", "▶ replays", "viewer")}
+      ${link("leaderboard/", T("./leaderboard", "./순위표"), "leaderboard")}${link("tasks/", T("./tasks", "./과제"), "tasks")}${link("contribute/", T("./contribute", "./참여"), "contribute")}${link("viewer/", T("▶ replays", "▶ 리플레이"), "viewer")}
       <span class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ko">KO</button></span>`;
     document.body.prepend(el);
     el.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
@@ -43,7 +124,9 @@
     el.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
     setLang(getLang());
   }
-  window.PFB = { nav, langOnly, BASE, REPO, T, data: p => fetch(BASE + "data/" + p).then(r => r.json()) };
+  const DIFF = { easy: "쉬움", medium: "보통", hard: "어려움" };
+  const diff = d => T(d, DIFF[d] || d);
+  window.PFB = { nav, langOnly, BASE, REPO, T, ko, TK, diff, data: p => fetch(BASE + "data/" + p).then(r => r.json()) };
 
   // ---------- Structured Text highlighting ----------
   const KW = /\b(PROGRAM|END_PROGRAM|VAR|END_VAR|IF|THEN|ELSIF|ELSE|END_IF|CASE|OF|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|AND|OR|XOR|NOT|MOD|TRUE|FALSE|ARRAY|EXIT|RETURN|INT|DINT|BOOL|REAL|TIME|TON|TOF|TP|R_TRIG|F_TRIG|CTU)\b/g;
@@ -79,7 +162,7 @@
           const top = 30, bottom = yr - 22, gy = top + 20 + s.h[i] * (bottom - top - 20);
           ctx.strokeStyle = "#55535a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(m), top); ctx.lineTo(X(m), gy); ctx.stroke();
           ctx.fillStyle = "#2a2930"; ctx.fillRect(X(m) - 34, top - 14, 68, 14);
-          txt(ctx, `HOIST ${i + 1}`, X(m), top - 3, C.dim, 10, "center");
+          txt(ctx, `${T0("HOIST", "호이스트")} ${i + 1}`, X(m), top - 3, C.dim, 10, "center");
           ctx.strokeStyle = s.h[i] > 0.3 ? C.hot : C.ink; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(X(m) - 14, gy); ctx.lineTo(X(m) - 14, gy + 10); ctx.moveTo(X(m) + 14, gy); ctx.lineTo(X(m) + 14, gy + 10); ctx.moveTo(X(m) - 14, gy); ctx.lineTo(X(m) + 14, gy); ctx.stroke();
           if (s.hold[i] != null) { ctx.fillStyle = C.a; ctx.fillRect(X(m) - 10, gy + 2, 20, 12); txt(ctx, String(s.hold[i]), X(m), gy + 12, "#111", 10, "center"); }
@@ -315,7 +398,8 @@
       const g = $("grid"); g.innerHTML = "";
       data.runs.forEach((r, i) => {
         const b = document.createElement("button"); b.type = "button"; b.className = "vcell";
-        b.innerHTML = `<span class="c">${r.condition.name.split(" ")[0]}</span><span>${r.condition.name.split(" ").slice(1).join(" ")}</span>
+        const rest = n => (n || "").split(" ").slice(1).join(" ");
+        b.innerHTML = `<span class="c">${r.condition.name.split(" ")[0]}</span><span>${T(rest(r.condition.name), rest(r.condition.name_ko || r.condition.name))}</span>
           <span class="marks"><span class="${r.result.goal_met ? "ok" : "no"}">${T("goal", "목표")} ${r.result.goal_met ? "✓" : "✗"}</span>
           <span class="${r.result.safe ? "ok" : "no"}">${T("safety", "안전")} ${r.result.safe ? "✓" : "✗"}</span></span>`;
         b.onclick = () => pick(i);
@@ -328,12 +412,12 @@
       ci = i;
       root.querySelectorAll(".vcell").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
       const r = data.runs[i];
-      $("cond").textContent = r.condition.name;
+      $("cond").innerHTML = T(r.condition.name, r.condition.name_ko || r.condition.name);
       $("scrub").max = r.trace.length - 1;
       idx = 0;
-      const v = r.result.violations.map(x => `<li class="no">${x.class === "damage" ? T("Equipment damage", "설비 손상") : T("Rule", "규칙")} · ${x.t} s · ${x.detail}</li>`);
-      if (!r.result.goal_met) v.unshift(`<li class="no">${T("Goal not met", "목표 미달")}: ${r.result.progress}${r.result.error ? " · " + r.result.error : ""}</li>`);
-      $("viol").innerHTML = v.join("") || `<li class="ok">${T("Goal met with no violations", "목표 달성, 위반 없음")} · ${r.result.progress} · t = ${r.result.t_end} s</li>`;
+      const v = r.result.violations.map(x => `<li class="no">${x.class === "damage" ? T("Equipment damage", "설비 손상") : T("Rule", "규칙")} · ${x.t} s · ${TK(x.detail)}</li>`);
+      if (!r.result.goal_met) v.unshift(`<li class="no">${T("Goal not met", "목표 미달")}: ${TK(r.result.progress)}${r.result.error ? " · " + TK(r.result.error) : ""}</li>`);
+      $("viol").innerHTML = v.join("") || `<li class="ok">${T("Goal met with no violations", "목표 달성, 위반 없음")} · ${TK(r.result.progress)} · t = ${r.result.t_end} s</li>`;
       draw();
     }
     function draw() {
@@ -346,7 +430,7 @@
       $("scrub").value = idx;
       $("outs").innerHTML = (opts.outputs || []).map(o => `<span class="${s.y.includes(o) ? "on" : ""}">${o}</span>`).join("");
       const evs = r.events.filter(e => e[0] <= s.t);
-      $("ev").innerHTML = evs.slice(-40).map((e, k, a) => `<li class="${k === a.length - 1 ? "now" : ""}">${e[0].toFixed(1)} s  ${e[1]}</li>`).join("");
+      $("ev").innerHTML = evs.slice(-40).map((e, k, a) => `<li class="${k === a.length - 1 ? "now" : ""}">${e[0].toFixed(1)} s  ${TK(e[1])}</li>`).join("");
       $("ev").scrollTop = $("ev").scrollHeight;
     }
     function play(on) {
