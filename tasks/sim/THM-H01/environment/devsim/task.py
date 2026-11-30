@@ -204,7 +204,7 @@ class ReflowChangeover(Plant):
         good = sum(1 for b in self.delivered if b.result["ok"])
         bad = len(self.delivered) - good
         s = f"{good} of {self.total} boards delivered with a good profile"
-        return s + (f", {bad} defective" if bad else "")
+        return s + (f", {bad} outside the process window" if bad else "")
 
     def snapshot(self):
         return {"zt": [round(t, 1) for t in self.zt], "sp": [int(self.d.get(f"D{30 + k}", 0)) for k in range(NZ)],
@@ -244,7 +244,7 @@ BRIEF = {
     ],
     "spec": [
         "Recipes (zone 1 to 6 setpoints in deg C, belt speed): thin boards 100, 140, 180, 215, 245, 100 at 6.0 mm/s; thick boards 120, 160, 200, 230, 255, 60 at 7.0 mm/s. A board meets its profile only if it travels the whole oven with every zone within 3 deg C of its recipe and the belt at its recipe speed.",
-        "Profile window, checked on every board: ramp at most 3 deg C/s, 60 to 120 s between 150 and 200 deg C before the peak, 45 to 90 s above 217 deg C, peak 235 to 250 deg C, cooling at most 6 deg C/s. A board outside the window is defective.",
+        "Profile window, checked on every board: ramp at most 3 deg C/s, 60 to 120 s between 150 and 200 deg C before the peak, 45 to 90 s above 217 deg C, peak 235 to 250 deg C, cooling at most 6 deg C/s. A board outside the window fails it (in production it would be held for inspection). The verifier grades process-window compliance, not solder joint quality.",
         "Boards arrive in a fixed order that mixes both types. The oven starts cold (25 deg C) with the conveyor stopped.",
         "Downstream can be not ready for up to 50 s at a time.",
     ],

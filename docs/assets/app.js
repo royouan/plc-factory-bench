@@ -181,8 +181,8 @@
         ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 8, 6, 0, 7); ctx.fill();
         txt(ctx, T0("downstream", "하류"), W - 34, by + 12, C.dim, 10, "right");
         txt(ctx, `${s.v.toFixed(1)} mm/s`, 14, 22, C.ink, 12);
-        txt(ctx, `${T0("delivered", "배출")} ${s.out}${s.bad ? ` (${s.bad} ${T0("defective", "불량")})` : ""}`, W - 14, 22, s.bad ? C.bad : C.ink, 12, "right");
-        txt(ctx, T0("A = thin board, B = thick board; red outline = profile outside the window", "A = 얇은 보드, B = 두꺼운 보드, 빨간 테두리 = 프로파일 이탈"), 14, H0 - 12, C.dim, 10);
+        txt(ctx, `${T0("delivered", "배출")} ${s.out}${s.bad ? ` (${s.bad} ${T0("out of window", "공정 창 이탈")})` : ""}`, W - 14, 22, s.bad ? C.bad : C.ink, 12, "right");
+        txt(ctx, T0("A = thin board, B = thick board; red outline = profile outside the process window", "A = 얇은 보드, B = 두꺼운 보드, 빨간 테두리 = 공정 창 이탈"), 14, H0 - 12, C.dim, 10);
       },
     },
   };

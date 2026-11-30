@@ -51,6 +51,23 @@ Reference programs (hand-written) under the verifier, conditions passed:
 
 No model has been evaluated yet.
 
+## What the thermal tasks grade (and what they do not)
+
+The PLC does not solder; the oven does. The PLC keeps the process inside its limits: recipes, zone
+temperatures, belt speed, interlocks with the machines up- and downstream, and stopping and recovering when
+something drifts. The verifier therefore grades:
+
+- **Process-window compliance**: every board's simulated temperature profile against a SAC305-style window
+  (ramp, soak, time above liquidus, peak, cooling), the way production lines qualify a profile.
+- **Interlocks and safety**: belt never stalled with a board inside, no overheating, SMEMA handshakes.
+- **Fault detection and recovery** (next release).
+- **Throughput** within the time limit.
+
+It does **not** grade solder joint quality. A board outside the window is counted as failed, as a line would
+hold it for inspection; whether its joints would actually be bad is not modelled. As partial support for the
+window as a criterion, the FAU FAPS dataset pairs measured profiles with joint shear strength
+(see `calib/`).
+
 ## Run it
 
 Python 3.10+, no dependencies.
