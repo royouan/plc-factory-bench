@@ -76,6 +76,19 @@ hold it for inspection; whether its joints would actually be bad is not modelled
 window as a criterion, the FAU FAPS dataset pairs measured profiles with joint shear strength
 (see `calib/`).
 
+## Evaluate a model (pilot, no Docker)
+
+- Through an API: `python3 eval/run_api.py --provider openai --model <model> --label <name> --mode nosim`
+  (OpenAI-compatible endpoints including vLLM via `--base-url`, or `--provider anthropic`). `--mode sim`
+  feeds development-condition reports back for up to 5 revisions.
+- With a coding agent working in this repository: give it `eval/AGENT_RUN.md`; it writes programs to
+  `submissions/<label>/<mode>/`, then `python3 eval/grade.py` grades them on the hidden conditions.
+- Either way, `python3 scripts/score.py <results.jsonl>` prints the leaderboard row.
+
+Note: an agent with access to this repository can read the reference programs and the graded
+conditions. `eval/AGENT_RUN.md` forbids it; check its transcript. Scores on the private tasks need
+the private repository.
+
 ## Run it
 
 Python 3.10+, no dependencies.
