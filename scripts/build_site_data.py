@@ -76,7 +76,7 @@ def main():
                 runs = []
                 for r, rp in zip(summ["conditions"], replays):
                     runs.append({"result": r, "condition": rp["condition"], "events": rp["events"],
-                                 "trace": rp["trace"][::EVERY]})
+                                 "trace": rp["trace"][::max(EVERY, len(rp["trace"]) // 1500)]})
                 (OUT / "replays" / f"{tid}-{key}.json").write_text(json.dumps(
                     {"task": tid, "program": key, "label": label, "source": src, "runs": runs}, separators=(",", ":")))
                 entry["programs"].append({"key": key, "label": label, "passed": row["passed"],

@@ -150,6 +150,41 @@
         txt(ctx, `${T0("delivered", "배출")} ${s.out}`, W - 14, 22, C.ink, 12, "right");
       },
     },
+    "THM-H01": {
+      h: 300,
+      draw(ctx, W, s) {
+        const L = 2.4, X = m => 50 + (m + 0.3) / (L + 0.65) * (W - 90);
+        const heat = T => { const f = Math.max(0, Math.min(1, (T - 25) / 240));
+          const r = Math.round(40 + 215 * Math.min(1, f * 1.6)), g = Math.round(30 + 160 * Math.max(0, f - 0.45) * 1.8), b = Math.round(60 * (1 - f));
+          return `rgb(${r},${Math.min(255, g)},${b})`; };
+        const oy = 80, oh = 120;
+        for (let k = 0; k < 6; k++) {
+          const x0 = X(k * 0.4), x1 = X((k + 1) * 0.4);
+          ctx.fillStyle = heat(s.zt[k]); ctx.globalAlpha = 0.55; ctx.fillRect(x0, oy, x1 - x0 - 2, oh); ctx.globalAlpha = 1;
+          txt(ctx, `Z${k + 1}`, (x0 + x1) / 2, oy - 34, C.dim, 11, "center");
+          txt(ctx, `${s.zt[k].toFixed(0)}°`, (x0 + x1) / 2, oy - 18, C.ink, 13, "center");
+          const off = Math.abs(s.zt[k] - s.sp[k]) > 3 && s.sp[k] > 0;
+          txt(ctx, `→${s.sp[k]}`, (x0 + x1) / 2, oy - 4, off ? C.hot : C.dim, 10, "center");
+        }
+        const by = oy + oh - 26;
+        ctx.fillStyle = "#2a2930"; ctx.fillRect(X(-0.3), by + 18, X(L + 0.3) - X(-0.3), 5);
+        const board = (id, kind, x, T, y, okFlag) => {
+          const x0 = X(x - 0.2), x1 = X(x);
+          ctx.fillStyle = kind === 1 ? C.a : C.b; ctx.fillRect(x0, y, x1 - x0, 16);
+          if (okFlag === 0) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2; ctx.strokeRect(x0, y, x1 - x0, 16); }
+          txt(ctx, `${"AB"[kind - 1]}${id}`, (x0 + x1) / 2, y + 12, "#111", 10, "center");
+          if (T != null) txt(ctx, `${T.toFixed(0)}°`, (x0 + x1) / 2, y + 32, C.ink, 11, "center");
+        };
+        s.b.forEach(([id, kind, x, T]) => board(id, kind, x, T, by));
+        if (s.ex) board(s.ex[0], s.ex[1], L + 0.25, null, by, s.ex[2]);
+        if (s.wait) { txt(ctx, T0("next:", "대기:"), X(-0.3), by - 14, C.dim, 10); ctx.fillStyle = s.wait === 1 ? C.a : C.b; ctx.fillRect(X(-0.3) + 34, by - 25, 20, 14); }
+        ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 8, 6, 0, 7); ctx.fill();
+        txt(ctx, T0("downstream", "하류"), W - 34, by + 12, C.dim, 10, "right");
+        txt(ctx, `${s.v.toFixed(1)} mm/s`, 14, 22, C.ink, 12);
+        txt(ctx, `${T0("delivered", "배출")} ${s.out}${s.bad ? ` (${s.bad} ${T0("defective", "불량")})` : ""}`, W - 14, 22, s.bad ? C.bad : C.ink, 12, "right");
+        txt(ctx, T0("A = thin board, B = thick board; red outline = profile outside the window", "A = 얇은 보드, B = 두꺼운 보드, 빨간 테두리 = 프로파일 이탈"), 14, H0 - 12, C.dim, 10);
+      },
+    },
   };
   let H0 = 300;
   const T0 = (en, ko) => (document.documentElement.dataset.lang === "ko" ? ko : en);

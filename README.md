@@ -25,8 +25,9 @@ Site: https://royouan.github.io/plc-factory-bench/ (served from `docs/`) · repl
 
 ## Tasks
 
-Two suites, three levels. Three tasks are public (with briefs, conditions and replays); three are
-private so scores stay clean.
+Three suites, three levels. Motion control and material handling follow AutoFactory-Bench; the
+thermal process suite (furnaces and reflow ovens, where heat answers slowly) goes beyond it. Four tasks
+are public (with briefs, conditions and replays); five are private so scores stay clean.
 
 | ID | Suite | Level | Cell | Access |
 | --- | --- | --- | --- | --- |
@@ -36,14 +37,17 @@ private so scores stay clean.
 | MOT-M01 | Motion control | Medium | | private |
 | MOT-H01 | Motion control | Hard | Two hoists, one shuttle | public |
 | MAT-H01 | Material handling | Hard | Two machining cells, one robot | public |
+| THM-E01 | Thermal process | Easy | | private |
+| THM-M01 | Thermal process | Medium | | private |
+| THM-H01 | Thermal process | Hard | Reflow oven with product changeover | public |
 
 Reference programs (hand-written) under the verifier, conditions passed:
 
-| Program | MAT-E01 | MOT-E01 | MAT-M01 | MOT-M01 | MOT-H01 | MAT-H01 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Empty program | 0/4 | 0/4 | 0/5 | 0/5 | 0/6 | 0/5 |
-| Naive program (each task's tempting shortcut) | 1/4 | 3/4 | 2/5 | 0/5 | 0/6 | 0/5 |
-| Reference | 4/4 | 4/4 | 5/5 | 5/5 | 6/6 | 5/5 |
+| Program | MAT-E01 | MOT-E01 | THM-E01 | MAT-M01 | MOT-M01 | THM-M01 | MOT-H01 | MAT-H01 | THM-H01 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Empty program | 0/4 | 0/4 | 0/4 | 0/5 | 0/5 | 0/4 | 0/6 | 0/5 | 0/5 |
+| Naive program (each task's tempting shortcut) | 1/4 | 3/4 | 0/4 | 2/5 | 0/5 | 3/4 | 0/6 | 0/5 | 0/5 |
+| Reference | 4/4 | 4/4 | 4/4 | 5/5 | 5/5 | 4/4 | 6/6 | 5/5 | 5/5 |
 
 No model has been evaluated yet.
 
@@ -52,7 +56,7 @@ No model has been evaluated yet.
 Python 3.10+, no dependencies.
 
 ```bash
-python3 -m plcbench.verify MOT-H01 solutions/MOT-H01.st              # graded conditions
+python3 -m plcbench.verify MOT-H01 solutions/MOT-H01.st              # graded conditions (THM-H01 takes about a minute)
 python3 -m plcbench.verify MOT-H01 my_program.st --set dev           # development conditions
 
 python3 scripts/build_tasks.py                                       # rebuild Harbor folders
