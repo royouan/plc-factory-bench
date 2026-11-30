@@ -1,0 +1,67 @@
+{
+ "reward": 0.0,
+ "all_goals_met": false,
+ "any_violation": false,
+ "any_damage": false,
+ "conditions_passed": 0,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 six mixed",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 1: undeclared variable REQUEST",
+   "t_end": 0.0,
+   "progress": "0 of 6 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C2 eight, heavy first",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 1: undeclared variable REQUEST",
+   "t_end": 0.0,
+   "progress": "0 of 8 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C3 ten light",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 1: undeclared variable REQUEST",
+   "t_end": 0.0,
+   "progress": "0 of 10 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C4 twelve mixed",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 1: undeclared variable REQUEST",
+   "t_end": 0.0,
+   "progress": "0 of 12 parts sent on",
+   "passed": false
+  },
+  {
+   "condition": "C5 seven heavy",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 1: undeclared variable REQUEST",
+   "t_end": 0.0,
+   "progress": "0 of 7 parts sent on",
+   "passed": false
+  }
+ ],
+ "task": "THM-O02",
+ "usage": {
+  "in": 1774,
+  "out": 32000,
+  "calls": 1
+ },
+ "seconds": 495.5
+}

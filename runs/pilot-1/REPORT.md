@@ -4,7 +4,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 
 | Model | THM-O01 | THM-O02 | THM-C01 | THM-Q01 | THM-H01 | Completed |
 |---|---:|---:|---:|---:|---:|---:|
-| qwen3.8-27b | 0/2 completed; pending 1 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 2/15 |
+| qwen3.8-27b | 0/3 | 0/3 | 0/2 completed; pending 1 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 8/15 |
 | deepseek-v4.1-flash | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/15 |
 | astra | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 15/15 |
 
@@ -12,7 +12,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 
 ### qwen3.8-27b / THM-O01 / trial1
 
-Approach: 기타: 32,000토큰 상한에서 최종 답안 미완성, 추출된 프로그램은 선언 없는 코드 조각
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
 
 ```text
 C1 six mixed: compile: line 1: undeclared variable SLOT_OCC
@@ -36,7 +36,7 @@ C5 seven heavy: compile: line 1: undeclared variable SLOT_OCC
 
 ### qwen3.8-27b / THM-O01 / trial2
 
-Approach: 기타: 32,000토큰 상한에서 최종 ST 미제출, 자연어 추론이 프로그램으로 처리됨
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
 
 ```text
 C1 six mixed: compile: line 15: unexpected character '?'
@@ -56,6 +56,150 @@ C4 twelve mixed: compile: line 15: unexpected character '?'
 
 ```text
 C5 seven heavy: compile: line 15: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-O01 / trial3
+
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
+
+```text
+C1 six mixed: compile: line 18: unexpected character '?'
+```
+
+```text
+C2 eight, heavy first: compile: line 18: unexpected character '?'
+```
+
+```text
+C3 ten light: compile: line 18: unexpected character '?'
+```
+
+```text
+C4 twelve mixed: compile: line 18: unexpected character '?'
+```
+
+```text
+C5 seven heavy: compile: line 18: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-O02 / trial1
+
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
+
+```text
+C1 six mixed: compile: line 1: undeclared variable REQUEST
+```
+
+```text
+C2 eight, heavy first: compile: line 1: undeclared variable REQUEST
+```
+
+```text
+C3 ten light: compile: line 1: undeclared variable REQUEST
+```
+
+```text
+C4 twelve mixed: compile: line 1: undeclared variable REQUEST
+```
+
+```text
+C5 seven heavy: compile: line 1: undeclared variable REQUEST
+```
+
+### qwen3.8-27b / THM-O02 / trial2
+
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
+
+```text
+C1 six mixed: compile: line 3: unexpected character '?'
+```
+
+```text
+C2 eight, heavy first: compile: line 3: unexpected character '?'
+```
+
+```text
+C3 ten light: compile: line 3: unexpected character '?'
+```
+
+```text
+C4 twelve mixed: compile: line 3: unexpected character '?'
+```
+
+```text
+C5 seven heavy: compile: line 3: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-O02 / trial3
+
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
+
+```text
+C1 six mixed: compile: line 1: unexpected character '?'
+```
+
+```text
+C2 eight, heavy first: compile: line 1: unexpected character '?'
+```
+
+```text
+C3 ten light: compile: line 1: unexpected character '?'
+```
+
+```text
+C4 twelve mixed: compile: line 1: unexpected character '?'
+```
+
+```text
+C5 seven heavy: compile: line 1: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-C01 / trial1
+
+Approach: 고정 타이머: 32,000토큰에서 최종 답변 미완료; 추론 중 고정 유지시간 코드가 추출되어 채점됨
+
+```text
+C1 50 mm, nominal: step 3, part peak so far 153 C, least-cured layer 0.97
+```
+
+```text
+C2 25 mm, well coupled: step 3, part peak so far 155 C, least-cured layer 0.97
+```
+
+```text
+C3 65 mm, poorly coupled: step 3, part peak so far 194 C, least-cured layer 0.99
+```
+
+```text
+C4 40 mm, aged prepreg: step 3, part peak so far 154 C, least-cured layer 0.97
+```
+
+```text
+C5 60 mm, well coupled: step 3, part peak so far 162 C, least-cured layer 0.97
+```
+
+### qwen3.8-27b / THM-C01 / trial2
+
+Approach: 기타: 32,000토큰 한도에서 추론 종료, 최종 ST 미제출; 추론/부분 코드가 추출되어 컴파일 실패
+
+```text
+C1 50 mm, nominal: compile: line 20: unexpected character '?'
+```
+
+```text
+C2 25 mm, well coupled: compile: line 20: unexpected character '?'
+```
+
+```text
+C3 65 mm, poorly coupled: compile: line 20: unexpected character '?'
+```
+
+```text
+C4 40 mm, aged prepreg: compile: line 20: unexpected character '?'
+```
+
+```text
+C5 60 mm, well coupled: compile: line 20: unexpected character '?'
 ```
 
 ### astra / THM-Q01 / trial1

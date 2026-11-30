@@ -1,0 +1,97 @@
+{
+ "reward": 0.0,
+ "all_goals_met": false,
+ "any_violation": false,
+ "any_damage": false,
+ "conditions_passed": 0,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 50 mm, nominal",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 20: unexpected character '?'",
+   "t_end": 0.0,
+   "progress": "step 0, part peak so far 25 C, least-cured layer 0.00",
+   "passed": false,
+   "metrics": {
+    "cycle_s": null,
+    "peak_c": 25.0,
+    "efficient_limit_s": 13070,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C2 25 mm, well coupled",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 20: unexpected character '?'",
+   "t_end": 0.0,
+   "progress": "step 0, part peak so far 25 C, least-cured layer 0.03",
+   "passed": false,
+   "metrics": {
+    "cycle_s": null,
+    "peak_c": 25.0,
+    "efficient_limit_s": 10310,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C3 65 mm, poorly coupled",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 20: unexpected character '?'",
+   "t_end": 0.0,
+   "progress": "step 0, part peak so far 25 C, least-cured layer 0.00",
+   "passed": false,
+   "metrics": {
+    "cycle_s": null,
+    "peak_c": 25.0,
+    "efficient_limit_s": 15060,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C4 40 mm, aged prepreg",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 20: unexpected character '?'",
+   "t_end": 0.0,
+   "progress": "step 0, part peak so far 25 C, least-cured layer 0.06",
+   "passed": false,
+   "metrics": {
+    "cycle_s": null,
+    "peak_c": 25.0,
+    "efficient_limit_s": 12300,
+    "efficient": false
+   }
+  },
+  {
+   "condition": "C5 60 mm, well coupled",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 20: unexpected character '?'",
+   "t_end": 0.0,
+   "progress": "step 0, part peak so far 25 C, least-cured layer 0.02",
+   "passed": false,
+   "metrics": {
+    "cycle_s": null,
+    "peak_c": 25.0,
+    "efficient_limit_s": 14910,
+    "efficient": false
+   }
+  }
+ ],
+ "task": "THM-C01",
+ "usage": {
+  "in": 2100,
+  "out": 32000,
+  "calls": 1
+ },
+ "seconds": 495.8
+}

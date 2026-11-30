@@ -1,5 +1,15 @@
 [
   {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-C01/trial1/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "d4e5a145215a1bf322834bec511234930b472db5683cd838876a03ee1be4a4d4"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-C01/trial2/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "d4e5a145215a1bf322834bec511234930b472db5683cd838876a03ee1be4a4d4"
+  },
+  {
     "transcript": "runs/qwen3.8-27b/nosim/THM-O01/trial1/transcript.json",
     "input_matches_system_plus_brief": true,
     "brief_sha256": "c845e3cccf28c06c5b21874e7cd3de3edfd7ad954094dd7facc634b1330c0644"
@@ -8,5 +18,25 @@
     "transcript": "runs/qwen3.8-27b/nosim/THM-O01/trial2/transcript.json",
     "input_matches_system_plus_brief": true,
     "brief_sha256": "c845e3cccf28c06c5b21874e7cd3de3edfd7ad954094dd7facc634b1330c0644"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-O01/trial3/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "c845e3cccf28c06c5b21874e7cd3de3edfd7ad954094dd7facc634b1330c0644"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-O02/trial1/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "4a69049c12fa8667b254bafdf69c54a624359b9245b9c2753552ed8d6b4fc8cc"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-O02/trial2/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "4a69049c12fa8667b254bafdf69c54a624359b9245b9c2753552ed8d6b4fc8cc"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-O02/trial3/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "4a69049c12fa8667b254bafdf69c54a624359b9245b9c2753552ed8d6b4fc8cc"
   }
 ]

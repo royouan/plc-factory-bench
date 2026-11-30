@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 root=Path(__file__).resolve().parents[2]
-for model in ['qwen3.8-27b','deepseek-v4.1-flash']:
+for model in ['qwen3.8-27b','deepseek-v4.1-flash','qwen3.8-27b-nothinking']:
  p=root/'runs'/model/'nosim/results.jsonl'
  if not p.exists():continue
  raw=p.read_text();rows=[json.loads(l) for l in raw.splitlines() if l.strip()]

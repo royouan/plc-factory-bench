@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[2]
 tree=ast.parse((root/'eval/run_api.py').read_text())
 system=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='SYSTEM' for t in n.targets))
 rows=[]
-for model in ['qwen3.8-27b','deepseek-v4.1-flash']:
+for model in ['qwen3.8-27b','deepseek-v4.1-flash','qwen3.8-27b-nothinking']:
  for path in sorted((root/'runs'/model/'nosim').glob('*/trial*/transcript.json')):
   tid=path.parent.parent.name
   expected=(root/'tasks/nosim'/tid/'instruction.md').read_text().replace('/app/devsim/run_dev.py /app/program.st','the development simulator')
