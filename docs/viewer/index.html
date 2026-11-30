@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replays · PLC-Factory Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>window.BASE = "../";</script>
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<script>PFB.nav("viewer");</script>
+<main>
+  <section>
+    <div class="eyebrow">PLC-Factory Bench · replays</div>
+    <h1><span lang="en">Replay viewer</span><span lang="ko">리플레이 뷰어</span></h1>
+    <p class="lede"><span lang="en">Pick a task, a program and a condition. The plant on the left is the simulator's own state, driven scan by scan by the Structured Text on the right. Each condition is judged on its goal and on safety.</span><span lang="ko">과제, 프로그램, 조건을 고르세요. 왼쪽 설비 그림은 시뮬레이터의 실제 상태이고, 오른쪽 Structured Text가 10ms마다 그 설비를 움직입니다. 조건마다 목표 달성과 안전을 따로 판정합니다.</span></p>
+  </section>
+  <section>
+    <div class="chips" id="taskRow"><span class="lab"><span lang="en">Task</span><span lang="ko">과제</span></span></div>
+    <p class="small muted" id="taskSum"></p>
+    <div id="player"></div>
+  </section>
+</main>
+<script>
+(function () {
+  const T = PFB.T;
+  PFB.data("tasks.json").then(tasks => {
+    const pub = tasks.filter(t => t.visibility === "public").sort((a, b) => "hme".indexOf(a.difficulty[0]) - "hme".indexOf(b.difficulty[0]) || b.id.localeCompare(a.id));
+    const row = document.getElementById("taskRow");
+    let cur = null;
+    function show(t) {
+      cur = t.id;
+      row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === cur));
+      document.getElementById("taskSum").innerHTML = `<b>${t.id} · ${t.title}</b> · ${t.suite} · ${t.difficulty} · ${t.summary}`;
+      const outs = t.io.filter(r => r[1] === "out" && r[0][0] === "Y").map(r => r[0]);
+      const order = { reference: 0, naive: 1, empty: 2 };
+      const progs = t.programs.map(p => ({ ...p, labelHtml: p.key === "empty" ? T("Empty program", "빈 프로그램") : p.key === "reference" ? T("Reference", "참조") : T("Naive: " + p.label, "단순: " + p.label) }))
+        .sort((a, b) => order[a.key] - order[b.key]);
+      PFB.player(document.getElementById("player"), t.id, progs, { outputs: outs, autoplay: true });
+    }
+    pub.forEach(t => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.id = t.id;
+      b.textContent = `${t.id} · ${t.title}`; b.onclick = () => show(t); row.appendChild(b);
+    });
+    show(pub[0]);
+  });
+})();
+</script>
+</body>
+</html>

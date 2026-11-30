@@ -1,6 +1,6 @@
 /* PLC-Factory Bench site: shared nav, language switch, data loading and the replay player. */
 (function () {
-  const BASE = window.BASE || "";
+  const BASE = window.BASE === undefined ? "" : window.BASE;
   const REPO = "https://github.com/royouan/plc-factory-bench";
 
   // ---------- language ----------
@@ -23,7 +23,7 @@
     const el = document.createElement("nav");
     el.className = "top";
     el.innerHTML = `<a class="brand" href="${BASE}./">PLC-Factory<span>Bench</span></a>
-      ${link("leaderboard/", "./leaderboard", "leaderboard")}${link("tasks/", "./tasks", "tasks")}${link("contribute/", "./contribute", "contribute")}
+      ${link("leaderboard/", "./leaderboard", "leaderboard")}${link("tasks/", "./tasks", "tasks")}${link("contribute/", "./contribute", "contribute")}${link("viewer/", "▶ replays", "viewer")}
       <span class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ko">KO</button></span>`;
     document.body.prepend(el);
     el.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
@@ -35,7 +35,15 @@
     document.body.append(f);
     setLang(getLang());
   }
-  window.PFB = { nav, BASE, REPO, T, data: p => fetch(BASE + "data/" + p).then(r => r.json()) };
+  function langOnly() {
+    const el = document.createElement("div");
+    el.style.cssText = "display:flex;justify-content:flex-end;max-width:1040px;margin:0 auto;padding-block:14px 0";
+    el.innerHTML = `<span class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ko">KO</button></span>`;
+    document.body.prepend(el);
+    el.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+    setLang(getLang());
+  }
+  window.PFB = { nav, langOnly, BASE, REPO, T, data: p => fetch(BASE + "data/" + p).then(r => r.json()) };
 
   // ---------- Structured Text highlighting ----------
   const KW = /\b(PROGRAM|END_PROGRAM|VAR|END_VAR|IF|THEN|ELSIF|ELSE|END_IF|CASE|OF|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|AND|OR|XOR|NOT|MOD|TRUE|FALSE|ARRAY|EXIT|RETURN|INT|DINT|BOOL|REAL|TIME|TON|TOF|TP|R_TRIG|F_TRIG|CTU)\b/g;

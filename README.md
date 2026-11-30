@@ -8,7 +8,7 @@ This is an open reproduction of the protocol of [AutoFactory-Bench](https://auto
 (Dongguk University and MOAI technologies). Their tasks are private; these tasks, plants, PLC runtime
 and verifier are written from scratch to follow the same protocol.
 
-Site: https://royouan.github.io/plc-factory-bench/ (served from `docs/`)
+Site: https://royouan.github.io/plc-factory-bench/ (served from `docs/`) · replay viewer: https://royouan.github.io/plc-factory-bench/viewer/
 
 ## Protocol
 
