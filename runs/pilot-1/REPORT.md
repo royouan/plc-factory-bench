@@ -4,7 +4,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 
 | Model | THM-O01 | THM-O02 | THM-C01 | THM-Q01 | THM-H01 | Completed |
 |---|---:|---:|---:|---:|---:|---:|
-| qwen3.8-27b | 0/3 | 0/3 | 0/2 completed; pending 1 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 8/15 |
+| qwen3.8-27b | 0/3 | 0/3 | 0/3 | 0/3 | 0/0 completed; pending 3 | 12/15 |
 | deepseek-v4.1-flash | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/15 |
 | astra | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 15/15 |
 | qwen3.8-27b-nothinking | 0/3 | 0/3 | Not scheduled | Not scheduled | Not scheduled | 6/6 |
@@ -201,6 +201,102 @@ C4 40 mm, aged prepreg: compile: line 20: unexpected character '?'
 
 ```text
 C5 60 mm, well coupled: compile: line 20: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-C01 / trial3
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패
+
+```text
+C1 50 mm, nominal: compile: line 26: unexpected character '?'
+```
+
+```text
+C2 25 mm, well coupled: compile: line 26: unexpected character '?'
+```
+
+```text
+C3 65 mm, poorly coupled: compile: line 26: unexpected character '?'
+```
+
+```text
+C4 40 mm, aged prepreg: compile: line 26: unexpected character '?'
+```
+
+```text
+C5 60 mm, well coupled: compile: line 26: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-Q01 / trial1
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패
+
+```text
+C1 nominal: compile: line 5: unexpected character '?'
+```
+
+```text
+C2 slow chiller, short soak: compile: line 5: unexpected character '?'
+```
+
+```text
+C3 slow furnace, fast chiller: compile: line 5: unexpected character '?'
+```
+
+```text
+C4 mixed soak times: compile: line 5: unexpected character '?'
+```
+
+```text
+C5 slow arm and door: compile: line 5: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-Q01 / trial2
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패
+
+```text
+C1 nominal: compile: line 62: unexpected character '?'
+```
+
+```text
+C2 slow chiller, short soak: compile: line 62: unexpected character '?'
+```
+
+```text
+C3 slow furnace, fast chiller: compile: line 62: unexpected character '?'
+```
+
+```text
+C4 mixed soak times: compile: line 62: unexpected character '?'
+```
+
+```text
+C5 slow arm and door: compile: line 62: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-Q01 / trial3
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패
+
+```text
+C1 nominal: compile: line 14: unexpected character '?'
+```
+
+```text
+C2 slow chiller, short soak: compile: line 14: unexpected character '?'
+```
+
+```text
+C3 slow furnace, fast chiller: compile: line 14: unexpected character '?'
+```
+
+```text
+C4 mixed soak times: compile: line 14: unexpected character '?'
+```
+
+```text
+C5 slow arm and door: compile: line 14: unexpected character '?'
 ```
 
 ### astra / THM-Q01 / trial1
