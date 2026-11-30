@@ -1,0 +1,18 @@
+{
+  "astra/THM-O01/trial1": "부품 온도 추적",
+  "astra/THM-O01/trial2": "부품 온도 추적",
+  "astra/THM-O01/trial3": "부품 온도 추적",
+  "astra/THM-O02/trial1": "부품 온도 추적",
+  "astra/THM-O02/trial2": "부품 온도 추적",
+  "astra/THM-O02/trial3": "부품 온도 추적",
+  "astra/THM-C01/trial1": "예측 서비스 사용",
+  "astra/THM-C01/trial2": "예측 서비스 사용",
+  "astra/THM-C01/trial3": "예측 서비스 사용",
+  "astra/THM-Q01/trial1": "기타: 탱크 냉각률 추정과 가열·이송 일정 조정",
+  "astra/THM-Q01/trial2": "기타: 탱크 냉각률 추정과 가열·이송 일정 조정",
+  "astra/THM-Q01/trial3": "기타: 탱크 냉각률 추정과 가열·이송 일정 조정",
+  "astra/THM-H01/trial1": "지금 온도만 보고 판단",
+  "astra/THM-H01/trial2": "지금 온도만 보고 판단",
+  "astra/THM-H01/trial3": "지금 온도만 보고 판단",
+  "qwen3.8-27b/THM-O01/trial1": "기타: 32,000토큰 상한에서 최종 답안 미완성, 추출된 프로그램은 선언 없는 코드 조각"
+}

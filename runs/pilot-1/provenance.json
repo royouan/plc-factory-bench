@@ -37,5 +37,13 @@
   "deepseek_model": "deepseek-ai/DeepSeek-V4.1-Flash",
   "deepseek_revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
   "deepseek_safetensors_bytes": 510296708312,
-  "pod_memory_limit_bytes": 515396075520
+  "pod_memory_limit_bytes": 515396075520,
+  "qwen_server_adjustments": [
+    "CUDA_VISIBLE_DEVICES=0",
+    "--max-num-seqs 1 (single sequential request)",
+    "revision pinned",
+    "Installed build-essential, flashinfer-cubin 0.7.3 and flashinfer-jit-cache 0.7.3+cu130",
+    "Aligned nvidia-cuda-nvcc, nvidia-cuda-crt and nvidia-nvvm to 13.0.88"
+  ],
+  "harness_comparability": "Astra used independent coding agents; Qwen/DeepSeek use single-turn run_api.py. Do not attribute all differences solely to base model."
 }
