@@ -1,0 +1,20 @@
+{
+  "label": "qwen3.8-27b-nothinking",
+  "tasks": [
+    "THM-O01",
+    "THM-O02"
+  ],
+  "trials": 3,
+  "mode": "sim",
+  "max_completion_tokens": 32000,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "default_chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "sampling": "Same checkpoint generation defaults as main run; only thinking disabled.",
+  "harness": "Unmodified eval/run_api.py",
+  "authorization": "User explicitly requested sim execution",
+  "comparison": "Same thinking-off server and checkpoint as nosim; fresh initial generations; maximum five development-feedback revisions; hidden conditions used only for final grading.",
+  "rounds": 5
+}
