@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from plcbench.registry import all_tasks  # noqa: E402
 
-CORE = ["__init__.py", "st.py", "plant.py", "registry.py", "verify.py"]
+CORE = ["__init__.py", "st.py", "plant.py", "registry.py", "verify.py", "reflow.py"]
 
 DIALECT = """\
 ## The PLC
@@ -50,6 +50,7 @@ MODE = {
 }
 
 DOCKERFILE = """FROM python:3.12-slim
+RUN pip install --no-cache-dir numpy==2.2.*
 WORKDIR /app
 {copy}"""
 

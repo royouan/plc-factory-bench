@@ -46,3 +46,16 @@ def study1_runs():
         runs.append({"id": r["sample_id"], "paste": r["solder_paste"], "profile": r["oven_profile"],
                      "speed_mm_s": float(r["conveyor_speed_mm_per_min"]) / 60.0, "set": sp[key], "t": t, "ch": ch})
     return runs
+
+
+def study2_runs():
+    """SAC305 standard profile, 800 mm/min, four boards per batch (one profile file per batch)."""
+    sp = setpoints()[("SAC305", "SAC305 standard profile")]
+    files = sorted({f for r in csv.DictReader(open(ROOT / "sample_overview.csv")) if r["study"] == "thermal_cycling"
+                    for f in r["thermal_profile_file"].split(";") if f})
+    runs = []
+    for f in files:
+        t, ch = read_profile(ROOT / f)
+        runs.append({"id": Path(f).stem.replace("profile_", ""), "paste": "SAC305", "profile": "standard",
+                     "speed_mm_s": 800 / 60.0, "set": sp, "t": t, "ch": ch})
+    return runs

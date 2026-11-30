@@ -33,7 +33,7 @@ def position(t, v, t0, dwell):
     return x
 
 
-def simulate(run, tau, k, B, cool_air, t0, tau_cool=None, dwell=0.0):
+def simulate(run, tau, k, B, cool_air, t0, tau_cool=None, dwell=0.0, beta=0.0):
     t = np.array(run["t"])
     v = run["speed_mm_s"]
     x = position(t, v, t0, dwell)
@@ -49,7 +49,9 @@ def simulate(run, tau, k, B, cool_air, t0, tau_cool=None, dwell=0.0):
     out = T
     av, Tav = a.tolist(), Ta.tolist()
     for i in range(1, len(av)):
-        Tv += (Tav[i] - Tv) * av[i]
+        # beta: heat transfer grows with temperature (radiation, gas properties); 0 = constant coefficient
+        g = 1.0 + beta * ((Tav[i] + Tv) / 2.0 - 100.0) / 100.0
+        Tv += (Tav[i] - Tv) * min(1.0, av[i] * max(g, 0.05))
         out[i] = Tv
     return out
 

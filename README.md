@@ -39,7 +39,7 @@ are public (with briefs, conditions and replays); five are private so scores sta
 | MAT-H01 | Material handling | Hard | Two machining cells, one robot | public |
 | THM-E01 | Thermal process | Easy | | private |
 | THM-M01 | Thermal process | Medium | | private |
-| THM-H01 | Thermal process | Hard | Reflow oven with product changeover | public |
+| THM-H01 | Thermal process | Hard | Reflow oven with product changeover (calibrated on measured profiles) | public |
 
 Reference programs (hand-written) under the verifier, conditions passed:
 
@@ -62,6 +62,14 @@ something drifts. The verifier therefore grades:
 - **Interlocks and safety**: belt never stalled with a board inside, no overheating, SMEMA handshakes.
 - **Fault detection and recovery** (next release).
 - **Throughput** within the time limit.
+
+**Calibration.** THM-H01's oven is built on `plcbench/reflow.py`, fitted to 17 measured profiles of a Rehm
+VXP+ reflow oven (FAU FAPS, Zenodo 24473325): zone layout (11 heated zones over 4.55 m, 4 cooling zones),
+board time constant (30 s), air factor, zone mixing, cooling section, and two recipes as run on that oven
+(Durafuse LT and SAC305, with their conveyor speeds). Fit error is 12.4 C RMSE over whole profiles. Each
+paste's process window is a golden-profile tolerance around the profile its recipe gives (peak within 8 C,
+time above peak-20 C within 35 %). Not calibrated: how fast zone air follows a set-point change (no such
+data); THM-E01 and THM-M01 still use hand-set parameters.
 
 It does **not** grade solder joint quality. A board outside the window is counted as failed, as a line would
 hold it for inspection; whether its joints would actually be bad is not modelled. As partial support for the

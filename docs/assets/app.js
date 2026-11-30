@@ -153,36 +153,40 @@
     "THM-H01": {
       h: 300,
       draw(ctx, W, s) {
-        const L = 2.4, X = m => 50 + (m + 0.3) / (L + 0.65) * (W - 90);
-        const heat = T => { const f = Math.max(0, Math.min(1, (T - 25) / 240));
+        const NH = 11, NC = 4, ZL = 4.55 / NH, L = ZL * (NH + NC), X = m => 40 + (m + 0.3) / (L + 0.65) * (W - 70);
+        const heat = T => { const f = Math.max(0, Math.min(1, (T - 25) / 250));
           const r = Math.round(40 + 215 * Math.min(1, f * 1.6)), g = Math.round(30 + 160 * Math.max(0, f - 0.45) * 1.8), b = Math.round(60 * (1 - f));
           return `rgb(${r},${Math.min(255, g)},${b})`; };
-        const oy = 80, oh = 120;
-        for (let k = 0; k < 6; k++) {
-          const x0 = X(k * 0.4), x1 = X((k + 1) * 0.4);
-          ctx.fillStyle = heat(s.zt[k]); ctx.globalAlpha = 0.55; ctx.fillRect(x0, oy, x1 - x0 - 2, oh); ctx.globalAlpha = 1;
-          txt(ctx, `Z${k + 1}`, (x0 + x1) / 2, oy - 34, C.dim, 11, "center");
-          txt(ctx, `${s.zt[k].toFixed(0)}°`, (x0 + x1) / 2, oy - 18, C.ink, 13, "center");
-          const off = Math.abs(s.zt[k] - s.sp[k]) > 3 && s.sp[k] > 0;
-          txt(ctx, `→${s.sp[k]}`, (x0 + x1) / 2, oy - 4, off ? C.hot : C.dim, 10, "center");
+        const oy = 92, oh = 110;
+        for (let k = 0; k < NH + NC; k++) {
+          const x0 = X(k * ZL), x1 = X((k + 1) * ZL), cool = k >= NH;
+          ctx.fillStyle = cool ? "#1e3a4a" : heat(s.zt[k]); ctx.globalAlpha = 0.6; ctx.fillRect(x0, oy, x1 - x0 - 1, oh); ctx.globalAlpha = 1;
+          if (!cool) {
+            const off = Math.abs(s.zt[k] - s.sp[k]) > 3 && s.sp[k] > 0;
+            txt(ctx, `${k + 1}`, (x0 + x1) / 2, oy - 44, C.dim, 10, "center");
+            txt(ctx, `${s.zt[k].toFixed(0)}`, (x0 + x1) / 2, oy - 28, C.ink, 11, "center");
+            txt(ctx, `${s.sp[k]}`, (x0 + x1) / 2, oy - 12, off ? C.hot : C.dim, 10, "center");
+          }
         }
+        txt(ctx, T0("zone", "구역"), 14, oy - 44, C.dim, 10); txt(ctx, T0("air °C", "공기"), 14, oy - 28, C.dim, 10); txt(ctx, T0("set", "설정"), 14, oy - 12, C.dim, 10);
+        txt(ctx, T0("cooling", "냉각"), (X(NH * ZL) + X(L)) / 2, oy - 12, C.dim, 10, "center");
         const by = oy + oh - 26;
         ctx.fillStyle = "#2a2930"; ctx.fillRect(X(-0.3), by + 18, X(L + 0.3) - X(-0.3), 5);
         const board = (id, kind, x, T, y, okFlag) => {
-          const x0 = X(x - 0.2), x1 = X(x);
-          ctx.fillStyle = kind === 1 ? C.a : C.b; ctx.fillRect(x0, y, x1 - x0, 16);
-          if (okFlag === 0) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2; ctx.strokeRect(x0, y, x1 - x0, 16); }
-          txt(ctx, `${"AB"[kind - 1]}${id}`, (x0 + x1) / 2, y + 12, "#111", 10, "center");
-          if (T != null) txt(ctx, `${T.toFixed(0)}°`, (x0 + x1) / 2, y + 32, C.ink, 11, "center");
+          const x0 = X(x - 0.1), x1 = X(x);
+          ctx.fillStyle = kind === 1 ? C.a : C.b; ctx.fillRect(x0, y, Math.max(6, x1 - x0), 16);
+          if (okFlag === 0) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2; ctx.strokeRect(x0, y, Math.max(6, x1 - x0), 16); }
+          txt(ctx, `${"AB"[kind - 1]}${id}`, (x0 + x1) / 2, y - 6, C.ink, 10, "center");
+          if (T != null) txt(ctx, `${T.toFixed(0)}°`, (x0 + x1) / 2, y + 32, C.ink, 10, "center");
         };
         s.b.forEach(([id, kind, x, T]) => board(id, kind, x, T, by));
         if (s.ex) board(s.ex[0], s.ex[1], L + 0.25, null, by, s.ex[2]);
-        if (s.wait) { txt(ctx, T0("next:", "대기:"), X(-0.3), by - 14, C.dim, 10); ctx.fillStyle = s.wait === 1 ? C.a : C.b; ctx.fillRect(X(-0.3) + 34, by - 25, 20, 14); }
-        ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 8, 6, 0, 7); ctx.fill();
-        txt(ctx, T0("downstream", "하류"), W - 34, by + 12, C.dim, 10, "right");
-        txt(ctx, `${s.v.toFixed(1)} mm/s`, 14, 22, C.ink, 12);
+        if (s.wait) { txt(ctx, T0("next:", "대기:"), 14, by + 50, C.dim, 10); ctx.fillStyle = s.wait === 1 ? C.a : C.b; ctx.fillRect(52, by + 40, 20, 12); }
+        ctx.fillStyle = s.ds ? C.ok : C.bad; ctx.beginPath(); ctx.arc(W - 24, by + 50, 6, 0, 7); ctx.fill();
+        txt(ctx, T0("downstream", "하류"), W - 34, by + 54, C.dim, 10, "right");
+        txt(ctx, `${s.v.toFixed(0)} mm/min`, 14, 22, C.ink, 12);
         txt(ctx, `${T0("delivered", "배출")} ${s.out}${s.bad ? ` (${s.bad} ${T0("out of window", "공정 창 이탈")})` : ""}`, W - 14, 22, s.bad ? C.bad : C.ink, 12, "right");
-        txt(ctx, T0("A = thin board, B = thick board; red outline = profile outside the process window", "A = 얇은 보드, B = 두꺼운 보드, 빨간 테두리 = 공정 창 이탈"), 14, H0 - 12, C.dim, 10);
+        txt(ctx, T0("A = Durafuse LT, B = SAC305 · oven calibrated on measured Rehm VXP+ profiles (FAU FAPS)", "A = Durafuse LT, B = SAC305 · 오븐은 Rehm VXP+ 실측 프로파일로 보정 (FAU FAPS)"), 14, H0 - 12, C.dim, 10);
       },
     },
   };
