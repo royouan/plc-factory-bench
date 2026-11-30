@@ -66,7 +66,7 @@ class ReflowChangeover(Plant):
     def sensors(self):
         s = {"X0": self.waiting is not None and self.feeding == 0, "X1": self.exit_slot is not None,
              "X2": self.downstream_ready(),
-             "X3": any(b.x > X_ENTRY - 1e-9 and b.x - L_BOARD < OVEN_M for b in self.boards),
+             "X3": bool(self.boards),            # any board on the conveyor that has not yet reached the exit stop
              "D0": self.waiting if self.waiting is not None else 0,
              "D1": len(self.queue) + (1 if self.waiting is not None else 0),
              "D51": int(round(self.v * 60000))}
@@ -196,7 +196,7 @@ BRIEF = {
         ("X0", "in", "BOOL", "Upstream: board presented"),
         ("X1", "in", "BOOL", "Board at the exit stop"),
         ("X2", "in", "BOOL", "Downstream ready"),
-        ("X3", "in", "BOOL", "Any board on the oven conveyor"),
+        ("X3", "in", "BOOL", "Any board on the conveyor that has not yet reached the exit stop"),
         ("D0", "in", "INT", "Paste of the presented board (1 Durafuse LT, 2 SAC305, 0 none)"),
         ("D1", "in", "INT", "Boards still to come, including the presented one"),
         ("D10..D20", "in", "INT", "Zone 1 to 11 air temperature (0.1 C)"),

@@ -638,7 +638,7 @@
     "X3",
     "in",
     "BOOL",
-    "Any board on the oven conveyor"
+    "Any board on the conveyor that has not yet reached the exit stop"
    ],
    [
     "D0",

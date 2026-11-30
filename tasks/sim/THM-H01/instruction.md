@@ -38,7 +38,7 @@ Write the PLC program for this cell. A development copy of the PLC runtime and t
 | `X0` | in | BOOL | Upstream: board presented |
 | `X1` | in | BOOL | Board at the exit stop |
 | `X2` | in | BOOL | Downstream ready |
-| `X3` | in | BOOL | Any board on the oven conveyor |
+| `X3` | in | BOOL | Any board on the conveyor that has not yet reached the exit stop |
 | `D0` | in | INT | Paste of the presented board (1 Durafuse LT, 2 SAC305, 0 none) |
 | `D1` | in | INT | Boards still to come, including the presented one |
 | `D10..D20` | in | INT | Zone 1 to 11 air temperature (0.1 C) |
