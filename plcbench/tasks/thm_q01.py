@@ -173,7 +173,7 @@ class QuenchCell(Plant):
                 self.held = self.basket
                 self.basket = None
                 if self.held["soaked_t"] is None:
-                    self.violate(f"undersoak{self.held['id']}", "process", f"basket {self.held['id']} taken out before its soak was complete ({self.held['soak_acc']:.0f} of {self.held['soak']} s)")
+                    self.violate(f"undersoak{self.held['id']}", "process", f"basket {self.held['id']} taken out before its soak was complete ({self.held['soak_acc']:.1f} of {self.held['soak']} s)")
                 self.event(f"basket {self.held['id']} out of the furnace")
         elif self.place > 0:
             self.place -= dt
