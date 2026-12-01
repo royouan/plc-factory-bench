@@ -88,5 +88,15 @@
     "transcript": "runs/qwen3.8-27b-nothinking/nosim/THM-O02/trial3/transcript.json",
     "input_matches_system_plus_brief": true,
     "brief_sha256": "4a69049c12fa8667b254bafdf69c54a624359b9245b9c2753552ed8d6b4fc8cc"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b-thinking-64k/nosim/THM-O01/trial1/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "c845e3cccf28c06c5b21874e7cd3de3edfd7ad954094dd7facc634b1330c0644"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b-thinking-64k/nosim/THM-O02/trial1/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "4a69049c12fa8667b254bafdf69c54a624359b9245b9c2753552ed8d6b4fc8cc"
   }
 ]

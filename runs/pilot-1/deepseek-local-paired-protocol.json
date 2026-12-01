@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+  "label": "deepseek-v4.1-flash-local",
+  "tasks": [
+    "THM-O01",
+    "THM-O02"
+  ],
+  "modes": [
+    "nosim",
+    "sim"
+  ],
+  "trials_per_task_per_mode": 3,
+  "sim_max_revisions": 5,
+  "max_completion_tokens": 32000,
+  "provider": "local OpenAI-compatible vLLM endpoint",
+  "reason": "External API key unavailable; using previously user-authorized local download",
+  "external_api_equivalence": false,
+  "checkpoint_note": "Downloaded launch checkpoint, not current external API Flash-1017",
+  "startup_status": "Prepared, not yet validated on two H200 GPUs",
+  "model_shards": 48,
+  "model_size_GiB": 475.25
+}
