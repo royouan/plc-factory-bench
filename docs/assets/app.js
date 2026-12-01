@@ -305,7 +305,9 @@
         ctx.fillStyle = "#7a1f1a"; ctx.beginPath(); ctx.roundRect(150, 36, 118, 32, 8); ctx.fill();
         t(T0("DOOR OPEN", "문 열림"), 209, 58, "#ffd2cc", 16, "center", 700);
       } else t(T0("door closed", "문 닫힘"), 160, 58, C.dim, 14);
-      t(`${T0("waiting", "대기")} ${s.q} · ${T0("sent on", "배출")} ${s.out}`, W - 20, 30, C.ink, 14, "right");
+      const total = s.n || (s.q + s.out);
+      t(T0(`Waiting to load: ${s.q}`, `투입 대기 ${s.q}개`), W - 20, 30, C.ink, 14, "right");
+      t(T0(`Done: ${s.out} / ${total}`, `완료 ${s.out} / ${total}개`), W - 20, 52, s.out === total ? C.ok : C.ink, 14, "right", 700);
       // ---- air temperature history (last 5 min)
       const gx = 300, gy = 18, gw = W - 320 - 130, gh = 52;
       if (ex && ex.trace) {

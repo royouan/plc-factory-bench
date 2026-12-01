@@ -167,7 +167,7 @@ class BatchOven(Plant):
         return {"air": round(self.Ta, 1), "door": int(self.door_open),
                 "slots": [None if p is None else [p["id"], p["type"], round(p["T"], 1), round(p["above"])] for p in self.slot],
                 "rack": [None if p is None else [p["id"], p["type"], round(p["T"], 1)] for p in self.rack],
-                "q": len(self.queue), "out": len(self.out), "job": self.job is not None}
+                "q": len(self.queue), "out": len(self.out), "n": self.total, "job": self.job is not None}
 
 
 def brief(door_text, summary, title, difficulty):
