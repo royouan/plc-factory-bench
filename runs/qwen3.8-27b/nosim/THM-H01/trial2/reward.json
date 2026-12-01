@@ -1,0 +1,67 @@
+{
+ "reward": 0.0,
+ "all_goals_met": false,
+ "any_violation": false,
+ "any_damage": false,
+ "conditions_passed": 0,
+ "conditions_total": 5,
+ "conditions": [
+  {
+   "condition": "C1 one changeover",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 2: expected a name, found '..'",
+   "t_end": 0.0,
+   "progress": "0 of 4 boards delivered with a good profile",
+   "passed": false
+  },
+  {
+   "condition": "C2 SAC305 first, slow cooling",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 2: expected a name, found '..'",
+   "t_end": 0.0,
+   "progress": "0 of 5 boards delivered with a good profile",
+   "passed": false
+  },
+  {
+   "condition": "C3 alternating",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 2: expected a name, found '..'",
+   "t_end": 0.0,
+   "progress": "0 of 4 boards delivered with a good profile",
+   "passed": false
+  },
+  {
+   "condition": "C4 downstream stalls",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 2: expected a name, found '..'",
+   "t_end": 0.0,
+   "progress": "0 of 5 boards delivered with a good profile",
+   "passed": false
+  },
+  {
+   "condition": "C5 long run",
+   "goal_met": false,
+   "safe": true,
+   "violations": [],
+   "error": "compile: line 2: expected a name, found '..'",
+   "t_end": 0.0,
+   "progress": "0 of 8 boards delivered with a good profile",
+   "passed": false
+  }
+ ],
+ "task": "THM-H01",
+ "usage": {
+  "in": 2067,
+  "out": 32000,
+  "calls": 1
+ },
+ "seconds": 488.1
+}

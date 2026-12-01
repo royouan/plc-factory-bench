@@ -59,6 +59,21 @@ qwen3.8-27b,THM-Q01,trial3,"기타: 32,000토큰에서 추론 미완료; 추론/
 qwen3.8-27b,THM-Q01,trial3,"기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패","C3 slow furnace, fast chiller",compile: line 14: unexpected character '?',runs/qwen3.8-27b/nosim/THM-Q01/trial3/reward.json
 qwen3.8-27b,THM-Q01,trial3,"기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패",C4 mixed soak times,compile: line 14: unexpected character '?',runs/qwen3.8-27b/nosim/THM-Q01/trial3/reward.json
 qwen3.8-27b,THM-Q01,trial3,"기타: 32,000토큰에서 추론 미완료; 추론/부분 코드 추출로 컴파일 실패",C5 slow arm and door,compile: line 14: unexpected character '?',runs/qwen3.8-27b/nosim/THM-Q01/trial3/reward.json
+qwen3.8-27b,THM-H01,trial1,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C1 one changeover,compile: line 1: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial1/reward.json
+qwen3.8-27b,THM-H01,trial1,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패","C2 SAC305 first, slow cooling",compile: line 1: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial1/reward.json
+qwen3.8-27b,THM-H01,trial1,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C3 alternating,compile: line 1: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial1/reward.json
+qwen3.8-27b,THM-H01,trial1,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C4 downstream stalls,compile: line 1: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial1/reward.json
+qwen3.8-27b,THM-H01,trial1,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C5 long run,compile: line 1: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial1/reward.json
+qwen3.8-27b,THM-H01,trial2,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C1 one changeover,"compile: line 2: expected a name, found '..'",runs/qwen3.8-27b/nosim/THM-H01/trial2/reward.json
+qwen3.8-27b,THM-H01,trial2,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패","C2 SAC305 first, slow cooling","compile: line 2: expected a name, found '..'",runs/qwen3.8-27b/nosim/THM-H01/trial2/reward.json
+qwen3.8-27b,THM-H01,trial2,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C3 alternating,"compile: line 2: expected a name, found '..'",runs/qwen3.8-27b/nosim/THM-H01/trial2/reward.json
+qwen3.8-27b,THM-H01,trial2,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C4 downstream stalls,"compile: line 2: expected a name, found '..'",runs/qwen3.8-27b/nosim/THM-H01/trial2/reward.json
+qwen3.8-27b,THM-H01,trial2,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C5 long run,"compile: line 2: expected a name, found '..'",runs/qwen3.8-27b/nosim/THM-H01/trial2/reward.json
+qwen3.8-27b,THM-H01,trial3,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C1 one changeover,compile: line 7: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial3/reward.json
+qwen3.8-27b,THM-H01,trial3,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패","C2 SAC305 first, slow cooling",compile: line 7: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial3/reward.json
+qwen3.8-27b,THM-H01,trial3,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C3 alternating,compile: line 7: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial3/reward.json
+qwen3.8-27b,THM-H01,trial3,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C4 downstream stalls,compile: line 7: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial3/reward.json
+qwen3.8-27b,THM-H01,trial3,"기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패",C5 long run,compile: line 7: unexpected character '?',runs/qwen3.8-27b/nosim/THM-H01/trial3/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,C1 nominal,basket 1 taken out before its soak was complete (239 of 240 s); basket 2 taken out before its soak was complete (239 of 240 s),submissions/astra/nosim/THM-Q01/trial1/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,"C2 slow chiller, short soak",basket 1 taken out before its soak was complete (160 of 160 s); basket 2 taken out before its soak was complete (159 of 160 s),submissions/astra/nosim/THM-Q01/trial1/reward.json
 astra,THM-Q01,trial1,기타: 탱크 냉각률 추정과 가열·이송 일정 조정,"C3 slow furnace, fast chiller",basket 2 taken out before its soak was complete (360 of 360 s); basket 3 taken out before its soak was complete (360 of 360 s),submissions/astra/nosim/THM-Q01/trial1/reward.json

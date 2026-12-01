@@ -1,0 +1,2 @@
+model                   mode      PFI   Hard    @k    ^k   All  viol   dmg     cost
+qwen3.8-27b             nosim     0.0     0%    0%    0%    0%    0%    0%     0.00

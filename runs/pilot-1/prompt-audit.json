@@ -15,6 +15,21 @@
     "brief_sha256": "d4e5a145215a1bf322834bec511234930b472db5683cd838876a03ee1be4a4d4"
   },
   {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-H01/trial1/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "aa49bd33b590b8dedaf4cd38f9e71086c1fd6d07852ce5dfa48a7904b1175532"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-H01/trial2/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "aa49bd33b590b8dedaf4cd38f9e71086c1fd6d07852ce5dfa48a7904b1175532"
+  },
+  {
+    "transcript": "runs/qwen3.8-27b/nosim/THM-H01/trial3/transcript.json",
+    "input_matches_system_plus_brief": true,
+    "brief_sha256": "aa49bd33b590b8dedaf4cd38f9e71086c1fd6d07852ce5dfa48a7904b1175532"
+  },
+  {
     "transcript": "runs/qwen3.8-27b/nosim/THM-O01/trial1/transcript.json",
     "input_matches_system_plus_brief": true,
     "brief_sha256": "c845e3cccf28c06c5b21874e7cd3de3edfd7ad954094dd7facc634b1330c0644"

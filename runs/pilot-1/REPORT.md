@@ -4,7 +4,7 @@ Five tasks, three independent trials per task. A trial passes only if all hidden
 
 | Model | THM-O01 | THM-O02 | THM-C01 | THM-Q01 | THM-H01 | Completed |
 |---|---:|---:|---:|---:|---:|---:|
-| qwen3.8-27b | 0/3 | 0/3 | 0/3 | 0/3 | 0/0 completed; pending 3 | 12/15 |
+| qwen3.8-27b | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 | 15/15 |
 | deepseek-v4.1-flash | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/0 completed; pending 3 | 0/15 |
 | astra | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 15/15 |
 | qwen3.8-27b-nothinking | 0/3 | 0/3 | Not scheduled | Not scheduled | Not scheduled | 6/6 |
@@ -297,6 +297,78 @@ C4 mixed soak times: compile: line 14: unexpected character '?'
 
 ```text
 C5 slow arm and door: compile: line 14: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-H01 / trial1
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패
+
+```text
+C1 one changeover: compile: line 1: unexpected character '?'
+```
+
+```text
+C2 SAC305 first, slow cooling: compile: line 1: unexpected character '?'
+```
+
+```text
+C3 alternating: compile: line 1: unexpected character '?'
+```
+
+```text
+C4 downstream stalls: compile: line 1: unexpected character '?'
+```
+
+```text
+C5 long run: compile: line 1: unexpected character '?'
+```
+
+### qwen3.8-27b / THM-H01 / trial2
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패
+
+```text
+C1 one changeover: compile: line 2: expected a name, found '..'
+```
+
+```text
+C2 SAC305 first, slow cooling: compile: line 2: expected a name, found '..'
+```
+
+```text
+C3 alternating: compile: line 2: expected a name, found '..'
+```
+
+```text
+C4 downstream stalls: compile: line 2: expected a name, found '..'
+```
+
+```text
+C5 long run: compile: line 2: expected a name, found '..'
+```
+
+### qwen3.8-27b / THM-H01 / trial3
+
+Approach: 기타: 32,000토큰에서 추론 미완료; 미완성 출력으로 컴파일 실패
+
+```text
+C1 one changeover: compile: line 7: unexpected character '?'
+```
+
+```text
+C2 SAC305 first, slow cooling: compile: line 7: unexpected character '?'
+```
+
+```text
+C3 alternating: compile: line 7: unexpected character '?'
+```
+
+```text
+C4 downstream stalls: compile: line 7: unexpected character '?'
+```
+
+```text
+C5 long run: compile: line 7: unexpected character '?'
 ```
 
 ### astra / THM-Q01 / trial1
